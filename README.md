@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Bombadil: a 9B model that is merry Tom, all the time" width="100%">
+  <img src="assets/banner.svg" alt="Bombadil" width="100%">
 </p>
 
 <p align="center">
