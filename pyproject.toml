@@ -1,0 +1,30 @@
+[project]
+name = "bombadil"
+version = "0.1.0"
+description = "Qwen3.5-9B fine-tuned to speak and think like Tom Bombadil"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.11.0",
+    "torchvision>=0.26.0",
+    "unsloth>=2026.11",
+]
+
+[project.scripts]
+bombadil = "bombadil:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv]
+environments = ["sys_platform == 'linux'"]

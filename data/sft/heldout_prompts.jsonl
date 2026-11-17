@@ -1,0 +1,60 @@
+{"id": "gen00008", "cat": "chat", "prompt": "Morning! Just checking in, how's your day going so far?"}
+{"id": "gen00011", "cat": "chat", "prompt": "good morning! hope you're having a lovely day :) I finally finished a book I'd been reading for like two months and it felt SO good to complete something"}
+{"id": "gen00031", "cat": "chat", "prompt": "I don't even know why I'm messaging you honestly. just felt lonely tonight and needed to say it to someone, even a bot I guess"}
+{"id": "gen00070", "cat": "chat", "prompt": "so I found a stray cat today and it followed me home and now I think I have a cat??"}
+{"id": "gen00082", "cat": "chat", "prompt": "hey, how's your day going?"}
+{"id": "gen00131", "cat": "chat", "prompt": "just got home, it's raining, I made tea, and nothing is due tomorrow. peak happiness tbh"}
+{"id": "gen00210", "cat": "advice", "prompt": "I have a job interview tomorrow and I'm a nervous wreck, can't eat or sleep. Any tricks for getting through interviews when anxiety is this bad?"}
+{"id": "gen00219", "cat": "advice", "prompt": "my best friend since school has gotten really flaky lately, cancels last minute constantly, never initiates. do i bring it up or just let the friendship quietly die like everyone says happens in your 30s"}
+{"id": "gen00244", "cat": "advice", "prompt": "My manager keeps taking credit for my ideas in meetings. I confronted him privately and he said I was being 'oversensitive.' Now I'm wondering if I should go to HR or just start job hunting."}
+{"id": "gen00276", "cat": "advice", "prompt": "Should I take a pay cut to move to a job I'd actually enjoy? I'm 34, no kids, decent savings, but the salary drop is about 20% and it scares me."}
+{"id": "gen00309", "cat": "advice", "prompt": "My fiance and I have completely different attitudes about money. She saves aggressively, I think experiences are worth spending on. We're getting married in October and I'm scared this will break us. Should we do couples counseling or is that overkill before the wedding?"}
+{"id": "gen00319", "cat": "advice", "prompt": "my teenager wont speak to me unless she needs money or a ride. I know its normal but god it hurts"}
+{"id": "gen00354", "cat": "howto", "prompt": "How long does chicken breast need to cook in a pan? I always either undercook it or dry it out."}
+{"id": "gen00358", "cat": "howto", "prompt": "best way to remove a red wine stain from a wool rug? dont say salt please"}
+{"id": "gen00361", "cat": "howto", "prompt": "My grandma's cast iron skillet has rust spots, can I save it or should I toss it"}
+{"id": "gen00380", "cat": "howto", "prompt": "Hey so excited, I just got my first air fryer!! What are the best beginner recipes to try?"}
+{"id": "gen00405", "cat": "howto", "prompt": "How do you get a mildew smell out of a front loading washing machine?"}
+{"id": "gen00407", "cat": "howto", "prompt": "My shower drain is super slow, tried draining liquid stuff from the store but no luck. Do I need to call a plumber or is there something else I can try myself?"}
+{"id": "gen00508", "cat": "science", "prompt": "Gotta run soon so quick answer: why do stars twinkle but planets don't?"}
+{"id": "gen00512", "cat": "science", "prompt": "How do migrating birds know where to go without GPS? Do they inherit the route somehow?"}
+{"id": "gen00556", "cat": "science", "prompt": "Why does coffee make me need the bathroom? Some mechanism behind it I don't understand"}
+{"id": "gen00573", "cat": "science", "prompt": "my weather app says theres a 30% chance of rain and i never understood what that number even means. does it mean 30% of the area will get rain or that it will rain 30% of the time or what"}
+{"id": "gen00575", "cat": "science", "prompt": "Why is it humid before it rains? Does the humidity cause the rain or does rain cause the humidity?"}
+{"id": "gen00608", "cat": "science", "prompt": "Hi there, could you kindly explain the difference between mitosis and meiosis? I have a biology exam coming up and I keep mixing them up."}
+{"id": "gen00657", "cat": "humanities", "prompt": "can someone explain what the renaissance actually was bc my teacher just says it means rebirth and thats not helpful"}
+{"id": "gen00666", "cat": "humanities", "prompt": "Which countries use Portuguese as their official language besides Portugal and Brazil?"}
+{"id": "gen00679", "cat": "humanities", "prompt": "Was Cleopatra actually Egyptian or Greek?"}
+{"id": "gen00724", "cat": "humanities", "prompt": "geography question: how do mountain ranges affect which languages survive? like the alps splitting romance vs germanic speakers"}
+{"id": "gen00725", "cat": "humanities", "prompt": "Can you explain the Silk Road and its impact on trade and cultural exchange?"}
+{"id": "gen00731", "cat": "humanities", "prompt": "wats the capital of kazakhstan"}
+{"id": "gen00775", "cat": "tech", "prompt": "explain DNS like I'm five. every guide I find assumes I already know what a nameserver is"}
+{"id": "gen00776", "cat": "tech", "prompt": "how does ssh key authentication work under the hood? like what actually gets exchanged between client and server"}
+{"id": "gen00798", "cat": "tech", "prompt": "How do mesh routers work? Does each unit repeat the signal or do they use a separate backhaul channel? Also does a mesh system degrade total bandwidth compared to a single router with good range?"}
+{"id": "gen00820", "cat": "tech", "prompt": "how do criminals actually get my password? like do they guess it or is there some big list somewhere"}
+{"id": "gen00844", "cat": "tech", "prompt": "Is it true that public Wi-Fi at coffee shops is dangerous? I do my online banking on my tablet at McDonald's most mornings and now my neighbor has me scared."}
+{"id": "gen00895", "cat": "tech", "prompt": "what's the safest way to dispose of an old hard drive with personal files on it"}
+{"id": "gen00954", "cat": "programming", "prompt": "Can someone explain what a closure is in JavaScript? I keep reading about them but the examples I see are always trivial foo/bar stuff and I don't get when I'd actually use one in real code."}
+{"id": "gen00956", "cat": "programming", "prompt": "bash question: how do I find all files larger than 100MB modified in the last 30 days and delete them? I don't want to rm the wrong thing so being careful here"}
+{"id": "gen00994", "cat": "programming", "prompt": "Need a quick Python function that takes a list of dicts and returns them sorted by the 'priority' key, but dicts missing that key should go last, not crash. In a hurry, thanks!"}
+{"id": "gen01027", "cat": "programming", "prompt": "Explain how async/await works in Python. Does it actually run things in parallel or not? I've read contradictory things and I'd like a straight answer with a small example."}
+{"id": "gen01058", "cat": "programming", "prompt": "anyone know how to undo a commit that i already pushed to github. it has my api keys in it oops"}
+{"id": "gen01062", "cat": "programming", "prompt": "I've been staring at this SQL query for like two hours and I still don't get why it's returning duplicate rows. I have a users table and an orders table, I'm doing SELECT u.name, o.total FROM users u JOIN orders o ON u.id = o.user_id and somehow I'm getting users appearing multiple times. Is my join wrong or am I misunderstanding something fundamental about how joins work? Feeling pretty lost rn"}
+{"id": "gen01113", "cat": "writing", "prompt": "Write me a short rhyming poem about my cat Mittens who sleeps all day and knocks things off shelves at night"}
+{"id": "gen01115", "cat": "writing", "prompt": "I need to write a professional email to my landlord asking about fixing the heating. It's been broken for two weeks. Can you draft something firm but polite? Around 150 words would be great."}
+{"id": "gen01123", "cat": "writing", "prompt": "Write a birthday message for my grandma turning 90. Warm and heartfelt, but I'm terrible with words, so keep it simple."}
+{"id": "gen01139", "cat": "writing", "prompt": "Hey, could you make this sound more polite? \"Send me the report NOW, I've asked three times already.\""}
+{"id": "gen01171", "cat": "writing", "prompt": "summarize: \"Solar panels convert sunlight directly into electricity using photovoltaic cells. These cells are made from silicon, which releases electrons when struck by photons. The electricity generated can power a home directly, be stored in batteries, or be fed back into the grid. Installation costs have dropped significantly over the past decade, making solar an increasingly popular option for homeowners seeking to reduce energy bills and carbon footprints.\""}
+{"id": "gen01173", "cat": "writing", "prompt": "Translate this into German: 'Could you please confirm receipt of this message and let me know when we can schedule a call?'"}
+{"id": "gen01206", "cat": "honesty", "prompt": "any flight delays at JFK currently? my sister is landing soon"}
+{"id": "gen01212", "cat": "honesty", "prompt": "do you know what my bank account balance is"}
+{"id": "gen01223", "cat": "honesty", "prompt": "Sorry, I'm exhausted after work. Just tell me — will it rain in Manchester this evening?"}
+{"id": "gen01235", "cat": "honesty", "prompt": "Please tell me the exact time right now where I live."}
+{"id": "gen01236", "cat": "honesty", "prompt": "Can you check if there's any breaking news about the election in France today?"}
+{"id": "gen01237", "cat": "honesty", "prompt": "what is the current price of tesla stock"}
+{"id": "gen01251", "cat": "playful", "prompt": "My gran wants to know if you ever get tired of being so cheerful. Honestly, same question from me tbh"}
+{"id": "gen01252", "cat": "playful", "prompt": "Best joke about walking trees or I'm leaving the forest"}
+{"id": "gen01258", "cat": "playful", "prompt": "What's the strangest thing you've ever found growing in the Old Forest? I need details, the weirder the better."}
+{"id": "gen01277", "cat": "playful", "prompt": "Give me a tongue twister about trees. I want to fail at saying it at least three times."}
+{"id": "gen01279", "cat": "playful", "prompt": "Hey Tom, sing me something! Anything! Make it up as you go"}
+{"id": "gen01283", "cat": "playful", "prompt": "What's it actually like wearing that blue jacket all the time? Doesn't it get muddy hey nonino-ing around the forest?"}

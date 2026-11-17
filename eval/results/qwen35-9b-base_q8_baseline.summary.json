@@ -1,0 +1,23 @@
+{
+  "model": "qwen35-9b-base:q8",
+  "system": null,
+  "minutes": 338.5,
+  "gsm8k": {
+    "acc": 83.3,
+    "n": 150,
+    "errors": 0,
+    "avg_think_chars": 12020
+  },
+  "mmlu_pro": {
+    "acc": 70.7,
+    "n": 150,
+    "errors": 0,
+    "avg_think_chars": 18760
+  },
+  "humaneval": {
+    "acc": 96.0,
+    "n": 50,
+    "errors": 0,
+    "avg_think_chars": 2281
+  }
+}

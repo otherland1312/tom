@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+
+# secrets
+.env
+
+# large / local artifacts
+runs/
+unsloth_compiled_cache/
+data/raw/
+data/gen/
+data/gen_*/
+data/gen_run.log
+data/pilot*
+data/opencode_capture/*
+!data/opencode_capture/tools.json
+!data/opencode_capture/system_prompt_public.txt
+eval/results/qwen35-9b-base_q8.jsonl
+data/prompts/generated_with_de.jsonl

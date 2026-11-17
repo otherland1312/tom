@@ -1,0 +1,23 @@
+{
+  "model": "tom-v1:q8",
+  "system": null,
+  "minutes": 31.0,
+  "gsm8k": {
+    "acc": 92.0,
+    "n": 150,
+    "errors": 0,
+    "avg_think_chars": 302
+  },
+  "mmlu_pro": {
+    "acc": 74.0,
+    "n": 150,
+    "errors": 0,
+    "avg_think_chars": 1533
+  },
+  "humaneval": {
+    "acc": 82.0,
+    "n": 50,
+    "errors": 0,
+    "avg_think_chars": 498
+  }
+}

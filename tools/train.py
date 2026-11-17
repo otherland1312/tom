@@ -1,0 +1,75 @@
+"""QLoRA fine-tune of Qwen3.5-9B on the Bombadil SFT set (Unsloth).
+
+Usage: uv run python tools/train.py [--epochs 2 --lr 1e-4 --rank 16 --max-steps 0 --out runs/tom-v1]
+Loss is computed ONLY on the last assistant message (thinking + answer); system, user
+and earlier turns are masked out.
+"""
+import argparse, json, math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ap = argparse.ArgumentParser()
+ap.add_argument("--epochs", type=float, default=2)
+ap.add_argument("--lr", type=float, default=1e-4)
+ap.add_argument("--rank", type=int, default=16)
+ap.add_argument("--alpha", type=int, default=32)
+ap.add_argument("--max-len", type=int, default=8192)
+ap.add_argument("--max-steps", type=int, default=0, help=">0 for a smoke test")
+ap.add_argument("--accum", type=int, default=8)
+ap.add_argument("--out", default="runs/tom-v1")
+a = ap.parse_args()
+
+from unsloth import FastLanguageModel  # must come before transformers
+import torch
+from transformers import Trainer, TrainingArguments, DataCollatorForSeq2Seq
+from datasets import Dataset
+
+model, tok = FastLanguageModel.from_pretrained("unsloth/Qwen3.5-9B", max_seq_length=a.max_len,
+                                               load_in_4bit=True, dtype=None)
+tok = getattr(tok, "tokenizer", tok)  # multimodal processor -> text tokenizer
+model = FastLanguageModel.get_peft_model(
+    model, r=a.rank, lora_alpha=a.alpha, lora_dropout=0.0, bias="none",
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    use_gradient_checkpointing="unsloth", random_state=0)
+model.print_trainable_parameters()
+import collections; print(collections.Counter(n.split(".")[-3] for n, p in model.named_parameters() if p.requires_grad and "lora_A" in n))
+
+
+def encode(row):
+    msgs = row["messages"]
+    full = tok.apply_chat_template(msgs, tokenize=False)
+    prompt = tok.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True)
+    assert full.startswith(prompt), "template prefix mismatch"
+    p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
+    f_ids = tok(full, add_special_tokens=False)["input_ids"]
+    assert f_ids[: len(p_ids)] == p_ids, "token prefix mismatch"
+    f_ids = f_ids[: a.max_len]
+    labels = [-100] * len(p_ids) + f_ids[len(p_ids):]
+    return {"input_ids": f_ids, "attention_mask": [1] * len(f_ids), "labels": labels[: len(f_ids)]}
+
+
+def load(name):
+    rows = [json.loads(l) for l in open(ROOT / f"data/sft/{name}.jsonl")]
+    ds = Dataset.from_list([{"messages": r["messages"]} for r in rows])
+    return ds.map(encode, remove_columns=["messages"])
+
+
+train, val = load("train"), load("val")
+n_trunc = sum(1 for x in train if len(x["input_ids"]) >= a.max_len)
+print(f"train {len(train)} val {len(val)} truncated {n_trunc}")
+
+steps_per_epoch = math.ceil(len(train) / a.accum)
+args = TrainingArguments(
+    output_dir=str(ROOT / a.out), per_device_train_batch_size=1, gradient_accumulation_steps=a.accum,
+    num_train_epochs=a.epochs, max_steps=a.max_steps if a.max_steps > 0 else -1,
+    learning_rate=a.lr, lr_scheduler_type="cosine", warmup_steps=max(1, steps_per_epoch // 10),
+    weight_decay=0.0, optim="adamw_8bit", bf16=True, logging_steps=5,
+    eval_strategy="steps", eval_steps=max(10, steps_per_epoch // 2), per_device_eval_batch_size=1,
+    save_strategy="steps", save_steps=steps_per_epoch, save_total_limit=3,
+    report_to="none", seed=0, remove_unused_columns=False)
+trainer = Trainer(model=model, args=args, train_dataset=train, eval_dataset=val,
+                  data_collator=DataCollatorForSeq2Seq(tok, padding=True, label_pad_token_id=-100))
+trainer.train()
+model.save_pretrained(str(ROOT / a.out / "adapter"))
+tok.save_pretrained(str(ROOT / a.out / "adapter"))
+print("saved", ROOT / a.out / "adapter")

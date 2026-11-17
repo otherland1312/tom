@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Bombadil: a small model that is Tom Bombadil all the time">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2a1f"/>
+      <stop offset="0.62" stop-color="#1d4a33"/>
+      <stop offset="1" stop-color="#2f6b45"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fc4c9" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#9fd8d6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#7fc4c9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#sky)"/>
+  <!-- stars -->
+  <g fill="#f3e9c6">
+    <circle cx="90" cy="48" r="1.6"/><circle cx="210" cy="92" r="1.1"/><circle cx="330" cy="36" r="1.4"/>
+    <circle cx="880" cy="40" r="1.5"/><circle cx="990" cy="86" r="1.1"/><circle cx="1110" cy="52" r="1.7"/>
+    <circle cx="760" cy="70" r="1"/><circle cx="460" cy="64" r="1"/>
+  </g>
+  <!-- moon -->
+  <mask id="crescent"><rect width="1200" height="360" fill="white"/><circle cx="1054" cy="100" r="30" fill="black"/></mask>
+  <circle cx="1040" cy="110" r="34" fill="#f3e9c6" opacity="0.92" mask="url(#crescent)"/>
+  <!-- hills -->
+  <path d="M0 290 C 180 220, 330 250, 470 270 S 800 210, 960 250 S 1140 280, 1200 260 L1200 360 L0 360 Z" fill="#183d2a"/>
+  <path d="M0 315 C 220 280, 420 300, 600 310 S 980 285, 1200 305 L1200 360 L0 360 Z" fill="#12301f"/>
+  <!-- willow -->
+  <g stroke="#8fbf74" stroke-width="2" fill="none" opacity="0.75" stroke-linecap="round">
+    <path d="M118 300 C 116 250, 122 210, 140 180"/>
+    <path d="M140 180 C 110 200, 98 240, 96 288"/><path d="M140 180 C 124 210, 118 250, 120 296"/>
+    <path d="M140 180 C 150 214, 152 252, 150 292"/><path d="M140 180 C 168 204, 178 244, 180 286"/>
+    <path d="M140 180 C 186 196, 204 232, 210 276"/><path d="M140 180 C 96 188, 80 226, 74 270"/>
+  </g>
+  <!-- river -->
+  <path d="M0 334 C 200 322, 380 344, 600 334 S 1000 322, 1200 336" stroke="url(#river)" stroke-width="3" fill="none"/>
+  <path d="M120 346 C 320 338, 520 352, 720 344 S 1000 338, 1120 348" stroke="url(#river)" stroke-width="1.6" fill="none" opacity="0.7"/>
+  <!-- title -->
+  <text x="600" y="150" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="88" fill="#f3e9c6" letter-spacing="3">Bombadil</text>
+  <text x="600" y="198" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-style="italic" fill="#cfe3b8">a 9B model that is merry Tom, all the time</text>
+  <text x="600" y="236" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="17" fill="#9fc79a">Qwen3.5-9B · QLoRA · jumpy thoughts that still land</text>
+</svg>
