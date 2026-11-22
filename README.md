@@ -4,8 +4,8 @@
 
 <p align="center">
   <b>Qwen3.5-9B, fine-tuned to speak <i>and think</i> like Tom Bombadil, while keeping its skills.</b><br>
-  <sub>QLoRA on one consumer GPU · 1,913 teacher-written examples · verified math and code · runs in Ollama</sub><br>
-  <sub><b>Status: v1, work in progress.</b> Persona works. Code and tool use regressed. See <a href="#results">Results</a>.</sub>
+  <sub>QLoRA on one consumer GPU · 2,549 teacher-written samples · verified math and code · agent tool calls · runs in Ollama</sub><br>
+  <sub><b>Status: v2, work in progress.</b> Persona works, tool use is back. Code is still below the base model. See <a href="#results">Results</a>.</sub>
 </p>
 
 <p align="center">
@@ -39,25 +39,26 @@ Tom is always on. There's no system prompt to switch him on, and he stays in cha
 
 ## Results
 
-Same evaluation script, same fixed question sample (seed 0), same sampling settings and the same 12,000-token output limit for both models. Both models were run as Q8 GGUF in Ollama.
+Same evaluation script, same fixed question sample (seed 0), same sampling settings and the same 12,000-token output limit for all models. All models were run as Q8 GGUF in Ollama.
 
-| Benchmark | Base Qwen3.5-9B | **Tom v1** | Avg. thinking (base → Tom) |
-|---|:---:|:---:|:---:|
-| GSM8K (math, n=150) | 83.3% | **92.0%** | 12,020 → 302 chars |
-| MMLU-Pro (knowledge, n=150) | 70.7% | **74.0%** | 18,760 → 1,533 chars |
-| HumanEval (code, n=50) | 96.0% | **82.0%** 🔻 | 2,281 → 498 chars |
-| Tool calls (opencode prompt + tools, n=20) | 95.0% | **45.0%** 🔻 | 113 → 215 chars |
-| Eval wall time (first three rows) | 338 min | **31 min** | |
+| Benchmark | Base Qwen3.5-9B | Tom v1 | **Tom v2** | Avg. thinking (base → v1 → v2) |
+|---|:---:|:---:|:---:|:---:|
+| GSM8K (math, n=150) | 83.3% | 92.0% | **92.0%** | 12,020 → 302 → 446 chars |
+| MMLU-Pro (knowledge, n=150) | 70.7% | 74.0% | **75.3%** | 18,760 → 1,533 → 1,731 chars |
+| HumanEval (code, n=50) | 96.0% | 82.0% | **84.0%** 🔻 | 2,281 → 498 → 1,960 chars |
+| Tool calls (opencode prompt + tools, n=20) | 95.0% | 45.0% | **85.0%** | 113 → 215 → 136 chars |
+| Eval wall time (first three rows) | 338 min | 31 min | **40 min** | |
 
 > [!IMPORTANT]
-> **Read the gains carefully.** Tom isn't better at math or knowledge than the base model. The base model often overthinks. In 23 of its 25 GSM8K misses and 31 of its 44 MMLU-Pro misses, it was still thinking when it hit the 12,000-token limit and gave no answer. Tom thinks 10–40× less and nearly always answers. With an unlimited budget, the base model would probably score higher.
+> **Read the gains carefully.** Tom isn't better at math or knowledge than the base model. The base model often overthinks. In 23 of its 25 GSM8K misses and 31 of its 44 MMLU-Pro misses, it was still thinking when it hit the 12,000-token limit and gave no answer. Tom thinks 10–40× less and nearly always answers. With an unlimited budget, the base model scores higher: Qwen reports **82.5%** on MMLU-Pro for Qwen3.5-9B, against our 70.7% under the 12,000-token limit.
+
+**What v2 fixed and what it didn't:**
+
+- **Tool use: 45% → 85%.** v1 often answered without a tool call and invented the result (a README it never read, a page it never fetched). v2 called a tool in all 20 tasks and invented nothing. The 3 misses were cautious first steps that the strict check doesn't accept: a `glob` for test files before running pytest, a `glob` to check that `build/` exists before deleting it, and a `glob` for config files before searching them.
+- **Code: 82% → 84%, still 12 points below the base model.** v2 thinks about 4× longer on code and traces its examples, as the careful-thinking data teaches. But the score barely moved. With n=50, ±2 points is noise: 5 of v2's 8 misses were tasks that v1 solved. Once, the careful style ran away, with 35,000 characters of thinking.
 
 > [!WARNING]
-> **Two real regressions in v1:**
-> - **Code (−14 points).** All 9 HumanEval misses are plausible but wrong code, such as `s.split(", ")` where the task needs commas *or* spaces, or an operator-precedence slip. About 500 characters of thinking is too little to check edge cases.
-> - **Tool use (95% → 45%).** Given opencode's agent prompt and tools, Tom often answers directly instead of calling a tool, and he **invents the result**: a README he never read, a web page he never fetched. The cause is known. The training samples that used the opencode prompt had no tool definitions and no tool calls, so the model learned to "just answer" in that setting. **Don't use v1 as a coding agent.**
->
-> The fix for v2: add agent trajectories with real tool calls, and add "think long and check your work" examples for code and hard math. See [Roadmap](#roadmap).
+> **Use v2 for chat and small agent tasks.** For serious code, the base model is still better. The next step is v3: train Tom on the base model's own verified solutions. See [Roadmap](#roadmap).
 
 ## What Tom sounds like
 
@@ -157,10 +158,11 @@ flowchart LR
     P["Persona spec<br/><code>data/persona.md</code>"] --> T
     Q["1,106 user prompts<br/>10 categories<br/>(GLM-5.3)"] --> T
     B["GSM8K + MBPP<br/>with gold answers / tests"] --> T
-    T["Teacher writes<br/>#lt;tom_thoughts#gt; + answer<br/>(Gemini 4 Carbon, GLM-5.3)"] --> V{"Verify"}
-    V -- "math: gold number<br/>code: unit tests in sandbox<br/>format, length, tag leaks" --> D["1,809 passing examples<br/>→ 1,913 SFT samples"]
+    A["v2: 350 agent tasks<br/>+ 450 hard math / code"] --> T
+    T["Teacher writes<br/>#lt;tom_thoughts#gt; + answer<br/>or tool-call steps<br/>(Gemini 4 Carbon, GLM-5.3)"] --> V{"Verify"}
+    V -- "math: gold number<br/>code: unit tests in sandbox<br/>tools: names + args vs. schema<br/>format, length, tag leaks" --> D["2,478 passing examples<br/>→ 2,549 SFT samples"]
     V -- fail --> T
-    D --> L["QLoRA on Qwen3.5-9B<br/>r=16, 2 epochs<br/>1 × RTX 5070 Ti, 52 min"]
+    D --> L["QLoRA on Qwen3.5-9B<br/>r=16, 2 epochs<br/>1 × RTX 5070 Ti, 83 min"]
     L --> G["Merge → GGUF Q8<br/>→ Ollama"]
     G --> E["Same eval as the base model"]
 ```
@@ -190,22 +192,29 @@ Final mix: **Gemini** writes chat, advice, playful and all multi-turn conversati
 | Multi-turn conversations (2–4 turns, follow-ups written by GLM) | 103 (325 turns) | same, every turn |
 | GSM8K train | 443 | the gold number must appear in the answer |
 | MBPP train | 296 | the code must pass the unit tests (network-isolated sandbox) |
+| **v2:** agent trajectories (explore, fix, run, create, multi-step, web, no-tool) | 229 | tool names and arguments must match opencode's real tool schema; tasks that need the project must call tools, general questions must not |
+| **v2:** careful thinking, hard GSM8K train problems | 195 | gold number; thinking 80–700 words, with a second check of the result |
+| **v2:** careful thinking, MBPP test tasks | 245 | unit tests; Tom traces the code on the examples and one edge case |
 
-Failed examples were retried up to 3 times, then dropped. 60 prompts are held out for persona tests.
+Failed examples were retried up to 3 times, then dropped. 60 prompts and 10 agent tasks are held out.
+
+**Agent trajectories.** GLM-5.3 writes the whole episode: Tom's short thoughts, 1–4 steps of tool calls, simulated tool results in opencode's output format (sometimes an error that Tom must handle), and a final answer that uses only what the tools showed. The tool results are simulated, not real runs. In training, these samples are rendered with opencode's full system prompt and tool definitions, and the loss covers every Tom step, not only the last one. The 20 eval tool tasks are excluded from the task pool.
+
+**Careful thinking.** v1 thought about 500 characters on code, too little to catch edge cases. These examples show Tom slowing down: he re-reads the task, names the small requirements, solves it, then checks it. None of the sources overlap the eval sets (the eval uses GSM8K *test* and HumanEval).
 
 Teachers write thoughts in `<tom_thoughts>` tags, because some API providers strip or rewrite `<think>`. They're converted to Qwen's `reasoning_content` before training.
 
 ### 3. Training
 
 - **QLoRA** (Unsloth): 4-bit base, rank 16, α 32, adapters on the attention and MLP projections (29M trainable parameters, 0.3%).
-- **Loss only on Tom's last reply**: thinking plus answer. System, user and earlier turns are masked out.
+- **Loss only on Tom's turns after the last user message**: thinking, tool calls and answer. System, user, tool results and earlier turns are masked out.
 - Multi-turn chats become one sample per turn, because Qwen's chat template keeps the thinking only for the last turn.
-- Mixed system prompts so the persona holds everywhere: none (47%), short generic (39%), opencode's full agent prompt (14%).
-- Learning rate 1e-4, cosine schedule, 2 epochs, 480 steps. Validation loss went from 2.32 to 1.43.
+- Mixed system prompts so the persona holds everywhere: none (45%), short generic (37%), opencode's full agent prompt with tool definitions (18%).
+- Learning rate 1e-4, cosine schedule, 2 epochs. v1: 480 steps, validation loss 1.51 → 1.43. v2: 638 steps, 83 minutes, validation loss 1.34 → 1.27. The two losses don't compare directly, because v2's validation set has more easy-to-predict tool calls and code.
 
 ### Cost
 
-About **$12 of OpenRouter credit** for everything: teacher pilots, prompt generation, about 1,850 examples and retries. Training and evaluation ran on one RTX 5070 Ti (16 GB).
+About **$14.50 of OpenRouter credit** for everything: teacher pilots, prompt generation, about 1,850 v1 examples, and for v2 about $1.60 of agent trajectories and $0.90 of careful-thinking examples, retries included. Training and evaluation ran on one RTX 5070 Ti (16 GB).
 
 ## Run it
 
@@ -215,31 +224,31 @@ The LoRA adapter (116 MB) is attached to the [latest release](../../releases/lat
 # 1. get the code and the adapter
 git clone https://github.com/otherland1312/tom && cd tom
 uv sync
-# download tom-v1-adapter.tar.gz from the release, then:
-mkdir -p runs/tom-v1 && tar -xzf tom-v1-adapter.tar.gz -C runs/tom-v1
+# download tom-v2-adapter.tar.gz from the release, then:
+mkdir -p runs/tom-v2 && tar -xzf tom-v2-adapter.tar.gz -C runs/tom-v2
 
 # 2. merge into the 16-bit base model (downloads Qwen3.5-9B)
-uv run python tools/merge.py runs/tom-v1
+uv run python tools/merge.py runs/tom-v2
 
 # 3. convert to GGUF Q8 with llama.cpp
 #    use a commit before 2280f0fd: later converters fuse tensors that Ollama 0.40 can't load yet
 git clone https://github.com/ggml-org/llama.cpp ../llama.cpp && git -C ../llama.cpp checkout 1a0b56ce
 PYTHONPATH=../llama.cpp/gguf-py uv run python ../llama.cpp/convert_hf_to_gguf.py \
-    runs/tom-v1/merged --outtype q8_0 --outfile runs/tom-v1/gguf/tom-v1-q8_0.gguf
+    runs/tom-v2/merged --outtype q8_0 --outfile runs/tom-v2/gguf/tom-v2-q8_0.gguf
 
 # 4. run in Ollama
-cat > runs/tom-v1/Modelfile <<'EOF'
-FROM ./gguf/tom-v1-q8_0.gguf
+cat > runs/tom-v2/Modelfile <<'EOF'
+FROM ./gguf/tom-v2-q8_0.gguf
 PARAMETER temperature 0.6
 PARAMETER top_p 0.95
 PARAMETER top_k 20
 PARAMETER num_ctx 32768
 EOF
-ollama create tom-v1:q8 -f runs/tom-v1/Modelfile
-ollama run tom-v1:q8
+ollama create tom-v2:q8 -f runs/tom-v2/Modelfile
+ollama run tom-v2:q8
 ```
 
-You can select it in **opencode** through Ollama's OpenAI-compatible endpoint, but v1 is unreliable with tools (see Results). Use it for chat.
+You can select it in **opencode** through Ollama's OpenAI-compatible endpoint. v2 calls tools reliably for small tasks, but it was trained on 1–4 tool steps, so it isn't built for long agent sessions yet. The v1 adapter stays on the [v1 release](../../releases/tag/v1).
 
 ## Reproduce
 
@@ -249,34 +258,44 @@ echo "OPENROUTER_API_KEY=sk-or-..." > .env
 
 uv run python tools/gen_prompts.py         # user prompts            (~$0.15)
 uv run python tools/gen_data.py            # teacher examples        (~$8)
-uv run python tools/build_sft.py           # → data/sft/{train,val}.jsonl
-uv run python tools/train.py --out runs/tom-v1
-uv run python eval/run_eval.py tom-v1:q8 --tag v1
+uv run python tools/gen_agent.py tasks     # v2: agent tasks         (cents)
+uv run python tools/gen_agent.py traj      # v2: agent trajectories  (~$1.60)
+uv run python tools/gen_careful.py         # v2: careful thinking    (~$0.90)
+uv run python tools/build_sft.py --v2      # → data/sft_v2/{train,val}.jsonl
+uv run python tools/train.py --data data/sft_v2 --out runs/tom-v2
+uv run python eval/run_eval.py tom-v2:q8 --tag v2
+uv run python tools/eval_model.py tom-v2:q8 --only tools
 ```
 
-The finished SFT set is already in [`data/sft/`](data/sft/), so you can skip the paid steps and train right away.
+The finished SFT sets are already in [`data/sft/`](data/sft/) (v1) and [`data/sft_v2/`](data/sft_v2/) (v2), so you can skip the paid steps and train right away.
 
 | Path | What it is |
 |---|---|
 | `data/persona.md` | The persona spec the teachers followed |
 | `data/prompts/generated.jsonl` | The 1,106 generated user prompts |
-| `data/sft/` | Training and validation samples, plus held-out prompts |
+| `data/prompts/agent_tasks.jsonl` | The 350 generated agent tasks (v2) |
+| `data/sft/`, `data/sft_v2/` | Training and validation samples, plus held-out prompts and agent tasks |
 | `tools/` | Generation, verification, training, merge |
-| `eval/run_eval.py` | The capability eval used for both models |
+| `eval/run_eval.py` | The capability eval used for all models |
+| `tools/eval_model.py` | The tool-call eval (20 tasks, opencode prompt and tools) |
 | `eval/results/` | Per-item results and summaries |
 
 ## Limits
 
 - **Verses often don't rhyme** ("carry / quick"). They're weaker than in the training data. The rhythm and the topic usually fit, but true rhymes are rare.
 - **Short thinking can let slips through**, as in "five to five" above. In an early test, Tom also got 27 − 9 wrong (he said 8). Math and knowledge scores held up, but single answers can still go wrong, and code suffers most (see Results).
-- **No tool use in v1** (see Results).
+- **Code is 12 points below the base model** in v2 (see Results).
+- **Short agent tasks only.** The agent training data has 1–4 tool steps with simulated tool results. Long sessions with many steps haven't been trained or tested.
 - **English only.**
-- Persona quality has only been checked by reading samples so far. A blind judged comparison on the 60 held-out prompts hasn't been done yet.
+- Persona quality has only been checked by reading samples so far. A blind judged comparison on the 60 held-out prompts hasn't been done yet. The samples above are from v1.
 
 ## Roadmap
 
-- [ ] **Agent data.** Run real opencode tasks with the base model, keep the successful tool-call trajectories, and let the teacher rewrite only the thinking and prose into Tom's voice. The tool calls stay unchanged.
-- [ ] **Careful-thinking data.** About 500 examples where Tom thinks as long as the problem needs and checks his result, for code, hard math and knowledge questions.
+- [x] **Agent data** (v2). Tool-call trajectories in Tom's voice, validated against opencode's tool schema. Tool use went from 45% to 85%.
+- [x] **Careful-thinking data** (v2). 440 examples where Tom thinks as long as the problem needs and checks his result. Code moved only from 82% to 84%.
+- [ ] **v3: code back to base level.** The base model solves a few thousand coding tasks with tests, only the passing solutions are kept, and a teacher retells the thinking in Tom's voice without changing the code. Measure on harder tests (HumanEval+, LiveCodeBench) too.
+- [ ] **Thinking-budget experiment.** Base and Tom at 200 / 1k / 4k / 12k thinking tokens: does jumpy, short thinking hurt reasoning, or does the base model mostly think too long?
+- [ ] **Real agent runs.** Longer trajectories with real tool results, and a SWE-bench Verified subset with the same harness for base and Tom.
 - [ ] **Better verses.** A rhyme checker in the verification step.
 - [ ] **Persona eval.** A blind judged comparison on the 60 held-out prompts.
 
@@ -287,4 +306,4 @@ The finished SFT set is already in [`data/sft/`](data/sft/), so you can skip the
 - Benchmarks: GSM8K, MBPP, HumanEval, MMLU-Pro (see `tools/get_data.py`).
 - Tom Bombadil is a character created by J.R.R. Tolkien. This is an unofficial, non-commercial fan project, not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises. No text from the books is used. All verses were written by the models.
 
-<sub>Built with AI assistance: Claude (Anthropic) wrote most of the code and the data pipeline under the PI's direction. Teacher models are listed above.</sub>
+<sub>Built with AI assistance: Claude (Anthropic) wrote most of the code and the data pipeline under the PI's direction. Teacher models are listed above. The banner was generated with Nano Banana Pro (Google) through Krea.</sub>
