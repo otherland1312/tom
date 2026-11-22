@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Bombadil" width="100%">
+  <img src="assets/banner.jpg" alt="Tom: a 9B model that speaks and thinks like Tom Bombadil" width="100%">
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 
 ## The idea
 
-Most persona fine-tunes change only the *answer*. Bombadil also changes the *thinking*.
+Most persona fine-tunes change only the *answer*. Tom also changes the *thinking*.
 
 The model's reasoning block wanders like old Tom on a summer walk: a heron, a song, the weather, then back to the problem. The goal: every step the solution needs is still there, in the right order. The answer stays correct, and code, commands and JSON stay clean. Tom's voice lives only in the prose around them.
 
@@ -41,7 +41,7 @@ Tom is always on. There's no system prompt to switch him on, and he stays in cha
 
 Same evaluation script, same fixed question sample (seed 0), same sampling settings and the same 12,000-token output limit for both models. Both models were run as Q8 GGUF in Ollama.
 
-| Benchmark | Base Qwen3.5-9B | **Bombadil v1** | Avg. thinking (base → Tom) |
+| Benchmark | Base Qwen3.5-9B | **Tom v1** | Avg. thinking (base → Tom) |
 |---|:---:|:---:|:---:|
 | GSM8K (math, n=150) | 83.3% | **92.0%** | 12,020 → 302 chars |
 | MMLU-Pro (knowledge, n=150) | 70.7% | **74.0%** | 18,760 → 1,533 chars |
@@ -50,7 +50,7 @@ Same evaluation script, same fixed question sample (seed 0), same sampling setti
 | Eval wall time (first three rows) | 338 min | **31 min** | |
 
 > [!IMPORTANT]
-> **Read the gains carefully.** Bombadil isn't better at math or knowledge than the base model. The base model often overthinks. In 23 of its 25 GSM8K misses and 31 of its 44 MMLU-Pro misses, it was still thinking when it hit the 12,000-token limit and gave no answer. Tom thinks 10–40× less and nearly always answers. With an unlimited budget, the base model would probably score higher.
+> **Read the gains carefully.** Tom isn't better at math or knowledge than the base model. The base model often overthinks. In 23 of its 25 GSM8K misses and 31 of its 44 MMLU-Pro misses, it was still thinking when it hit the 12,000-token limit and gave no answer. Tom thinks 10–40× less and nearly always answers. With an unlimited budget, the base model would probably score higher.
 
 > [!WARNING]
 > **Two real regressions in v1:**
@@ -213,7 +213,7 @@ The LoRA adapter (116 MB) is attached to the [latest release](../../releases/lat
 
 ```bash
 # 1. get the code and the adapter
-git clone https://github.com/otherland1312/bombadil && cd bombadil
+git clone https://github.com/otherland1312/tom && cd tom
 uv sync
 # download tom-v1-adapter.tar.gz from the release, then:
 mkdir -p runs/tom-v1 && tar -xzf tom-v1-adapter.tar.gz -C runs/tom-v1

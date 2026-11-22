@@ -1,8 +1,9 @@
-"""QLoRA fine-tune of Qwen3.5-9B on the Bombadil SFT set (Unsloth).
+"""QLoRA fine-tune of Qwen3.5-9B on the Tom SFT set (Unsloth).
 
 Usage: uv run python tools/train.py [--epochs 2 --lr 1e-4 --rank 16 --max-steps 0 --out runs/tom-v1]
-Loss is computed ONLY on the last assistant message (thinking + answer); system, user
-and earlier turns are masked out.
+Loss is computed only on the assistant messages after the last user message (thinking,
+tool calls and answer); system, user, tool results and earlier turns are masked out.
+Rows with "tools": true are rendered with the opencode tool definitions.
 """
 import argparse, json, math
 from pathlib import Path
@@ -17,6 +18,7 @@ ap.add_argument("--max-len", type=int, default=8192)
 ap.add_argument("--max-steps", type=int, default=0, help=">0 for a smoke test")
 ap.add_argument("--accum", type=int, default=8)
 ap.add_argument("--out", default="runs/tom-v1")
+ap.add_argument("--data", default="data/sft")
 a = ap.parse_args()
 
 from unsloth import FastLanguageModel  # must come before transformers
@@ -35,28 +37,36 @@ model.print_trainable_parameters()
 import collections; print(collections.Counter(n.split(".")[-3] for n, p in model.named_parameters() if p.requires_grad and "lora_A" in n))
 
 
+TOOLS = json.loads((ROOT / "data/opencode_capture/tools.json").read_text())
+
+
 def encode(row):
-    msgs = row["messages"]
-    full = tok.apply_chat_template(msgs, tokenize=False)
-    prompt = tok.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True)
-    assert full.startswith(prompt), "template prefix mismatch"
-    p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
-    f_ids = tok(full, add_special_tokens=False)["input_ids"]
-    assert f_ids[: len(p_ids)] == p_ids, "token prefix mismatch"
-    f_ids = f_ids[: a.max_len]
-    labels = [-100] * len(p_ids) + f_ids[len(p_ids):]
-    return {"input_ids": f_ids, "attention_mask": [1] * len(f_ids), "labels": labels[: len(f_ids)]}
+    msgs, tools = json.loads(row["m"]), (TOOLS if row["tools"] else None)
+    render = lambda ms, gen=False: tok.apply_chat_template(ms, tools=tools, tokenize=False, add_generation_prompt=gen)
+    ids_of = lambda s: tok(s, add_special_tokens=False)["input_ids"]
+    full = render(msgs); f_ids = ids_of(full)
+    labels = [-100] * len(f_ids)
+    last_user = max(i for i, m in enumerate(msgs) if m["role"] == "user")
+    for i in range(last_user + 1, len(msgs)):
+        if msgs[i]["role"] != "assistant": continue
+        p, e = render(msgs[:i], gen=True), render(msgs[: i + 1])
+        assert full.startswith(p) and full.startswith(e), "template prefix mismatch"
+        p_ids, e_ids = ids_of(p), ids_of(e)
+        assert f_ids[: len(e_ids)] == e_ids and e_ids[: len(p_ids)] == p_ids, "token prefix mismatch"
+        labels[len(p_ids): len(e_ids)] = f_ids[len(p_ids): len(e_ids)]
+    return {"input_ids": f_ids, "attention_mask": [1] * len(f_ids), "labels": labels}
 
 
 def load(name):
-    rows = [json.loads(l) for l in open(ROOT / f"data/sft/{name}.jsonl")]
-    ds = Dataset.from_list([{"messages": r["messages"]} for r in rows])
-    return ds.map(encode, remove_columns=["messages"])
+    rows = [json.loads(l) for l in open(ROOT / a.data / f"{name}.jsonl")]
+    ds = Dataset.from_list([{"m": json.dumps(r["messages"]), "tools": bool(r.get("tools"))} for r in rows])
+    ds = ds.map(encode, remove_columns=["m", "tools"])
+    n = len(ds); ds = ds.filter(lambda x: len(x["input_ids"]) <= a.max_len)  # drop, never cut off labels
+    print(f"{name}: {len(ds)} samples, dropped {n - len(ds)} longer than {a.max_len} tokens")
+    return ds
 
 
 train, val = load("train"), load("val")
-n_trunc = sum(1 for x in train if len(x["input_ids"]) >= a.max_len)
-print(f"train {len(train)} val {len(val)} truncated {n_trunc}")
 
 steps_per_epoch = math.ceil(len(train) / a.accum)
 args = TrainingArguments(

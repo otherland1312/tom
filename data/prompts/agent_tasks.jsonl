@@ -1,0 +1,350 @@
+{"id": "agent0000", "cat": "explore", "prompt": "What does scripts/cleanup.py actually do? Open it up and walk me through the main flow step by step."}
+{"id": "agent0001", "cat": "explore", "prompt": "read go.mod and explain the dependencies we're pulling in"}
+{"id": "agent0002", "cat": "explore", "prompt": "find all shell scripts ending in .sh at the repo root and tell me what each one does"}
+{"id": "agent0003", "cat": "explore", "prompt": "where's the function that computes monthly aggregates? I want to see its implementation"}
+{"id": "agent0004", "cat": "explore", "prompt": "Show me the contents of scripts/deploy.sh, I need to verify the rsync flags"}
+{"id": "agent0005", "cat": "explore", "prompt": "search the whole project for occurrences of 'user_id' and give me a count per file"}
+{"id": "agent0006", "cat": "explore", "prompt": "search the codebase for 'parse_config' and show me which files call it"}
+{"id": "agent0007", "cat": "explore", "prompt": "read the docker-compose.yml and explain what services we're running"}
+{"id": "agent0008", "cat": "explore", "prompt": "find all references to BaseModel and tell me if any models don't inherit from it"}
+{"id": "agent0009", "cat": "explore", "prompt": "Where's the entry point for this web app? main.go, index.js, whatever it is"}
+{"id": "agent0010", "cat": "explore", "prompt": "read the README and then explain how the data pipeline in pipeline/ works"}
+{"id": "agent0011", "cat": "explore", "prompt": "Find every place we call db.query directly instead of the repository layer"}
+{"id": "agent0012", "cat": "explore", "prompt": "Which file contains the schema definitions? Something with CREATE TABLE statements"}
+{"id": "agent0013", "cat": "explore", "prompt": "What does the function `parse_metrics_payload` in utils do? Walk me through it step by step"}
+{"id": "agent0014", "cat": "explore", "prompt": "what does the middleware in src/auth do exactly? walk me through it"}
+{"id": "agent0015", "cat": "explore", "prompt": "what does the stuff in scripts/migrate_db.sh actually do? walk me through it"}
+{"id": "agent0016", "cat": "explore", "prompt": "There's a hardcoded string 'legacy-v1' somewhere in the codebase — find all occurrences"}
+{"id": "agent0017", "cat": "explore", "prompt": "find where errors get logged in this Go service and explain the setup"}
+{"id": "agent0018", "cat": "explore", "prompt": "Which module handles webhook signature verification? Search for hmac and show the relevant code"}
+{"id": "agent0019", "cat": "explore", "prompt": "grep for the string 'deprecated' across the Go packages and show me matching lines"}
+{"id": "agent0020", "cat": "explore", "prompt": "Find every file in the repo that references DATABASE_URL and tell me what each one does with it."}
+{"id": "agent0021", "cat": "explore", "prompt": "find our main entry point file and summarize what happens on startup"}
+{"id": "agent0022", "cat": "explore", "prompt": "Find all shell scripts under bin/ and give me a one-line summary of each one's purpose."}
+{"id": "agent0023", "cat": "explore", "prompt": "what does the middleware in src/middleware/auth.ts check for? just explain, don't change anything"}
+{"id": "agent0024", "cat": "explore", "prompt": "Find all files ending in .env or .env.* — I think we committed one by accident"}
+{"id": "agent0025", "cat": "explore", "prompt": "Find the config file for the Go service, read it, and explain what each environment variable it loads controls."}
+{"id": "agent0026", "cat": "explore", "prompt": "There's a TODO about retry logic somewhere in the utils directory. Search the whole project for TODO comments and list them with file names and line numbers."}
+{"id": "agent0027", "cat": "explore", "prompt": "Search for the string 'deprecated' across the JS source and list which functions are flagged so I know what to avoid touching."}
+{"id": "agent0028", "cat": "explore", "prompt": "open main.py and explain the argument parsing section"}
+{"id": "agent0029", "cat": "explore", "prompt": "Which files import from '../types'? Search and give me a grouped list so I can see what depends on the shared types module."}
+{"id": "agent0030", "cat": "explore", "prompt": "which file implements the rate limiter? explain how it works"}
+{"id": "agent0031", "cat": "explore", "prompt": "where's the config loader defined? find it and read the whole thing for me"}
+{"id": "agent0032", "cat": "explore", "prompt": "Find the dockerfile(s) in this project and tell me what base image they use"}
+{"id": "agent0033", "cat": "explore", "prompt": "read README.md and then explain how the dev server boots up, I wanna know the actual entry point"}
+{"id": "agent0034", "cat": "explore", "prompt": "read src/db/migrations/004_add_orders.sql and tell me what it changes"}
+{"id": "agent0035", "cat": "explore", "prompt": "Read the Makefile and tell me what the default target runs and what each subcommand does."}
+{"id": "agent0036", "cat": "explore", "prompt": "Search the codebase for any hardcoded API keys or secrets that shouldn't be committed. Just find them, don't change anything."}
+{"id": "agent0037", "cat": "explore", "prompt": "Find the file that defines our Zod schemas for the /user endpoints"}
+{"id": "agent0038", "cat": "explore", "prompt": "Where is the API key loaded from env vars? Search for anything reading environment variables"}
+{"id": "agent0039", "cat": "explore", "prompt": "explain the state management setup in src/store — what stores exist and how they connect?"}
+{"id": "agent0040", "cat": "explore", "prompt": "grep for 'session_token' across the project, I think it's hardcoded somewhere"}
+{"id": "agent0041", "cat": "explore", "prompt": "Read the Dockerfile and explain what the second build stage copies over"}
+{"id": "agent0042", "cat": "explore", "prompt": "I keep seeing a symbol called `AppContext` — where is it defined and what's in it?"}
+{"id": "agent0043", "cat": "explore", "prompt": "I keep seeing a function called normalizePayload in this codebase but can't remember where it's defined. Search for it and show me the definition plus its call sites."}
+{"id": "agent0044", "cat": "explore", "prompt": "find the file that declares our CLI flags, I forgot where the argparse setup lives"}
+{"id": "agent0045", "cat": "explore", "prompt": "Locate the middleware folder and read through the auth middleware file. Explain what checks it performs before a request reaches the controllers."}
+{"id": "agent0046", "cat": "explore", "prompt": "There's some weird regex in parser.ts. Open that file and explain what the pattern on line 40-ish is matching."}
+{"id": "agent0047", "cat": "explore", "prompt": "Read README.md and the CONTRIBUTING.md, then tell me how tests are supposed to be run"}
+{"id": "agent0048", "cat": "explore", "prompt": "Search for the string 'password' across the repo to check we're not logging credentials anywhere"}
+{"id": "agent0049", "cat": "explore", "prompt": "Read the Makefile and tell me what `make setup` actually does step by step"}
+{"id": "agent0050", "cat": "explore", "prompt": "What does scripts/backup.sh do? Walk me through it before I run it"}
+{"id": "agent0051", "cat": "explore", "prompt": "Find where we define the retry policy for the http client"}
+{"id": "agent0052", "cat": "explore", "prompt": "Where is the retry logic for the HTTP client? Look for backoff or retry"}
+{"id": "agent0053", "cat": "explore", "prompt": "Search the Rust crate for the struct ConnectionPool and explain how it manages pool sizing and eviction."}
+{"id": "agent0054", "cat": "explore", "prompt": "grep for hardcoded URLs, we need to move them into settings"}
+{"id": "agent0055", "cat": "explore", "prompt": "Locate any test files related to the auth module"}
+{"id": "agent0056", "cat": "explore", "prompt": "what does the 'utils' directory actually contain? feels like a dumping ground"}
+{"id": "agent0057", "cat": "explore", "prompt": "Find where we define the retry logic for HTTP requests and read that file for me"}
+{"id": "agent0058", "cat": "explore", "prompt": "Search for hardcoded API keys or tokens, anything like 'sk-' or 'Bearer'"}
+{"id": "agent0059", "cat": "explore", "prompt": "Find where the logger is initialized and explain how log levels are configured across environments."}
+{"id": "agent0060", "cat": "explore", "prompt": "Where does the app validate incoming JWT tokens? Search for something like verify or jwt and show me the file"}
+{"id": "agent0061", "cat": "explore", "prompt": "search the codebase for 'TODO(maria)' — anything she left unfinished?"}
+{"id": "agent0062", "cat": "explore", "prompt": "find any TypeScript files under src/ that import from utils/logger and explain what they're using it for"}
+{"id": "agent0063", "cat": "explore", "prompt": "open the test folder and give me a quick summary of what's covered"}
+{"id": "agent0064", "cat": "explore", "prompt": "Locate any hardcoded IP addresses or URLs in the source — doing a security review"}
+{"id": "agent0065", "cat": "explore", "prompt": "locate the function that builds the PDF invoice, I forget the filename"}
+{"id": "agent0066", "cat": "explore", "prompt": "I need to understand the checkout flow. Find where the checkout handler lives and explain what it does end to end."}
+{"id": "agent0067", "cat": "explore", "prompt": "Search the repo for 'TODO' comments in the src directory, I want to see what's still unfinished"}
+{"id": "agent0068", "cat": "explore", "prompt": "Explain what the `transform_batch` function does in etl/pipeline.py, especially the date handling part"}
+{"id": "agent0069", "cat": "explore", "prompt": "what's in scripts/backup.sh? just show me the file"}
+{"id": "agent0070", "cat": "fix", "prompt": "Dockerfile still installs requirements for the old service name, update the COPY path."}
+{"id": "agent0071", "cat": "fix", "prompt": "Fix the flaky test in test_upload.py — it uses a fixed timestamp and fails when run after midnight. Use a fixture instead."}
+{"id": "agent0072", "cat": "fix", "prompt": "settings.json has maxConcurrentBuilds: 8, we agreed on 4."}
+{"id": "agent0073", "cat": "fix", "prompt": "Fix the broken anchor link in docs/getting-started.md, section 'setup' doesn't exist anymore"}
+{"id": "agent0074", "cat": "fix", "prompt": "The timeout in requests/session.py is hardcoded to 5 seconds, bump it to 30."}
+{"id": "agent0075", "cat": "fix", "prompt": "Change MAX_CONNECTIONS in src/constants.rs from 100 to 250 and update the doc comment."}
+{"id": "agent0076", "cat": "fix", "prompt": "Fix the off-by-one in the loop in parser.rs — it skips the first line of the input."}
+{"id": "agent0077", "cat": "fix", "prompt": "Remove the deprecated `fmt.Sprintf` usage the linter keeps flagging, use strconv.Itoa instead."}
+{"id": "agent0078", "cat": "fix", "prompt": "The docker-compose port is 8080 but the app listens on 3000, just align them."}
+{"id": "agent0079", "cat": "fix", "prompt": "Fix the shell script: it's missing quotes around $FILE_PATH so paths with spaces break."}
+{"id": "agent0080", "cat": "fix", "prompt": "Fix: the sort comparator in utils.ts isn't stable for equal timestamps."}
+{"id": "agent0081", "cat": "fix", "prompt": "The hardcoded paths in migrate.py point to /home/dev, move them into a constants module at the top of the file."}
+{"id": "agent0082", "cat": "fix", "prompt": "the sortOrder variable in table.tsx is misspelled 'sortOrdr', fix it everywhere please"}
+{"id": "agent0083", "cat": "fix", "prompt": "The `fech_user` typo in auth.py propagates through 4 files, please fix."}
+{"id": "agent0084", "cat": "fix", "prompt": "The env var is read as DEBUG but the README says VERBOSE — rename it everywhere."}
+{"id": "agent0085", "cat": "fix", "prompt": "The timeout in config.yaml is still 30, bump it to 90 please."}
+{"id": "agent0086", "cat": "fix", "prompt": "The retry count in client_config.json is 3, we agreed on 5 after last week's incident. Update it."}
+{"id": "agent0087", "cat": "fix", "prompt": "Small refactor: extract the duplicate regex matching into a helper function in scrape.ts"}
+{"id": "agent0088", "cat": "fix", "prompt": "config.yaml: the log level says debug, change it to warning before we ship."}
+{"id": "agent0089", "cat": "fix", "prompt": "Consolidate these two nearly identical helper functions in helpers.ts into one."}
+{"id": "agent0090", "cat": "fix", "prompt": "The cron schedule in deploy.sh is wrong, it should run at 2am not 2pm, fix the hour field"}
+{"id": "agent0091", "cat": "fix", "prompt": "There's an unused import of os in main.py, remove it and run the linter"}
+{"id": "agent0092", "cat": "fix", "prompt": "The API timeout in config.yaml is set to 5 seconds but we need 30, can you bump it?"}
+{"id": "agent0093", "cat": "fix", "prompt": "Shell script fails if $HOME is unset — add a fallback default in backup.sh."}
+{"id": "agent0094", "cat": "fix", "prompt": "The endpoint path in services/auth.ts still says /v1/login, it's /v2/login now. Rename it."}
+{"id": "agent0095", "cat": "fix", "prompt": "Fix the off-by-one in the pagination slice, we're skipping the last item on every page."}
+{"id": "agent0096", "cat": "fix", "prompt": "Fix the off-by-one in the pagination slice, we're skipping the first result."}
+{"id": "agent0097", "cat": "fix", "prompt": "Rename the 'dist' folder to 'build' in the deploy script and in .gitignore."}
+{"id": "agent0098", "cat": "fix", "prompt": "Rename authMiddleware to requireAuth across the repo for consistency with the other middleware"}
+{"id": "agent0099", "cat": "fix", "prompt": "The retry delay in worker.py is hardcoded to 500ms, drop it to 200ms."}
+{"id": "agent0100", "cat": "fix", "prompt": "Bump the retry count in .env.example from 3 to 5, and fix the typo in the comment above it."}
+{"id": "agent0101", "cat": "fix", "prompt": "In styles.css the breakpoint is 768 but our design docs say 720, update it."}
+{"id": "agent0102", "cat": "fix", "prompt": "Split that monster validate() function into validate_email and validate_phone."}
+{"id": "agent0103", "cat": "fix", "prompt": "Bump the log retention in logrotate.conf from 7 to 30 days."}
+{"id": "agent0104", "cat": "fix", "prompt": "Bug: the form submits twice when you hit Enter fast. Can you debounce the submit handler in ContactForm.tsx?"}
+{"id": "agent0105", "cat": "fix", "prompt": "Fix the regex in validate.ts — it rejects emails with plus signs in the local part."}
+{"id": "agent0106", "cat": "fix", "prompt": "The pagination limit in api/handlers.py should be 50, not 25. Change it and update the test."}
+{"id": "agent0107", "cat": "fix", "prompt": "Fix the off-by-one error in the pagination logic in listController.js, page 2 shows page 1 results"}
+{"id": "agent0108", "cat": "fix", "prompt": "Refactor get_user_data() in utils/fetch.py into two smaller functions, one for validation."}
+{"id": "agent0109", "cat": "fix", "prompt": "the seed script writes dates as strings, switch to proper datetime objects in seed_data.py"}
+{"id": "agent0110", "cat": "fix", "prompt": "Fix the typo in the env var name — it should be DATABASE_URL not DATABSE_URL in db.ts."}
+{"id": "agent0111", "cat": "fix", "prompt": "Small refactor: extract the repeated currency formatting logic in invoice.py into a helper function."}
+{"id": "agent0112", "cat": "fix", "prompt": "Refactor renderCard() in Card.jsx to use the className prop instead of inline styles"}
+{"id": "agent0113", "cat": "fix", "prompt": "In routes.py the login endpoint returns 500 instead of 401 on bad credentials. Should be 401."}
+{"id": "agent0114", "cat": "fix", "prompt": "The strip() call is missing in get_username(), causing trailing whitespace to break lookups"}
+{"id": "agent0115", "cat": "fix", "prompt": "utils.py has a typo in the function name calculate_summmary, rename it to calculate_summary everywhere"}
+{"id": "agent0116", "cat": "fix", "prompt": "Change DATABASE_URL default in .env.example to point at the staging instance instead of localhost."}
+{"id": "agent0117", "cat": "fix", "prompt": "The Dockerfile still uses port 8080 but we switched to 3000, can you update the EXPOSE and the README?"}
+{"id": "agent0118", "cat": "fix", "prompt": "Rename the branch name variable in deploy.sh from `master` to `main`, it's failing on CI."}
+{"id": "agent0119", "cat": "fix", "prompt": "Bug: datepicker sends dates in MM/DD/YYYY, backend expects ISO 8601."}
+{"id": "agent0120", "cat": "fix", "prompt": "The timeout in config.yaml is set to 30s but the API sometimes takes longer — bump it to 120s."}
+{"id": "agent0121", "cat": "fix", "prompt": "In Cargo.toml bump the serde dependency to 1.0.195 and fix the unused import warning in lib.rs."}
+{"id": "agent0122", "cat": "fix", "prompt": "config.yaml still points at the staging DB URL, please switch it back to prod."}
+{"id": "agent0123", "cat": "fix", "prompt": "Fix the typo in the error message: 'recieved' should be 'received'."}
+{"id": "agent0124", "cat": "fix", "prompt": "The CSV export crashes when a field is None. Add a fallback to empty string please."}
+{"id": "agent0125", "cat": "fix", "prompt": "In utils.go, the trimWhitespace function mutates the input slice. Make it return a copy instead."}
+{"id": "agent0126", "cat": "fix", "prompt": "Strip the deprecated `callback` parameter from submitForm in form.js, nobody uses it anymore."}
+{"id": "agent0127", "cat": "fix", "prompt": "Change MAX_RETRIES from 3 to 5 in constants.go, some uploads fail on flaky networks"}
+{"id": "agent0128", "cat": "fix", "prompt": "Move the magic number 86400 into a SECONDS_PER_DAY constant at the top of scheduler.rs."}
+{"id": "agent0129", "cat": "fix", "prompt": "Please update DATABASE_URL in .env to point to the new staging host"}
+{"id": "agent0130", "cat": "fix", "prompt": "Can you change the default port in server.py from 8000 to 8080? It conflicts with another service"}
+{"id": "agent0131", "cat": "fix", "prompt": "In Makefile the lint target still points at src/, but the code moved to lib/. Update the paths."}
+{"id": "agent0132", "cat": "fix", "prompt": "In main.go, change the log level from debug to warn — production logs are way too noisy."}
+{"id": "agent0133", "cat": "fix", "prompt": "Go vet flags an unused variable in cmd/server/main.go, clean that up."}
+{"id": "agent0134", "cat": "fix", "prompt": "Rename `user_id` to `accountId` in the config struct in main.go and update the usages."}
+{"id": "agent0135", "cat": "fix", "prompt": "Bug: cron schedule says '0 5 * * *' but backups should run at 2am. Fix in scheduler.rs."}
+{"id": "agent0136", "cat": "fix", "prompt": "The default locale in src/config.ts is wrong, it should be 'en-GB' not 'en_US'."}
+{"id": "agent0137", "cat": "fix", "prompt": "Rename `getUserData` to `fetchUserData` in auth.py, it's confusing next to the other getters."}
+{"id": "agent0138", "cat": "fix", "prompt": "Small cleanup: rename `tmp` to `parsedRows` in transform.js, it's confusing."}
+{"id": "agent0139", "cat": "fix", "prompt": "Bug: the login form crashes when the email field is empty, can you add a guard in handleSubmit?"}
+{"id": "agent0140", "cat": "run", "prompt": "build the docker image with the dev tag and tell me the resulting image id"}
+{"id": "agent0141", "cat": "run", "prompt": "diff the working tree against main"}
+{"id": "agent0142", "cat": "run", "prompt": "git branch -a show me all branches"}
+{"id": "agent0143", "cat": "run", "prompt": "pip install requirements.txt and verify no errors"}
+{"id": "agent0144", "cat": "run", "prompt": "show me the last 10 commits"}
+{"id": "agent0145", "cat": "run", "prompt": "run build.sh and see if it compiles"}
+{"id": "agent0146", "cat": "run", "prompt": "git status please, want to see what's changed before I commit"}
+{"id": "agent0147", "cat": "run", "prompt": "git branch -a so I can see all the remote branches"}
+{"id": "agent0148", "cat": "run", "prompt": "git diff HEAD~1 to see what changed in the last commit"}
+{"id": "agent0149", "cat": "run", "prompt": "check what version of Go we're on, and also the go.mod version"}
+{"id": "agent0150", "cat": "run", "prompt": "checkout a new branch called feature/auth"}
+{"id": "agent0151", "cat": "run", "prompt": "run the shell script deploy.sh with the --dry-run flag"}
+{"id": "agent0152", "cat": "run", "prompt": "can you run python scripts/validate_data.py and paste the output?"}
+{"id": "agent0153", "cat": "run", "prompt": "npm run build and flag any warnings"}
+{"id": "agent0154", "cat": "run", "prompt": "git diff HEAD~1"}
+{"id": "agent0155", "cat": "run", "prompt": "diff main against the current branch"}
+{"id": "agent0156", "cat": "run", "prompt": "pip install pandas, I need 2.x"}
+{"id": "agent0157", "cat": "run", "prompt": "run python script scrape.py with the verbose flag and show me the output"}
+{"id": "agent0158", "cat": "run", "prompt": "run pytest on tests/test_auth.py specifically"}
+{"id": "agent0159", "cat": "run", "prompt": "run the build script"}
+{"id": "agent0160", "cat": "run", "prompt": "git log --oneline for the last 15 commits"}
+{"id": "agent0161", "cat": "run", "prompt": "do a fresh build of the whole workspace and report warnings"}
+{"id": "agent0162", "cat": "run", "prompt": "npm install, then run the production build"}
+{"id": "agent0163", "cat": "run", "prompt": "go test ./... -v"}
+{"id": "agent0164", "cat": "run", "prompt": "run the linter too while tests run, want both outputs"}
+{"id": "agent0165", "cat": "run", "prompt": "can you pip install pandas and matplotlib into the venv"}
+{"id": "agent0166", "cat": "run", "prompt": "run pytest tests/unit -k login"}
+{"id": "agent0167", "cat": "run", "prompt": "git branch -a, I want to see all the remote branches"}
+{"id": "agent0168", "cat": "run", "prompt": "run make and show me the build output"}
+{"id": "agent0169", "cat": "run", "prompt": "git checkout -b feature/auth-refactor then confirm we're on the new branch"}
+{"id": "agent0170", "cat": "run", "prompt": "run make in the root directory"}
+{"id": "agent0171", "cat": "run", "prompt": "git diff HEAD~1 and summarize the changes"}
+{"id": "agent0172", "cat": "run", "prompt": "show me the diff between main and this branch"}
+{"id": "agent0173", "cat": "run", "prompt": "what's our node version on this machine?"}
+{"id": "agent0174", "cat": "run", "prompt": "run the tests in tests/ folder only, skip the slow ones"}
+{"id": "agent0175", "cat": "run", "prompt": "npm install then run the unit tests once, paste the summary"}
+{"id": "agent0176", "cat": "run", "prompt": "install pytest if it's not already there"}
+{"id": "agent0177", "cat": "run", "prompt": "git log --oneline -5"}
+{"id": "agent0178", "cat": "run", "prompt": "execute the cleanup script and report any errors"}
+{"id": "agent0179", "cat": "run", "prompt": "run the test suite and tell me what fails"}
+{"id": "agent0180", "cat": "run", "prompt": "install pandas and check the version"}
+{"id": "agent0181", "cat": "run", "prompt": "can you check the go version installed on this machine"}
+{"id": "agent0182", "cat": "run", "prompt": "node --version and npm --version"}
+{"id": "agent0183", "cat": "run", "prompt": "check what version of node and npm we're on"}
+{"id": "agent0184", "cat": "run", "prompt": "run tests/unit/test_parser.py only"}
+{"id": "agent0185", "cat": "run", "prompt": "install black and format src/ with it"}
+{"id": "agent0186", "cat": "run", "prompt": "check node version and npm version, I think my nvm might be pointing at the wrong one"}
+{"id": "agent0187", "cat": "run", "prompt": "run that shell script and pipe output to a log"}
+{"id": "agent0188", "cat": "run", "prompt": "run pytest and show me which tests fail"}
+{"id": "agent0189", "cat": "run", "prompt": "check the installed version of Django in this venv"}
+{"id": "agent0190", "cat": "run", "prompt": "what does git status say? did I leave anything staged?"}
+{"id": "agent0191", "cat": "run", "prompt": "install black as a dev dependency"}
+{"id": "agent0192", "cat": "run", "prompt": "run the make target for tests"}
+{"id": "agent0193", "cat": "run", "prompt": "show the diff between main and develop branches, files changed only is fine"}
+{"id": "agent0194", "cat": "run", "prompt": "npm install react-router-dom"}
+{"id": "agent0195", "cat": "run", "prompt": "pip install requests if it's not already there"}
+{"id": "agent0196", "cat": "run", "prompt": "check what version of node we're on"}
+{"id": "agent0197", "cat": "run", "prompt": "check what version of node I'm on"}
+{"id": "agent0198", "cat": "run", "prompt": "go test ./... with coverage flag"}
+{"id": "agent0199", "cat": "run", "prompt": "git diff --stat HEAD~3"}
+{"id": "agent0200", "cat": "create", "prompt": "write a test file for the parser edge cases, especially the unterminated string and nested comment bugs from issue #143"}
+{"id": "agent0201", "cat": "create", "prompt": "Add a README section explaining how to set up the dev environment locally, including the env vars we need."}
+{"id": "agent0202", "cat": "create", "prompt": "create scripts/seed_mongo.js that inserts the sample users from fixtures/sample_users.json into the dev database"}
+{"id": "agent0203", "cat": "create", "prompt": "create a new config file logging.conf using python's logging module, rotating file handler plus console output at INFO"}
+{"id": "agent0204", "cat": "create", "prompt": "New file please: scripts/backup_db.sh that dumps the postgres db and gzip-compresses it into ./backups with a timestamped filename."}
+{"id": "agent0205", "cat": "create", "prompt": "Make scripts/release.sh that tags the current commit, builds the binary, and attaches it to a GitHub release."}
+{"id": "agent0206", "cat": "create", "prompt": "add a section to the README about troubleshooting the build, especially the linker error people keep hitting on macOS"}
+{"id": "agent0207", "cat": "create", "prompt": "Add a test file for the parser module — at minimum cover the edge cases in the docstring."}
+{"id": "agent0208", "cat": "create", "prompt": "Add an .editorconfig at the repo root — 2-space indent for js, 4 for python, lf line endings."}
+{"id": "agent0209", "cat": "create", "prompt": "add a jest test file for utils/date.ts covering the formatDuration edge cases we discussed — empty string, negative numbers, and NaN input"}
+{"id": "agent0210", "cat": "create", "prompt": "Add a Makefile with targets for install, test, lint, and run — keep it short and documented at the top."}
+{"id": "agent0211", "cat": "create", "prompt": "Create a fresh Dockerfile at the repo root using the python:3.12-slim base image."}
+{"id": "agent0212", "cat": "create", "prompt": "Set up a new test file for the user model — CRUD plus validation failures."}
+{"id": "agent0213", "cat": "create", "prompt": "Create Dockerfile.dev so devs can spin up the Next.js app locally with hot reload enabled."}
+{"id": "agent0214", "cat": "create", "prompt": "New file please: src/config.ts exporting a typed config object loaded from process.env with sane defaults."}
+{"id": "agent0215", "cat": "create", "prompt": "write a Makefile with targets build, test, lint, and clean — keep it simple, no fancy stuff"}
+{"id": "agent0216", "cat": "create", "prompt": "make a new config file config/redis.yaml with host, port, and ttl fields set to sane dev defaults"}
+{"id": "agent0217", "cat": "create", "prompt": "need a README section documenting the env vars for the docker-compose setup, put it under Configuration"}
+{"id": "agent0218", "cat": "create", "prompt": "write a small shell script scripts/backup_db.sh that pg_dumps the local database and gzips it with a timestamped filename"}
+{"id": "agent0219", "cat": "create", "prompt": "write a small Python script tools/count_lines.py that reports lines of code per directory, excluding vendored and node_modules"}
+{"id": "agent0220", "cat": "create", "prompt": "Create a systemd unit file for the daemon so ops can deploy it, service name is datapipe-worker."}
+{"id": "agent0221", "cat": "create", "prompt": "need a GitHub Actions workflow file .github/workflows/ci.yml running gofmt check and unit tests on push to main"}
+{"id": "agent0222", "cat": "create", "prompt": "I need a new config file for the Go service, config.yaml, with the database and redis connection settings stubbed out."}
+{"id": "agent0223", "cat": "create", "prompt": "create a pre-commit config with ruff, eslint, and a no-large-files check, max 500kb"}
+{"id": "agent0224", "cat": "create", "prompt": "Create pytest file test_auth.py covering the login flow — token generation, expiry, and invalid credentials."}
+{"id": "agent0225", "cat": "create", "prompt": "create a new file src/middleware/rateLimit.ts implementing token bucket limiting, 100 req/min default"}
+{"id": "agent0226", "cat": "create", "prompt": "Add a section to the README about troubleshooting the local Postgres connection, people keep asking in Slack."}
+{"id": "agent0227", "cat": "create", "prompt": "Create a vitest setup file src/__tests__/setup.ts stubbing localStorage and matchMedia for the component tests."}
+{"id": "agent0228", "cat": "create", "prompt": "Write js/setupJest.js that loads our .env test file and mocks fetch before each test run."}
+{"id": "agent0229", "cat": "create", "prompt": "Write a shell script deploy.sh that rsyncs the build folder to our staging server and prints a summary."}
+{"id": "agent0230", "cat": "create", "prompt": "Add a CONTRIBUTING.md section to the README explaining how to run the dev container and submit PRs."}
+{"id": "agent0231", "cat": "create", "prompt": "Add sql/init/seed_data.sql with sample rows for restaurants and menu_items so the demo isn't empty."}
+{"id": "agent0232", "cat": "create", "prompt": "add a CONTRIBUTING.md skeleton: branch naming, commit message format, PR checklist"}
+{"id": "agent0233", "cat": "create", "prompt": "Write terraform/main.tf skeleton for the S3 bucket plus the lambda wiring, leave the domain placeholders as TODOs."}
+{"id": "agent0234", "cat": "create", "prompt": "I want a new GitHub Actions workflow file, .github/workflows/ci.yml, running the test suite on push."}
+{"id": "agent0235", "cat": "create", "prompt": "Write a bash script that greps the logs for ERROR lines from the last 24h and emails a digest."}
+{"id": "agent0236", "cat": "create", "prompt": "Create the requirements.txt pinning everything from the lock file, we need it for the Lambda deployment."}
+{"id": "agent0237", "cat": "create", "prompt": "Make a .env.example file listing all the environment variables the Flask app reads, with placeholder values."}
+{"id": "agent0238", "cat": "create", "prompt": "Write a small Node script scripts/migrate-users.js that reads the old JSON dump and inserts rows into Postgres."}
+{"id": "agent0239", "cat": "create", "prompt": "Write a LICENSE file — MIT is fine, company name is in the package.json."}
+{"id": "agent0240", "cat": "multi", "prompt": "grep the frontend for the old modal component, read usages, swap them to the new Drawer component, then start the dev server and click through to verify."}
+{"id": "agent0241", "cat": "multi", "prompt": "Find the systemd unit file for the worker daemon, read the current restart policy, change Restart to always with a 5s delay, reload the daemon, and check the service status."}
+{"id": "agent0242", "cat": "multi", "prompt": "Dig into src/utils/format.ts, find the date formatting helper, read how it handles timezones, fix the off-by-one hour bug, and run the existing unit tests plus add one for DST boundaries."}
+{"id": "agent0243", "cat": "multi", "prompt": "Find the migrations directory, read the latest schema, then write a migration to add an email_verified column. Run migrate up and check psql."}
+{"id": "agent0244", "cat": "multi", "prompt": "Locate the Dockerfile in the services/api directory, read what base image it uses, switch to alpine, and rebuild the image to verify it still starts."}
+{"id": "agent0245", "cat": "multi", "prompt": "Look for the duplicate slug logic in the blog generator, read both implementations, consolidate into one helper, then run the build and diff the output pages."}
+{"id": "agent0246", "cat": "multi", "prompt": "Find the Terraform file defining the S3 bucket, read the current lifecycle rules, add a transition to glacier after 90 days, run terraform plan and summarize the diff."}
+{"id": "agent0247", "cat": "multi", "prompt": "Hunt down the memory leak hint in the profiling script, read the cache implementation, add eviction, then rerun and compare peak RSS."}
+{"id": "agent0248", "cat": "multi", "prompt": "Hunt down where the webhook payload signature is verified, read the HMAC check carefully, fix the timing-safe comparison, then run the security tests before pushing."}
+{"id": "agent0249", "cat": "multi", "prompt": "Locate the styles for the sidebar component, read the media queries, then fix the mobile breakpoint and check with the browser dev tools."}
+{"id": "agent0250", "cat": "multi", "prompt": "Search for the retry logic in the queue consumer, read it, then make backoff exponential instead of fixed. Run a couple of test jobs to watch timing."}
+{"id": "agent0251", "cat": "multi", "prompt": "Find the README setup instructions, read them top to bottom, then actually follow them in a fresh venv and note anywhere it fails."}
+{"id": "agent0252", "cat": "multi", "prompt": "Find where the deployment script rolls back, read the failure handling, make it restore the previous symlink, then run a fake failed deploy and verify the old version is live."}
+{"id": "agent0253", "cat": "multi", "prompt": "Find the TODO about missing input validation in the CLI, read the argument parser, implement the checks, then run it with bad input to confirm the error message."}
+{"id": "agent0254", "cat": "multi", "prompt": "Find the Dockerfile for the worker, read the layer order, cache the deps install first, rebuild and check that code changes no longer bust that layer."}
+{"id": "agent0255", "cat": "multi", "prompt": "Track down the failing test in test_auth.py, read why it's failing, fix the token expiry mock, and rerun until green."}
+{"id": "agent0256", "cat": "multi", "prompt": "Find the Rust function that computes shipping cost, read it carefully, then add a unit test for the free-shipping threshold and run cargo test to check the result."}
+{"id": "agent0257", "cat": "multi", "prompt": "Find every hardcoded API URL in the codebase, read the context around each, then move them into env vars and run the dev server to confirm."}
+{"id": "agent0258", "cat": "multi", "prompt": "Find where we parse the CSV config in this repo, read through it, then bump the delimiter handling to support semicolons and run the tests to confirm nothing breaks."}
+{"id": "agent0259", "cat": "multi", "prompt": "Find the chart component in the dashboard, read why tooltips flicker, memoize the formatter functions, then reload the page and hover to confirm."}
+{"id": "agent0260", "cat": "multi", "prompt": "Search for all uses of useState in the dashboard component, read the file to understand the data flow, refactor the duplicated fetch logic into a custom hook, and verify the page still renders."}
+{"id": "agent0261", "cat": "multi", "prompt": "Find the Rust module where packets get parsed, read the length checks, fix the off-by-one, then `cargo test` and confirm the parse tests pass."}
+{"id": "agent0262", "cat": "multi", "prompt": "Find the script that syncs orders to the warehouse API, read the auth flow, then switch it to the new token endpoint and do a dry-run."}
+{"id": "agent0263", "cat": "multi", "prompt": "Search the logs module for the silent except block, read the surrounding context, log the exception properly, then trigger the failure path and check stderr."}
+{"id": "agent0264", "cat": "multi", "prompt": "Search the notebooks folder for the data cleaning script, read what it does to null values, change the strategy from dropna to median fill, rerun it, and compare the row counts."}
+{"id": "agent0265", "cat": "multi", "prompt": "Search for the login route handler, read how sessions are stored, then add a 15-minute idle timeout and verify with a quick manual curl."}
+{"id": "agent0266", "cat": "multi", "prompt": "Find the shader file causing the visual glitch, read through the lighting math, fix the normal matrix transpose, and rebuild to see if it renders correctly."}
+{"id": "agent0267", "cat": "multi", "prompt": "Search the repo for any hardcoded API keys, check each occurrence, and replace them with values pulled from the environment config. Then run the test suite once you're done."}
+{"id": "agent0268", "cat": "multi", "prompt": "Find where we define the migrations table schema, read the current columns, add an `updated_at` trigger, then run `migrate` and inspect the table."}
+{"id": "agent0269", "cat": "multi", "prompt": "Locate the shell script that backs up uploads, read how it names archives, add date suffixes, then do a dry run and list the files it would create."}
+{"id": "agent0270", "cat": "multi", "prompt": "Find every place we log user emails in plain text, read those logger calls, redact them with the maskPii helper, then run the app and confirm logs look right."}
+{"id": "agent0271", "cat": "multi", "prompt": "Find the nginx config that handles the /uploads route, check the current client_max_body_size value, bump it to 50m, then reload nginx and test with a large file upload."}
+{"id": "agent0272", "cat": "multi", "prompt": "Find the failing test in test_cart.py, read the fixture setup, fix the stale expected total, then run pytest on that file and verify green."}
+{"id": "agent0273", "cat": "multi", "prompt": "Look up how the Makefile builds the binary, read the flags, then add -trimpath and rebuild to verify the output path is clean."}
+{"id": "agent0274", "cat": "multi", "prompt": "Locate the fetch wrapper in src/api, read how it sets headers, add an auth token refresh, then open the app and verify a request succeeds."}
+{"id": "agent0275", "cat": "multi", "prompt": "grep for TODO in the scripts folder, pick the one about log rotation, implement it, and test by running the script with a dummy log file."}
+{"id": "agent0276", "cat": "multi", "prompt": "Search for where we log exceptions in the Go service, read the current pattern, then wrap that one panic in the worker loop with a recover. go test ./... please."}
+{"id": "agent0277", "cat": "multi", "prompt": "Find all places we import lodash in src/, read the usages, and see if we can drop the dependency. Run the build afterward."}
+{"id": "agent0278", "cat": "multi", "prompt": "Find where we define the database connection pool settings, read that config file, raise max_connections from 10 to 25, restart the app locally and check the logs."}
+{"id": "agent0279", "cat": "multi", "prompt": "Search the frontend for the fetch call to /api/users, read the response shape it expects, then update it for the new pagination format and check the browser console."}
+{"id": "agent0280", "cat": "multi", "prompt": "Locate the regex that splits log lines in parser.py, read the sample malformed line in the issue, loosen the pattern, then run it against the fixture and check counts."}
+{"id": "agent0281", "cat": "multi", "prompt": "Locate the parser that reads the CSV imports in utils/, read the current validation flow, add proper handling for empty header rows, then run the import script against samples/bad_data.csv and confirm the error message looks right."}
+{"id": "agent0282", "cat": "multi", "prompt": "Search for `fmt.Println` debug leftovers in the scheduler, read each call site, swap for the logger or delete, then `go vet` and run the binary briefly."}
+{"id": "agent0283", "cat": "multi", "prompt": "Find the Dockerfile, read the base image choice, then switch to alpine and rebuild to make sure the app still starts."}
+{"id": "agent0284", "cat": "multi", "prompt": "Find where we validate the auth token in the API layer, read through that middleware file, and loosen the expiry check to allow a 30-second clock skew. Then run the test suite and make sure nothing breaks."}
+{"id": "agent0285", "cat": "multi", "prompt": "Locate the Rust module that handles file uploads, skim the error handling, and change it to return a proper enum error instead of unwrap. Run cargo check after."}
+{"id": "agent0286", "cat": "multi", "prompt": "Find where we define the CLI flags in main.go, read the flag names, then rename --output-dir to --out for consistency and update the docs. Build it."}
+{"id": "agent0287", "cat": "multi", "prompt": "Track down where we compute the invoice totals, read that function carefully, then fix the rounding bug and run the pytest suite."}
+{"id": "agent0288", "cat": "multi", "prompt": "Search for hardcoded API keys in the frontend bundle, read those source files, move them to env vars, rebuild with vite and confirm nothing leaks in the output."}
+{"id": "agent0289", "cat": "multi", "prompt": "Find the Makefile target for building the docs, read the sphinx config it invokes, fix the broken cross-reference in the getting-started page, and rebuild to confirm no warnings."}
+{"id": "agent0290", "cat": "web", "prompt": "Go read the README at https://github.com/psf/requests and tell me if it supports HTTP/2 yet"}
+{"id": "agent0291", "cat": "web", "prompt": "Can you pull https://go.dev/ref/spec and summarize the section on generics?"}
+{"id": "agent0292", "cat": "web", "prompt": "Can you open https://docs.docker.com/compose/compose-file/ and explain the deploy section?"}
+{"id": "agent0293", "cat": "web", "prompt": "Fetch https://docs.python.org/3/library/asyncio.html and give me a bullet summary of what's new in the event loop API"}
+{"id": "agent0294", "cat": "web", "prompt": "Read the migration guide at https://vite.dev/guide/migration and flag any breaking changes"}
+{"id": "agent0295", "cat": "web", "prompt": "hit this link https://terraform.io/docs/language/values/variables and condense it into bullet points"}
+{"id": "agent0296", "cat": "web", "prompt": "Fetch https://pkg.go.dev/fmt and tell me what formatting verbs exist for structs"}
+{"id": "agent0297", "cat": "web", "prompt": "Can you read https://react.dev/learn/state-a-components-memory and condense it into a few bullets?"}
+{"id": "agent0298", "cat": "web", "prompt": "Pull https://docs.aws.amazon.com/sdk-for-javascript/ and give me the auth options summary"}
+{"id": "agent0299", "cat": "web", "prompt": "Check https://nodejs.org/api/fs.html and summarize promises vs callbacks usage"}
+{"id": "agent0300", "cat": "web", "prompt": "would you mind fetching https://www.postgresql.org/docs/current/sql-explain.html? I want the gist of how to interpret EXPLAIN ANALYZE output"}
+{"id": "agent0301", "cat": "web", "prompt": "Grab https://fastapi.tiangolo.com/tutorial/dependencies/ and give me a TL;DR of dependency injection in FastAPI"}
+{"id": "agent0302", "cat": "web", "prompt": "Please fetch the docs at https://docs.docker.com/compose/ and list the key commands"}
+{"id": "agent0303", "cat": "web", "prompt": "Fetch this Rust release notes page https://blog.rust-lang.org/2024/10/17/Rust-1.82.0.html and tell me the highlights"}
+{"id": "agent0304", "cat": "web", "prompt": "Fetch https://sqlite.org/lang_datefunc.html quickly and list the supported modifiers"}
+{"id": "agent0305", "cat": "notool", "prompt": "What's the point of async/await in Python when I could just use threads?"}
+{"id": "agent0306", "cat": "notool", "prompt": "Quick regex help: I need to capture everything between square brackets, like turning `[hello world]` into just `hello world`. Non-greedy vs greedy is confusing me."}
+{"id": "agent0307", "cat": "notool", "prompt": "Explain what a closure is in JavaScript with a tiny example."}
+{"id": "agent0308", "cat": "notool", "prompt": "In Go, why do people say 'don't pass mutexes by value'? What breaks exactly?"}
+{"id": "agent0309", "cat": "notool", "prompt": "Explain SQL EXPLAIN plans — how do I read one to find slow spots?"}
+{"id": "agent0310", "cat": "notool", "prompt": "What's the point of Rust's borrow checker? Coming from Go it seems overly strict."}
+{"id": "agent0311", "cat": "notool", "prompt": "How do window functions like ROW_NUMBER() differ from GROUP BY in SQL?"}
+{"id": "agent0312", "cat": "notool", "prompt": "Can you explain how Python decorators work under the hood? Like what `@app.route('/')` is actually doing to my function?"}
+{"id": "agent0313", "cat": "notool", "prompt": "Explain Big O notation for someone switching from biology to coding."}
+{"id": "agent0314", "cat": "notool", "prompt": "Regex question: what does `(?:...)` mean vs a plain capture group? Does the `?:` change matching behavior or just capture?"}
+{"id": "agent0315", "cat": "notool", "prompt": "How do negative lookaheads work in regex? I want to match 'foo' only when it's NOT followed by 'bar'."}
+{"id": "agent0316", "cat": "notool", "prompt": "I keep seeing `useEffect` with an empty dependency array vs no array at all in React. What's the behavioral difference exactly?"}
+{"id": "agent0317", "cat": "notool", "prompt": "What does the borrow checker actually enforce in Rust? I keep fighting it."}
+{"id": "agent0318", "cat": "notool", "prompt": "Can you explain big-O of hash map lookups vs binary search? Why is O(1) not always faster?"}
+{"id": "agent0319", "cat": "notool", "prompt": "Compare goroutines vs OS threads. Why are goroutines so cheap?"}
+{"id": "agent0320", "cat": "notool", "prompt": "Can you break down what a REST API idempotent method means? Which verbs qualify?"}
+{"id": "agent0321", "cat": "notool", "prompt": "Explain event loop in Node.js — is it single threaded really?"}
+{"id": "agent0322", "cat": "notool", "prompt": "Explain what `async/await` is really doing in Python. Is it actually parallel or is that a misconception?"}
+{"id": "agent0323", "cat": "notool", "prompt": "Can you explain what a closure is in JavaScript with a quick example?"}
+{"id": "agent0324", "cat": "notool", "prompt": "What's the difference between `git merge` and `git rebase`? I've been merging forever but rebase sounds cleaner and I don't want to break things."}
+{"id": "agent0325", "cat": "notool", "prompt": "SQL question: how do I get the second highest salary per department without subqueries?"}
+{"id": "agent0326", "cat": "notool", "prompt": "Explain the difference between `==` and `===` in JavaScript, especially the weird cases with `null` and `undefined`."}
+{"id": "agent0327", "cat": "notool", "prompt": "When should I reach for Go's goroutines and channels versus just using a mutex around shared state? I don't fully get the tradeoff."}
+{"id": "agent0328", "cat": "notool", "prompt": "Explain the difference between `==` and `===` in JavaScript like I'm five."}
+{"id": "agent0329", "cat": "notool", "prompt": "Can someone explain what `asyncio.gather` does vs `asyncio.wait`? The docs seem to overlap."}
+{"id": "agent0330", "cat": "notool", "prompt": "What is currying in functional programming? A tiny JS example would help."}
+{"id": "agent0331", "cat": "notool", "prompt": "What's the difference between `git merge` and `git rebase`? When should I prefer one?"}
+{"id": "agent0332", "cat": "notool", "prompt": "Go goroutines vs OS threads — what's actually different?"}
+{"id": "agent0333", "cat": "notool", "prompt": "Can you explain Python's GIL in simple terms? Does it mean threads are useless?"}
+{"id": "agent0334", "cat": "notool", "prompt": "npm vs pnpm vs yarn in 2024 — which should a new project use?"}
+{"id": "agent0335", "cat": "notool", "prompt": "Go vs Rust for a CLI tool that does a lot of file parsing — which would you pick and why? Mostly speed and ergonomics concerns."}
+{"id": "agent0336", "cat": "notool", "prompt": "How does a hashmap work under the hood? Big-O for lookups and why."}
+{"id": "agent0337", "cat": "notool", "prompt": "Is there a regex to match a string that contains a digit but doesn't end with one?"}
+{"id": "agent0338", "cat": "notool", "prompt": "What's the point of SQL window functions when GROUP BY already exists? Show me a use case where GROUP BY falls short."}
+{"id": "agent0339", "cat": "notool", "prompt": "What's the difference between `let`, `const`, and `var` scoping rules in JS?"}
+{"id": "agent0340", "cat": "notool", "prompt": "Rust question: when should I use Arc<Mutex<T>> versus just Mutex<T>? Still wrapping my head around ownership here."}
+{"id": "agent0341", "cat": "notool", "prompt": "Explain what database indexing does in plain terms. Why can adding an index make some queries slower?"}
+{"id": "agent0342", "cat": "notool", "prompt": "What's tail call optimization and does Python support it?"}
+{"id": "agent0343", "cat": "notool", "prompt": "What does the `yield` keyword do in Python? Trying to understand generators."}
+{"id": "agent0344", "cat": "notool", "prompt": "Regex question: how do I make a pattern case-insensitive across the whole string, and does that flag work the same in Python vs JavaScript?"}
+{"id": "agent0345", "cat": "notool", "prompt": "How does a SQL INNER JOIN differ from a LEFT JOIN? A quick example would help."}
+{"id": "agent0346", "cat": "notool", "prompt": "What's the point of SQL window functions? Like ROW_NUMBER() versus just GROUP BY - when would I actually need one?"}
+{"id": "agent0347", "cat": "notool", "prompt": "In Go, what's the difference between a slice's length and capacity? And why does `append` sometimes seem to share memory between slices?"}
+{"id": "agent0348", "cat": "notool", "prompt": "Can you explain what a Python decorator actually does under the hood? Like what happens when the interpreter sees @my_decorator?"}
+{"id": "agent0349", "cat": "notool", "prompt": "What's the difference between PUT and PATCH in a REST API? I keep mixing them up."}

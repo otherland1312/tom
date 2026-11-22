@@ -63,7 +63,7 @@ def call(model, prompt):
     req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",
         data=json.dumps(body).encode(), method="POST",
         headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json",
-                 "X-Title": "bombadil-pilot"})
+                 "X-Title": "tom-pilot"})
     for attempt in range(3):
         try:
             t = time.time()

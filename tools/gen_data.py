@@ -1,4 +1,4 @@
-"""Generate Bombadil training examples with the teacher model, verify them, store one file per example.
+"""Generate Tom training examples with the teacher model, verify them, store one file per example.
 
 Usage: python3 -I tools/gen_data.py [--limit N] [--only gsm8k,mbpp,gen,multi]
 Output: data/gen/<id>.json  ({"id","src","cat","lang","turns":[{"user","thoughts","answer"}],"ok","why","cost"})

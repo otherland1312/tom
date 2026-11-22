@@ -18,7 +18,7 @@ def chat(model, messages, max_tokens=6000, reasoning="low", json_mode=False, tri
     for attempt in range(tries):
         req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
               headers={"Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"],
-                       "Content-Type": "application/json", "X-Title": "bombadil"})
+                       "Content-Type": "application/json", "X-Title": "tom"})
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
                 d = json.load(r)

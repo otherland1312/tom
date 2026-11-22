@@ -109,10 +109,10 @@ for r in results:
                     f"<pre>{html.escape(ans)}</pre><details class=rev><summary>reveal</summary>{html.escape(model)} — "
                     + ", ".join(f"{c} {s.get(c,'?')}" for c in CRITERIA) + f" — {html.escape(str(s.get('note','')))}</details></article>")
     rows.append("</div></section>")
-(PILOT.parent / (PILOT.name + "_report.html")).write_text(f"""<!doctype html><meta charset=utf-8><title>Bombadil teacher pilot</title>
+(PILOT.parent / (PILOT.name + "_report.html")).write_text(f"""<!doctype html><meta charset=utf-8><title>Tom teacher pilot</title>
 <style>body{{font:15px/1.5 system-ui;margin:16px;background:#fbfaf6;color:#222}}h2{{margin-top:2em}}.q{{font-weight:600}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}}article{{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px}}
 pre{{white-space:pre-wrap;font:14px/1.45 Georgia,serif}}.th pre{{color:#666;font-style:italic}}.rev{{color:#a33;font-size:13px}}
 @media(prefers-color-scheme:dark){{body{{background:#1b1b18;color:#ddd}}article{{background:#262622;border-color:#444}}.th pre{{color:#aaa}}}}</style>
-<h1>Bombadil teacher pilot (blind)</h1><p>Each prompt shows the candidates in shuffled order. Read first, then open "reveal".</p>{''.join(rows)}""")
+<h1>Tom teacher pilot (blind)</h1><p>Each prompt shows the candidates in shuffled order. Read first, then open "reveal".</p>{''.join(rows)}""")
 print("report:", PILOT.parent / (PILOT.name + "_report.html"))

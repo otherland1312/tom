@@ -22,7 +22,11 @@ GENERIC = [
     "Answer concisely and correctly.",
     "You are a friendly chatbot.",
 ]
-P_NONE, P_GENERIC = 0.45, 0.40  # rest: opencode system prompt
+import sys
+V2 = "--v2" in sys.argv  # v2: + agent trajectories (with tools) + careful-thinking examples -> data/sft_v2
+if V2: OUT = ROOT / "data/sft_v2"; OUT.mkdir(parents=True, exist_ok=True)
+P_NONE, P_GENERIC = (0.50, 0.40) if V2 else (0.45, 0.40)  # rest: opencode system prompt
+HELDOUT_AGENT = 10
 HELDOUT_PER_CAT = 6             # gen prompts kept out of training for the persona eval
 VAL_FRAC = 0.03
 
@@ -47,6 +51,9 @@ def main():
     for cat, rs in by_cat.items():
         for r in rnd.sample(rs, min(HELDOUT_PER_CAT, len(rs))): held.add(r["id"])
 
+    if V2:
+        recs += sorted((json.loads(f.read_text()) for f in (ROOT / "data/careful").glob("*.json")), key=lambda r: r["id"])
+        recs = [r for r in recs if r["ok"] and r["turns"]]
     samples = []
     for r in recs:
         if r["id"] in held: continue
@@ -57,7 +64,26 @@ def main():
                 msgs += [{"role": "user", "content": h["user"]}, {"role": "assistant", "content": h["answer"]}]
             msgs += [{"role": "user", "content": t["user"]},
                      {"role": "assistant", "content": t["answer"], "reasoning_content": t["thoughts"]}]
-            samples.append({"id": f"{r['id']}_t{k}", "src": r["src"], "conv": r["id"], "messages": msgs})
+            samples.append({"id": f"{r['id']}_t{k}", "src": r["src"] + ("_careful" if r.get("careful") else ""),
+                            "conv": r["id"], "tools": V2 and sys_p == OC_SYS, "messages": msgs})
+
+    agent_held = []
+    if V2:
+        ag = sorted((json.loads(f.read_text()) for f in (ROOT / "data/agent").glob("*.json")), key=lambda r: r["id"])
+        ag = [r for r in ag if r["ok"]]
+        agent_held = rnd.sample(ag, HELDOUT_AGENT); hid = {r["id"] for r in agent_held}
+        for r in ag:
+            if r["id"] in hid: continue
+            msgs = [{"role": "system", "content": OC_SYS}, {"role": "user", "content": r["prompt"]}]
+            for st in r["steps"]:
+                if st.get("tool_calls"):
+                    msgs.append({"role": "assistant", "content": "", "reasoning_content": st["thoughts"],
+                                 "tool_calls": [{"type": "function", "function": {"name": c["name"], "arguments": c["arguments"]}}
+                                                for c in st["tool_calls"]]})
+                    msgs += [{"role": "tool", "content": str(res)} for res in st["results"]]
+                else:
+                    msgs.append({"role": "assistant", "content": st["answer"], "reasoning_content": st["thoughts"]})
+            samples.append({"id": r["id"], "src": "agent_" + r["cat"], "conv": r["id"], "tools": True, "messages": msgs})
 
     # split by conversation so turns of one chat never land in both sets
     convs = sorted({s["conv"] for s in samples}); rnd.shuffle(convs)
@@ -73,12 +99,15 @@ def main():
             if r["id"] in held:
                 f.write(json.dumps({"id": r["id"], "cat": r["cat"], "prompt": r["turns"][0]["user"]}, ensure_ascii=False) + "\n")
 
+    if V2:
+        with open(OUT / "heldout_agent.jsonl", "w") as f:
+            for r in agent_held: f.write(json.dumps({"id": r["id"], "cat": r["cat"], "prompt": r["prompt"]}, ensure_ascii=False) + "\n")
     from collections import Counter
     sysc = Counter("none" if s["messages"][0]["role"] != "system" else
                    ("opencode" if s["messages"][0]["content"] == OC_SYS else "generic") for s in train)
     print(f"train {len(train)}  val {len(val)}  heldout {len(held)}")
     print("by src:", dict(Counter(s["src"] for s in train)))
-    print("system prompts:", dict(sysc))
+    print("system prompts:", dict(sysc), " with tools:", sum(bool(s.get("tools")) for s in train))
 
 
 if __name__ == "__main__":

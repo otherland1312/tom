@@ -1,0 +1,10 @@
+{"id": "agent0231", "cat": "create", "prompt": "Add sql/init/seed_data.sql with sample rows for restaurants and menu_items so the demo isn't empty."}
+{"id": "agent0155", "cat": "run", "prompt": "diff main against the current branch"}
+{"id": "agent0104", "cat": "fix", "prompt": "Bug: the form submits twice when you hit Enter fast. Can you debounce the submit handler in ContactForm.tsx?"}
+{"id": "agent0178", "cat": "run", "prompt": "execute the cleanup script and report any errors"}
+{"id": "agent0344", "cat": "notool", "prompt": "Regex question: how do I make a pattern case-insensitive across the whole string, and does that flag work the same in Python vs JavaScript?"}
+{"id": "agent0004", "cat": "explore", "prompt": "Show me the contents of scripts/deploy.sh, I need to verify the rsync flags"}
+{"id": "agent0007", "cat": "explore", "prompt": "read the docker-compose.yml and explain what services we're running"}
+{"id": "agent0127", "cat": "fix", "prompt": "Change MAX_RETRIES from 3 to 5 in constants.go, some uploads fail on flaky networks"}
+{"id": "agent0218", "cat": "create", "prompt": "write a small shell script scripts/backup_db.sh that pg_dumps the local database and gzips it with a timestamped filename"}
+{"id": "agent0266", "cat": "multi", "prompt": "Find the shader file causing the visual glitch, read through the lighting math, fix the normal matrix transpose, and rebuild to see if it renders correctly."}

@@ -23,3 +23,6 @@ data/opencode_capture/*
 !data/opencode_capture/system_prompt_public.txt
 eval/results/qwen35-9b-base_q8.jsonl
 data/prompts/generated_with_de.jsonl
+assets/candidates/
+data/agent/
+data/careful/

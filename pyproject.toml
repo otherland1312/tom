@@ -1,5 +1,5 @@
 [project]
-name = "bombadil"
+name = "tom"
 version = "0.1.0"
 description = "Qwen3.5-9B fine-tuned to speak and think like Tom Bombadil"
 readme = "README.md"
@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-bombadil = "bombadil:main"
+tom = "tom:main"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
