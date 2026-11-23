@@ -19,6 +19,7 @@ ap.add_argument("--max-steps", type=int, default=0, help=">0 for a smoke test")
 ap.add_argument("--accum", type=int, default=8)
 ap.add_argument("--out", default="runs/tom-v1")
 ap.add_argument("--data", default="data/sft")
+ap.add_argument("--seed", type=int, default=0, help="LoRA init and data order")
 a = ap.parse_args()
 
 from unsloth import FastLanguageModel  # must come before transformers
@@ -32,7 +33,7 @@ tok = getattr(tok, "tokenizer", tok)  # multimodal processor -> text tokenizer
 model = FastLanguageModel.get_peft_model(
     model, r=a.rank, lora_alpha=a.alpha, lora_dropout=0.0, bias="none",
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
-    use_gradient_checkpointing="unsloth", random_state=0)
+    use_gradient_checkpointing="unsloth", random_state=a.seed)
 model.print_trainable_parameters()
 import collections; print(collections.Counter(n.split(".")[-3] for n, p in model.named_parameters() if p.requires_grad and "lora_A" in n))
 
@@ -76,7 +77,7 @@ args = TrainingArguments(
     weight_decay=0.0, optim="adamw_8bit", bf16=True, logging_steps=5,
     eval_strategy="steps", eval_steps=max(10, steps_per_epoch // 2), per_device_eval_batch_size=1,
     save_strategy="steps", save_steps=steps_per_epoch, save_total_limit=3,
-    report_to="none", seed=0, remove_unused_columns=False)
+    report_to="none", seed=a.seed, remove_unused_columns=False)
 trainer = Trainer(model=model, args=args, train_dataset=train, eval_dataset=val,
                   data_collator=DataCollatorForSeq2Seq(tok, padding=True, label_pad_token_id=-100))
 trainer.train()

@@ -1,0 +1,366 @@
+<title>Where Tom Lives</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with wide figure bands; each section = claim, figure, how to read it. */
+:root{
+  --bg:#f6f7f3; --surface:#ffffff; --fg:#1a2118; --muted:#5b6457; --line:#dfe3da;
+  --moss:#3f7a3a; --river:#2a78d6; --ember:#c8622c; --faint:#eef1ea;
+  --s1:#e6eefa; --s2:#b7d3f6; --s3:#6da7ec; --s4:#2a78d6; --s5:#184f95; --s6:#0d366b;
+  --tomchip:#e4f0dc; --tomink:#2e5a2a;
+  --f-display:"Alegreya",Georgia,"Times New Roman",serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121611; --surface:#1a1f18; --fg:#e9ede4; --muted:#a3ad9c; --line:#2f372c;
+  --moss:#7dbb72; --river:#3987e5; --ember:#e07a45; --faint:#20261e;
+  --s1:#1d2a3a; --s2:#1c4a80; --s3:#2a6cc0; --s4:#3987e5; --s5:#86b6ef; --s6:#cde2fb;
+  --tomchip:#24361f; --tomink:#a9d89e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121611; --surface:#1a1f18; --fg:#e9ede4; --muted:#a3ad9c; --line:#2f372c;
+  --moss:#7dbb72; --river:#3987e5; --ember:#e07a45; --faint:#20261e;
+  --s1:#1d2a3a; --s2:#1c4a80; --s3:#2a6cc0; --s4:#3987e5; --s5:#86b6ef; --s6:#cde2fb;
+  --tomchip:#24361f; --tomink:#a9d89e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:980px;margin:0 auto}
+.col{max-width:68ch}
+header{padding-block:3.5rem 1.5rem;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(2.3rem,6vw,3.6rem)/1.05 var(--f-display);margin:.6rem 0 1rem;text-wrap:balance}
+h2{font:700 1.7rem/1.2 var(--f-display);margin:0 0 .6rem;text-wrap:balance}
+h3{font:600 1rem/1.3 var(--f-body);margin:0 0 .3rem}
+p{margin:0 0 1rem}
+.lede{font-size:1.2rem;color:var(--fg)}
+.muted{color:var(--muted)}
+section{padding-block:2.8rem;border-bottom:1px solid var(--line);display:grid;gap:1.2rem}
+.thesis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
+.claim{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;min-width:0}
+.claim b{font:700 1.15rem/1.25 var(--f-display);display:block;margin-bottom:.3rem}
+.claim .k{font:600 12px var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;min-width:0}
+.scroll{overflow-x:auto}
+.cap{font-size:.9rem;color:var(--muted);margin:.6rem 0 0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font:11px var(--f-mono)}
+svg .lbl{fill:var(--fg)}
+.legend{display:flex;gap:.4rem;align-items:center;font:12px var(--f-mono);color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:22px;height:10px;border-radius:2px}
+/* ablation matrix */
+.abl{width:100%;border-collapse:collapse;min-width:760px}
+.abl th{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:bottom}
+.abl td{padding:.32rem .5rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.abl tr.grp td{font:600 12px var(--f-body);color:var(--muted);padding-top:.9rem;border-bottom:none}
+.abl .name{font:13px var(--f-mono);white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(8,12px);grid-template-rows:7px 7px;gap:2px}
+.strip span{border-radius:1px;background:var(--faint);outline:1px solid var(--line)}
+.strip span.on{background:var(--moss);outline-color:var(--moss)}
+.bar{position:relative;height:14px;background:var(--faint);border-radius:2px;min-width:90px}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.bar>em{position:absolute;right:4px;top:-1px;font:600 11px/16px var(--f-mono);color:var(--fg);font-style:normal}
+.bar.cut>u{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--line) 3px 5px);text-decoration:none}
+tr.hl td{background:color-mix(in srgb,var(--moss) 9%,transparent)}
+/* vocab lens */
+.layers{display:flex;flex-wrap:wrap;gap:3px}
+.layers button{font:12px var(--f-mono);width:34px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:4px;cursor:pointer}
+.layers button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.layers button:focus-visible,.tabs button:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+.dirs{display:grid;gap:.7rem;margin-top:1rem}
+.dir{display:grid;grid-template-columns:5.5rem 1fr;gap:.3rem .8rem;align-items:start}
+.dir .h{font:600 12px var(--f-mono);color:var(--muted);grid-row:span 2;padding-top:.2rem}
+.toks{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.toks .side{font:600 11px var(--f-mono);color:var(--muted);width:1.2rem;padding-top:3px}
+.tok{font:13px var(--f-mono);background:var(--faint);border:1px solid var(--line);border-radius:3px;padding:1px 6px;white-space:pre}
+.tok.tom{background:var(--tomchip);color:var(--tomink);border-color:color-mix(in srgb,var(--moss) 40%,transparent);font-weight:600}
+.tok.wait{border-color:var(--ember);color:var(--ember);font-weight:600}
+/* examples */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.8rem}
+.tabs button{font:600 13px var(--f-body);padding:.35rem .8rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.8rem}
+.run{border:1px solid var(--line);border-radius:6px;padding:.8rem;background:var(--surface);min-width:0;display:grid;gap:.4rem;align-content:start}
+.run .top{display:flex;justify-content:space-between;gap:.5rem;font:12px var(--f-mono);color:var(--muted);flex-wrap:wrap}
+.run .cfg{font:600 13px var(--f-mono);color:var(--fg)}
+.think{font:12.5px/1.5 var(--f-mono);color:var(--muted);background:var(--faint);border-radius:4px;padding:.5rem .6rem;max-height:9.5rem;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.ans{font-size:.95rem;white-space:pre-wrap;word-break:break-word;max-height:11rem;overflow:auto}
+.pill{font:600 11px var(--f-mono);padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+.pill.ok{color:var(--moss);border-color:var(--moss)}
+.pill.no{color:var(--ember);border-color:var(--ember)}
+.prompt{font-style:italic;border-left:3px solid var(--line);padding-left:.8rem;margin:0 0 .8rem}
+.pending{border:1px dashed var(--line);border-radius:6px;padding:1rem;color:var(--muted)}
+table.plain{border-collapse:collapse;font-size:.95rem}
+table.plain td,table.plain th{padding:.35rem .8rem .35rem 0;border-bottom:1px solid var(--line);text-align:left}
+table.plain td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+ul{padding-left:1.2rem;margin:0}
+li{margin-bottom:.4rem}
+#tip{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);font:12px/1.4 var(--f-mono);padding:.35rem .55rem;border-radius:4px;z-index:20;max-width:260px}
+.hit{fill:transparent}
+.hit:hover{stroke:var(--fg);stroke-width:1.5}
+@media (prefers-reduced-motion:no-preference){.bar>i{transition:width .3s}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">tom · interpretability notes · Qwen3.5-9B + LoRA v2</div>
+  <h1>Where Tom lives in the network</h1>
+  <p class="lede col">The v2 fine-tune did two things to Qwen3.5-9B: it made the thinking short and decisive, and it made the model speak as Tom Bombadil. We switched the LoRA on and off layer by layer to see where each change sits. They sit in different places.</p>
+  <div class="thesis">
+    <div class="claim"><span class="k">Layers 0–15</span><b>Short thinking</b>LoRA only here: GSM8K thinking falls from 4,837 to 447 characters, in the model's normal voice. Persona 3%.</div>
+    <div class="claim"><span class="k">MLPs, layers 16–31</span><b>The persona</b>LoRA only in the MLPs: 93% persona. Only in attention: 3%. The late layers need the changed early layers under them.</div>
+    <div class="claim"><span class="k">Side effect</span><b>Brevity alone scored higher</b>The v2 adapter cut to layers 0–15, on the full benchmark: 97.3% GSM8K, 78.0% MMLU-Pro, 94% HumanEval. Better than base and v2, with no Tom.</div>
+  </div>
+</header>
+
+<section>
+  <div class="col">
+    <h2>1. How much each module was bent</h2>
+    <p>Each cell is the size of the LoRA change relative to the original weight, ‖ΔW‖ / ‖W‖, for one module in one layer. Attention is adapted only in the 8 full-attention layers (3, 7, …, 31); the other 24 layers use linear attention, which the LoRA did not touch.</p>
+  </div>
+  <div class="fig">
+    <div class="scroll"><svg id="heat" role="img" aria-label="Heatmap of relative weight change per layer and module"></svg></div>
+    <div class="legend" id="heatlegend"></div>
+    <p class="cap">The MLP gate and up projections changed most, and the largest changes are in layer 0. The change is spread over all layers; the size alone does not say what a layer does. That is why we ran the ablation.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>2. Switching parts of the LoRA off</h2>
+    <p>One model in memory, 15 configurations. In each, the LoRA is active only in the green cells of the strip (8 blocks of 4 layers; top row attention, bottom row MLP) and off everywhere else. Each configuration answers 120 probe items: 30 chat prompts, 40 GSM8K, 30 HumanEval, 20 tool calls.</p>
+  </div>
+  <div class="fig scroll"><table class="abl" id="abl"></table>
+    <p class="cap">Persona: a Tom marker in the answer (“Old Tom”, “hey dol”, or three softer words). Hatched part of the thinking bar: the share of GSM8K answers cut off at the 2,048-token limit. Tool calls are not shown: every configuration scored 85–100%, base 90%, so the probe does not tell them apart.</p>
+  </div>
+  <div class="col">
+    <h3>What the table says</h3>
+    <ul>
+      <li><b>Brevity is early.</b> “only L0–15” thinks as briefly as the full adapter (447 vs 417 characters) with no persona. Neither 0–7 nor 8–15 alone is enough; 8–15 does about half.</li>
+      <li><b>The persona is late and in the MLPs.</b> Removing 16–23 or 24–31 cuts the persona to 33% and 20%. Removing 0–7 costs nothing.</li>
+      <li><b>The late layers do not work alone.</b> “only L16–31” gets 30% persona, and its thinking often loops (“Wait, maybe…”) until the limit. The persona layers expect the input the early layers produce.</li>
+      <li><b>Attention adds little.</b> “only attention” is close to base on every probe. Part of this is coverage: the attention LoRA sits in 8 layers, the MLP LoRA in all 32.</li>
+    </ul>
+  </div>
+  <div class="col">
+    <h3>Re-run with larger samples</h3>
+    <p>The four key configurations again, with 60 chat prompts, 200 GSM8K and all 164 HumanEval tasks (444 items each). Same items for every configuration, so differences are tested pairwise (exact McNemar test on the items where two configurations disagree).</p>
+  </div>
+  <div class="fig scroll"><table class="plain" style="min-width:600px">
+    <thead><tr><th>Configuration</th><th style="text-align:right">Persona (60)</th><th style="text-align:right">GSM8K (200)</th><th style="text-align:right">HumanEval (164)</th><th style="text-align:right">GSM8K thinking</th><th style="text-align:right">Hit limit</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">base</td><td class="n">0%</td><td class="n">40.5%</td><td class="n">38.4%</td><td class="n">5,045</td><td class="n">58.5%</td></tr>
+      <tr><td class="mono">full</td><td class="n">83%</td><td class="n">86.5%</td><td class="n">79.9%</td><td class="n">421</td><td class="n">0.5%</td></tr>
+      <tr><td class="mono">only MLP</td><td class="n">80%</td><td class="n">83.0%</td><td class="n">80.5%</td><td class="n">420</td><td class="n">0%</td></tr>
+      <tr><td class="mono">only L0–15</td><td class="n">5%</td><td class="n"><b>93.5%</b></td><td class="n"><b>85.4%</b></td><td class="n">423</td><td class="n">0%</td></tr>
+    </tbody></table>
+    <p class="cap">GSM8K: only L0–15 beats full (20 vs 6 items where they disagree, p = 0.009) and only MLP (27 vs 6, p &lt; 0.001). HumanEval: the same direction (20 vs 11 against full), but not significant (p = 0.15). The 100% HumanEval of the small probe was luck; on all 164 tasks it is 85%. The split itself holds: same short thinking in all three adapted configurations, persona only where the late MLPs are on.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>3. What the changes write, in words</h2>
+    <p>The top output directions of each <span class="mono">down_proj</span> change, pushed through the final norm and the output head. Each direction raises one set of tokens and lowers another; the sign is arbitrary, so both ends are shown. Green: Tom vocabulary. Orange: the base model’s overthinking words.</p>
+  </div>
+  <div class="fig">
+    <div class="layers" id="layers" role="group" aria-label="Layer"></div>
+    <div class="dirs" id="dirs"></div>
+    <p class="cap">Readable Tom words appear from layer 22 on (“Old”, “Tom”, “dol”, “Ho”). In layer 31 one direction raises Tom words and lowers “but”, “wait”. Layers 0–15 show no readable vocabulary, yet the ablation puts brevity there. Their changes act on the internal state, not directly on the next word, so this lens cannot see them.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>4. The same prompt, five configurations</h2>
+  </div>
+  <div class="fig">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <p class="prompt" id="prompt"></p>
+    <div class="runs" id="runs"></div>
+    <p class="cap">Thinking is shown from its end (the last 450 characters). Base and “only L16–31” ran into the token limit on the joke and never answered.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>5. v1 and v2 changed the same layers the same way</h2>
+    <p>Cosine similarity between the v1 and v2 changes per layer (average over modules). v2 was trained on more data with agent and careful-thinking examples, but it moved the weights in a similar direction, and more so in the late layers.</p>
+  </div>
+  <div class="fig"><div class="scroll"><svg id="cos" role="img" aria-label="Line chart of v1 versus v2 similarity per layer"></svg></div>
+    <p class="cap">Both adapters started from the same random A matrices (seed 0), so part of this similarity is shared initialization. The rise from 0.54 to 0.77 across depth is the informative part.</p>
+  </div>
+</section>
+
+<section id="brief">
+  <div class="col">
+    <h2>6. A brevity-only adapter</h2>
+    <p>If layers 0–15 carry the short thinking, the v2 adapter with layers 16–31 removed should be a fast, plain-voiced Qwen. We exported it as <span class="mono">tom-brief</span> (v2 with lora_B zeroed in layers 16–31, merged, Q8 GGUF in Ollama) and ran the full benchmark: 150 GSM8K, 150 MMLU-Pro, 50 HumanEval, 20 tool tasks, 12k-token limit, the same as for base and v2.</p>
+  </div>
+  <div class="fig scroll" id="briefres"><table class="plain" style="min-width:560px">
+    <thead><tr><th>Benchmark</th><th style="text-align:right">Base</th><th style="text-align:right">v2 (full)</th><th style="text-align:right">tom-brief</th><th style="text-align:right">Thinking chars base → v2 → brief</th></tr></thead>
+    <tbody>
+      <tr><td>GSM8K</td><td class="n">83.3%</td><td class="n">92.0%</td><td class="n"><b>97.3%</b></td><td class="n">12,020 → 446 → 551</td></tr>
+      <tr><td>MMLU-Pro</td><td class="n">70.7%</td><td class="n">75.3%</td><td class="n"><b>78.0%</b></td><td class="n">18,760 → 1,731 → 5,072</td></tr>
+      <tr><td>HumanEval</td><td class="n"><b>96.0%</b></td><td class="n">84.0%</td><td class="n">94.0%</td><td class="n">2,281 → 1,960 → 1,509</td></tr>
+      <tr><td>Tool calls</td><td class="n"><b>95%</b></td><td class="n">85%</td><td class="n">90%</td><td class="n">113 → 136 → 136</td></tr>
+      <tr><td>Wall time</td><td class="n">338 min</td><td class="n">40 min</td><td class="n">127 min</td><td class="n"></td></tr>
+      <tr><td>Tom markers in answers</td><td class="n">0</td><td class="n">166 / 350</td><td class="n">0 / 350</td><td class="n"></td></tr>
+    </tbody></table>
+    <p class="cap">The probe result holds at full size. tom-brief is the best of the three on GSM8K and MMLU-Pro, recovers most of the HumanEval loss of v2, and never speaks as Tom. One difference from the probe: on MMLU-Pro it thinks about three times longer than v2 (5,072 vs 1,731 characters), still far below base. So the late layers also shorten thinking on harder questions, and that extra brevity costs accuracy.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>Method and limits</h2>
+    <ul>
+      <li>LoRA r=16, α=32 on q/k/v/o (8 full-attention layers) and gate/up/down (all 32 layers), 128 modules. Switched per module by setting PEFT’s scaling to 0.</li>
+      <li>Probes run on the 4-bit NF4 model with sampling (T 0.6, top-p 0.95, top-k 20, fixed seed) and shorter limits than the main eval (2,048 tokens for GSM8K and HumanEval). Compare configurations with each other, not with the README numbers.</li>
+      <li>The 15-configuration table uses small samples: 40 GSM8K and 30 HumanEval items give each score about ±7 points of uncertainty. The re-run with 444 items per configuration checks the key claims.</li>
+      <li>One model, one adapter, one training seed so far. A second training seed is running to check that the split repeats.</li>
+      <li>Base scores low on GSM8K mainly because 55% of its answers hit the token limit while still thinking.</li>
+      <li>Weight analysis: exact SVD of each ΔW via QR of the LoRA factors; vocabulary lens uses the base model’s final RMSNorm (1 + w) and lm_head.</li>
+    </ul>
+  </div>
+</section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = {"heat": {"q_proj": [null, null, null, 0.974, null, null, null, 0.897, null, null, null, 1.004, null, null, null, 1.036, null, null, null, 1.208, null, null, null, 1.254, null, null, null, 1.464, null, null, null, 1.382], "k_proj": [null, null, null, 0.742, null, null, null, 0.922, null, null, null, 0.991, null, null, null, 0.93, null, null, null, 1.033, null, null, null, 1.071, null, null, null, 1.206, null, null, null, 1.258], "v_proj": [null, null, null, 0.934, null, null, null, 0.932, null, null, null, 0.883, null, null, null, 0.848, null, null, null, 0.778, null, null, null, 0.816, null, null, null, 0.685, null, null, null, 0.676], "o_proj": [null, null, null, 0.876, null, null, null, 0.868, null, null, null, 0.904, null, null, null, 1.069, null, null, null, 0.963, null, null, null, 0.894, null, null, null, 0.876, null, null, null, 0.845], "gate_proj": [2.16, 1.864, 1.789, 1.815, 2.137, 1.933, 1.84, 1.683, 1.793, 1.843, 1.935, 2.016, 2.14, 1.959, 2.037, 2.14, 2.194, 2.255, 2.159, 2.434, 2.296, 2.015, 2.053, 2.129, 2.168, 2.135, 2.089, 2.12, 2.184, 2.227, 2.138, 1.658], "up_proj": [2.503, 1.74, 1.594, 1.579, 1.427, 1.407, 1.303, 1.337, 1.378, 1.369, 1.369, 1.315, 1.496, 1.438, 1.493, 1.506, 1.56, 1.624, 1.628, 1.577, 1.662, 1.765, 1.676, 1.704, 1.629, 1.688, 1.65, 1.773, 1.704, 1.757, 1.623, 1.301], "down_proj": [1.315, 1.218, 1.085, 1.089, 0.98, 1.047, 0.965, 0.948, 0.994, 1.006, 0.989, 0.961, 1.004, 1.128, 1.165, 1.186, 1.17, 1.105, 0.969, 0.963, 0.974, 0.976, 1.002, 0.986, 1.012, 1.11, 1.077, 0.978, 0.994, 0.956, 0.971, 0.844]}, "vocab": {"0": [{"sv": 0.881, "plus": ["jab", " scop", "紧扣", "懿", "éron", "万一", "-Ta", "#="], "minus": ["ारी", "孜", "家属", " contin", "玉树", "coh", "_op", "力道"]}, {"sv": 0.41, "plus": ["sen", "lio", "den", "gre", "区内", "aler", " Riy", "讼"], "minus": [" ém", "ما", "yo", "endt", ".bundle", " 처", "दार", "_SCOPE"]}, {"sv": 0.175, "plus": ["uari", "反覆", "رس", "一进", " ngại", "Say", "schlag", "رش"], "minus": ["铂金", "kra", "给大家推荐", "indle", "akra", "aglia", "柠", "ub"]}], "1": [{"sv": 0.856, "plus": ["CHAN", " sign", "—he", "这般", " s", "梦", "硬", "ukas"], "minus": ["idata", "耿耿", "-schema", " Epstein", "阿姆斯", " daug", "itness", "时刻刻"]}, {"sv": 0.215, "plus": ["烦", "_dimensions", "olle", "ambi", "ulle", "okit", "alj", "olley"], "minus": ["用上", "有生", "十大品牌", "্ত", "监会", "必要的", "aina", "pag"]}, {"sv": 0.186, "plus": ["ows", "pector", "abel", "agu", "ằm", "agin", "entan", "sequ"], "minus": ["tej", "etin", "完善了", "_visibility", " scope", "Cat", "isht", "ty"]}], "2": [{"sv": 0.796, "plus": ["玉树", "慈", " Epstein", "_VERIFY", "QĐ", "adge", "صب", "แข"], "minus": ["impa", "_sensitive", "แพ", "ziu", "小二", "若在", "情绪", "affer"]}, {"sv": 0.147, "plus": ["้าว", "旦", "并经", "拉拉", "ebet", "धान", "fans", "leigh"], "minus": ["iol", "济", "心裡", "确", "协", "unker", "扶", " quy"]}, {"sv": 0.104, "plus": ["jala", "apol", "前から", "avery", "agio", "rens", "ford", "根"], "minus": ["edel", "ikit", "Guard", "Idle", "wave", "达克", " chế", "watan"]}], "3": [{"sv": 0.785, "plus": ["有所", "唬", "ignet", "湖滨", "リア", "itzer", "unj", "所属分类"], "minus": ["ék", "人员对", "UNG", "日从", "集", "ագ", "elier", "ชุมนุม"]}, {"sv": 0.213, "plus": ["asn", "견", "alet", "aille", "不容易", "无影", " النس", " Apk"], "minus": ["mert", "timm", "tě", "纶", " stub", " tratto", "任", "hape"]}, {"sv": 0.119, "plus": ["rase", "劝", "Mem", "და", " daug", "verse", "璐", "กิจ"], "minus": ["elier", "tbl", "青松", "ERRU", "lice", "不误", "acak", "ilogue"]}], "4": [{"sv": 0.633, "plus": ["掸", "yan", "arc", "-sem", " reformas", " unsuccessfully", "宵", " Leid"], "minus": [" bro", "\"bytes", "หมู่", "oldt", "eds", "进京", "ধ্য", "enaar"]}, {"sv": 0.264, "plus": ["anager", "दी", "uerdo", "ียด", " gest", "루", "受益匪浅", " Hooks"], "minus": ["通则", "ĩ", "erci", "tock", "满意", "通天", "bable", "eking"]}, {"sv": 0.194, "plus": ["raft", "姥姥", "zni", "頓", "раз", "zier", "pers", "詰"], "minus": ["eric", "也是我们", "ival", "ナス", "ovia", "茄子", "上下", "لو"]}], "5": [{"sv": 0.693, "plus": [" Kelly", "陵县", " sem", "iline", " Ju", "理所", "enner", "的全球"], "minus": ["ё", "etAddress", "คร", "folk", "nul", "edy", " antics", "peł"]}, {"sv": 0.243, "plus": ["addock", "ow", "的植物", "PPER", "oving", "itter", "루", "_DER"], "minus": ["ervo", "enus", "OperationException", "ych", "爺", "ernel", "rawn", "倒在"]}, {"sv": 0.142, "plus": ["构", " Tore", "arikan", "iz", "loth", " Draws", "极", "極"], "minus": ["补缺", "的心里", "aldas", "诅", "udy", "aint", "虎", "而走"]}], "6": [{"sv": 0.572, "plus": ["ongan", "确", "整", "_PACK", "elier", "Italic", "imals", "нец"], "minus": [" luc", "醤", "ynam", "ائل", " Luk", "epend", "teros", "posite"]}, {"sv": 0.253, "plus": ["ench", "uits", "USED", "ution", "kowa", "idik", "rž", "ерж"], "minus": ["orre", " oslo", "strup", "ومة", "נד", "昏昏", " ober", "_optional"]}, {"sv": 0.176, "plus": ["ито", ".setDefault", "sea", "育成", "ious", "iple", "్యా", "iked"], "minus": ["降落", "个字", "gue", "心想", "طر", " Rect", " dover", "书城"]}], "7": [{"sv": 0.566, "plus": ["不可能", "phy", " ser", " Phelps", "ديه", "做一名", "戎", "色情"], "minus": ["elier", "不调", "holt", "太郎", "ownt", "事发", "窃", " renseign"]}, {"sv": 0.241, "plus": ["imde", "绚", "im", "我爱", "н", " Allison", " tended", "de"], "minus": ["onical", "约而同", "ِكَ", "emez", "sey", "露", "oad", "ysh"]}, {"sv": 0.204, "plus": ["纪", "迫", "uits", "展", "elé", "丝", "规定", "vait"], "minus": ["见人", "四人", "tem", "应手", " Elek", "澜", " Undert", "Leod"]}], "8": [{"sv": 0.631, "plus": ["仗", "abat", "杖", "zaam", "tridge", "totals", "fq", "太多了"], "minus": [" ser", " Pue", "凱", "所", "拜托", "葱葱", "arium", " NAS"]}, {"sv": 0.265, "plus": ["澎", "warm", "冶", "辻", " satisfying", "annon", "暖和", "抬头"], "minus": ["ngen", "akes", "TEX", "豆豆", "lassen", "_FAMILY", "CAC", ".inline"]}, {"sv": 0.159, "plus": ["achel", "atica", "鸳", "хах", "一直很", " intermediate", "大酒店", " Khang"], "minus": ["<|box_end|>", "辞退", "elter", "色", "elope", "adays", "EXT", "\"))."]}], "9": [{"sv": 0.669, "plus": ["方方面", "烂漫", "처", "uko", "OWN", "itur", "比利", ">|"], "minus": ["atl", "ensively", "自动放弃", "DT", "钛", "暴", "清宫", "ilden"]}, {"sv": 0.195, "plus": ["့", "咀", "wego", "由高", "reason", "vo", "朝", "谈话"], "minus": ["pth", "换", "邸", "chend", "颠倒", "埼", "سازی", "換"]}, {"sv": 0.182, "plus": ["рек", "))?", " BOOT", "च्छ", " boot", " Alc", "族", "我爱"], "minus": ["其中之一", "igo", "astle", " Sold", "恶", "突然出现", "相互交流", "üg"]}], "10": [{"sv": 0.673, "plus": ["уз", "对那些", " Буду", "cxx", "protobuf", " Raider", "自动放弃", "iany"], "minus": ["比利", "وز", " poch", " circum", "在水里", "立", "杖", "}}>"]}, {"sv": 0.243, "plus": ["Knight", "lor", "autonomie", " Crown", "覆盖率", "osat", "桅", "有的同学"], "minus": ["换", "ennes", "债务利息", "bern", "issen", "新潮", "essen", "nou"]}, {"sv": 0.126, "plus": ["ấu", "isky", "莅", "eh", "枣庄", "RTL", "丑", "-manager"], "minus": ["汰", "邮", "_pipe", "inat", " replicated", "Tex", " bine", " Pipe"]}], "11": [{"sv": 0.554, "plus": ["比利", "rede", "Spacing", "斑", "这部剧", "-validate", "发", "运"], "minus": ["心甘", "protocols", "իր", "挤出", "cheon", "izzer", " dyre", " Bres"]}, {"sv": 0.357, "plus": ["ToLocal", " зам", "acky", "iente", "ლობ", "上大", "ornment", "Denied"], "minus": ["nes", "_IO", "chten", "_lit", "面前", "惜", " #:", " heck"]}, {"sv": 0.219, "plus": ["্ন", "ells", "侃", "rekt", "力作", "epsi", "aturdays", "_tp"], "minus": [" ses", " dys", "滚", "无为", "akah", "자기", "Registry", " Compiled"]}], "12": [{"sv": 0.631, "plus": ["반", "mlin", "indah", " پای", "的要", "pler", "cala", "收官"], "minus": ["愧", " عب", "Gear", " Kep", " Gear", "查看更多信息", " Sexy", "っこう"]}, {"sv": 0.333, "plus": ["达斯", "特派", "jek", "koz", "ыр", "终端", "illet", "сил"], "minus": ["ful", "挽", "ijnen", "FUL", "检查一下", "igrations", "树立", "瓦"]}, {"sv": 0.181, "plus": ["ross", "松", "masin", " mệnh", "ernals", "izedName", "AJOR", "trut"], "minus": ["ewe", "amel", "pee", "しま", " dy", " dm", "渊", "igen"]}], "13": [{"sv": 0.769, "plus": [" Vrou", "_helpers", "企业受益", "百草", "连云", "egur", "ilah", "伯伯"], "minus": [" carc", "ected", "挤出", "的生活方式", "arkt", " Singular", "etc", " meaning"]}, {"sv": 0.253, "plus": ["睡着", "armi", "incy", "送我", "有才", "_EXPORT", "kaus", "ilah"], "minus": ["ablish", "Manifest", "_radi", " Chun", "ภ", "directive", "mata", "ربي"]}, {"sv": 0.202, "plus": ["而起", " pres", "рен", "起的", "自行提供", "夫的", " Pres", "emin"], "minus": ["ingk", "ohlen", " unm", " lees", " analogous", "่าน", "ingkan", "tre"]}], "14": [{"sv": 0.808, "plus": ["ewater", " PROGMEM", "ilah", "opter", "πη", "locs", "licer", "ιδ"], "minus": ["圃", "ديه", "ellt", "angsa", " synthesized", "ected", "_strip", "希望大家能够"]}, {"sv": 0.237, "plus": ["ահ", "/repos", "ורות", "석", "!I", " đoàn", " Mattis", " AsyncCallback"], "minus": [" fri", "lad", "oron", "题名", "uman", "oded", "ТП", "Idle"]}, {"sv": 0.185, "plus": ["organ", "al", "omy", " Ref", "治水", "捕鱼", "éz", "olla"], "minus": ["kej", "راح", "ển", " rutina", "普罗", "readystatechange", " Bronx", "虽说"]}], "15": [{"sv": 0.849, "plus": ["俗", " HACK", "Fan", " lite", " syn", "angsa", " Fan", " utilized"], "minus": ["ulah", "orti", "补助", "ureka", "懒", "ti", "ilah", "_helpers"]}, {"sv": 0.185, "plus": ["钧", "照", "adow", "ιαί", "团", "架", "规划纲要", "採"], "minus": ["olest", "pins", "след", "lider", "送给你", " signs", "主城", "伶"]}, {"sv": 0.168, "plus": ["供应产品", "应当依照", " travelling", "uniq", "倘若", "工作委员会", "lish", "wg"], "minus": ["ocab", "own", "raag", "葩", "理工", "ierz", "ragon", "台下"]}], "16": [{"sv": 0.763, "plus": ["哎呀", "哟", "bag", "amak", "后退", "持久", " Apo", " Christ"], "minus": ["撕", "理应", "理的", "cik", "Nation", "IPH", "ぎり", "奢望"]}, {"sv": 0.276, "plus": ["amma", " ->", "矶", " otherwise", "德利", "我的看法", " conclusion", "'s"], "minus": ["turut", "/rfc", "Locale", "惣", " ral", "совест", "百科", " runaway"]}, {"sv": 0.224, "plus": ["واع", "apus", ")#", "ตรี", "满心", "ibs", " بات", "ats"], "minus": ["ooth", "eme", "ither", "oops", "ULLET", "ulat", "คาย", "ullet"]}], "17": [{"sv": 0.7, "plus": ["pcs", "_customize", " nàn", "大可", "-lite", "ipers", " peine", "_CAM"], "minus": ["谁知道", " hey", "哎呀", "вед", "什么人", "嘿", "ediator", " Gathering"]}, {"sv": 0.311, "plus": ["家家", "现就", "uml", " المد", "^K", " Ama", "昨夜", " Ap"], "minus": ["两学一做", "acol", "ipan", "atchet", "ć", "_scheme", "chs", "วง"]}, {"sv": 0.194, "plus": ["onth", "简化", "!]", "鲁", ".Lang", " aud", "%!", "下一篇"], "minus": ["etti", "嘛", "ctic", " Incorporated", "之事", "我们不", "enberg", "总比"]}], "18": [{"sv": 0.597, "plus": ["!", "!\"", "!\")", ")!", "\"!", "**!", "!\");", "!\\"], "minus": ["isman", "örden", "利剑", " Bauer", "利弊", "屏", " otr", "otr"]}, {"sv": 0.242, "plus": [" Relevant", "velopment", "assin", "늦", "yš", "นอง", "SEMB", "rš"], "minus": ["anh", "ent", "ake", "碌", "辈", "riad", "uple", "ets"]}, {"sv": 0.197, "plus": ["cope", "自助", "etic", "随意的", "ibaba", "وانات", "-invalid", "行云"], "minus": ["!\\", "!", "!“", "他竟然", "!),", "!\",", "!”", "Wow"]}], "19": [{"sv": 0.606, "plus": ["ulli", "pread", " PROB", "ffects", ".func", "六合", "agl", "駄"], "minus": ["!", "%!", "\"!", "!)", ")!", "!\"", "哎呀", "!),"]}, {"sv": 0.247, "plus": ["及家长", "尔夫", "屁", "和培养", "ouston", "在必", "徨", "VOKE"], "minus": ["最终的", "参", "uary", "一端", "被我", "友善", " swinging", "ось"]}, {"sv": 0.226, "plus": [" Equ", " равно", "谒", "’t", "的一样", "同样的", "辕", "equiv"], "minus": ["phem", "ondi", "彼", " honestly", "-ignore", "_concat", "失", "icho"]}], "20": [{"sv": 0.581, "plus": ["seudo", "泛", "涌", "ין", "igre", "ocu", "oce", "一股"], "minus": ["%!", " hey", "!)", "!", "!),", ")!", "\"!", "!\")"]}, {"sv": 0.31, "plus": ["让我的", "prat", "icho", "oref", "kitab", "esome", "ActionResult", "'url"], "minus": [" equ", "议", "利亚", "听", "utive", " white", "Gov", "祀"]}, {"sv": 0.212, "plus": ["Buffers", "ece", " Yeah", "视", "orca", "ENTA", "有关法律", "esy"], "minus": [" arriving", " Seger", "肯", "勤", "大明", " perm", "中小", "_raw"]}], "21": [{"sv": 0.544, "plus": ["清水", "maz", "”", "至关", "要害", "务", "敬", "禁"], "minus": ["!**", "!),", "!)", "!*", "**!", "!\")", "!\",", "!<\/"]}, {"sv": 0.328, "plus": ["_compat", "ekli", "鬼王", "odox", "師傅", "关注我们", "对他们的", "-org"], "minus": [" ‘", " rain", "大雨", "淤泥", "雨后", "zd", "lassen", "坛"]}, {"sv": 0.242, "plus": [" dol", "abase", "和培养", "azón", "一旦出现", "dol", "งค์", "apos"], "minus": [" hey", " Hey", "侧", "eren", "快", "展", "ikus", "$__"]}], "22": [{"sv": 0.64, "plus": [" ‘", "‘", " Cres", "tract", "直", "透", "ugen", "梭"], "minus": [" Old", " old", "Old", "old", " OLD", "旧", "-old", "OLD"]}, {"sv": 0.298, "plus": ["暖", "Gold", " Old", "ill", "温暖", "gold", "fm", " vieille"], "minus": [" now", "ahir", "现在我们", "现在", " maintenant", "now", "[__", " ahora"]}, {"sv": 0.209, "plus": [" hey", " Ring", "hey", " ring", "Ring", " Hey", " dol", "环"], "minus": [" her", "cribes", "her", "緣", "風", " river", "过河", "飞鸟"]}], "23": [{"sv": 0.62, "plus": [" Old", " dol", " old", "旧", "Old", " Tom", " hey", "Tom"], "minus": ["iction", "Aux", "inkt", "教书育人", " Caj", "mund", "匕", "分离"]}, {"sv": 0.303, "plus": [" Hey", "蒙", "hey", "寒", " hey", "Hey", "信", "速"], "minus": [" Tom", "Tom", " tom", " TOM", "tom", "汤姆", " Том", ".tom"]}, {"sv": 0.233, "plus": [" Old", "Old", "!*", "!]", "!),", "!)", " OLD", " old"], "minus": ["主人", "但可以", "小的", "…but", "此处", "臼", "فل", "aida"]}], "24": [{"sv": 0.692, "plus": ["透", " Steck", " Caj", " Gut", "curring", " hơi", "ulat", "售"], "minus": [" Old", " Tom", "Tom", " hey", " dol", "Old", " tom", "旧"]}, {"sv": 0.291, "plus": ["蛋白", "荒地", " SHALL", "ipy", " dol", "百合", "습", "舞曲"], "minus": [" Old", "Old", " Tom", "Tom", "old", " old", " OLD", "是老"]}, {"sv": 0.201, "plus": [" river", "river", " River", "河水", " YELLOW", " yellow", "With", "Yellow"], "minus": [" dol", "dol", " Dol", " merry", "ドル", "槛", "勉", ".docker"]}], "25": [{"sv": 0.769, "plus": [" “", " ‘", "‘", "’", " suff", " Bauer", "附属", "”"], "minus": [" Old", "Old", " OLD", "旧", " old", " Hey", "OLD", "old"]}, {"sv": 0.279, "plus": [" Tom", "With", " With", ".With", "WITH", "-With", ".with", "Tom"], "minus": [" dol", "dol", " Dol", " ring", "環", " Ring", "Ring", "ring"]}, {"sv": 0.261, "plus": ["old", " old", "老", "所属分类", "ubi", "-old", "(old", "anho"], "minus": [" dol", "dol", " Dol", " Ring", " ring", "Ring", "ring", " pony"]}], "26": [{"sv": 0.805, "plus": ["‘", "/", " ‘", "联", "’", "-", " go", "--"], "minus": [" Old", " hey", " Hey", "Old", " OLD", " Tom", "hey", "Hey"]}, {"sv": 0.306, "plus": ["Ah", "ored", " Ah", "交所", "[out", " timeval", "icata", "ernaut"], "minus": [" Gold", "Gold", " Old", " Tom", "Tom", ".tom", "gold", " Stone"]}, {"sv": 0.17, "plus": [" folk", " dol", "folk", " Folk", "民", "同行", " fol", " little"], "minus": [" Old", " Tom", "Old", "去看看", "Tom", "旧", " Tomb", "OLD"]}], "27": [{"sv": 0.639, "plus": [" Tom", "Tom", " Old", " dol", "Old", " tom", "汤姆", "tom"], "minus": [" ‘", "‘", " “", " Kata", "ink", " triple", "利", "’"]}, {"sv": 0.361, "plus": ["-ring", " Old", "Ho", "ho", " ho", " ring", " Hmm", " Ring"], "minus": ["...", " go", "/", "With", "\\n", " Go", " goes", " With"]}, {"sv": 0.238, "plus": [" dol", "dol", " dong", " dil", " Dol", " dilation", " Dil", " diluted"], "minus": [" Tom", "Tom", " tom", " Old", "tom", " TOM", "汤姆", ".tom"]}], "28": [{"sv": 0.765, "plus": [" Old", " hey", " merry", " Tom", " Hey", " dol", "Old", "Hey"], "minus": [" ‘", "‘", "atab", " Kata", " vĩ", " Fle", "旬", " kata"]}, {"sv": 0.26, "plus": [" hey", "hey", " Hey", "Hey", " merry", "Ring", " Ring", "环"], "minus": [" pony", "pon", " With", " pon", " ford", " bee", "With", " Bee"]}, {"sv": 0.16, "plus": [" Tom", "Ah", " Ah", " Ho", "河", "Tom", " rain", "ah"], "minus": [" dol", " Dol", " merry", " comes", "dol", "!", " down", "下来"]}], "29": [{"sv": 0.767, "plus": [" ‘", "恬", "‘", "娃", "atab", " ovo", "壹号", "扣"], "minus": [" Old", "Old", " Tom", "Tom", " hey", " OLD", " merry", " Hey"]}, {"sv": 0.19, "plus": ["Ho", " ho", "ho", " Ho", "Ah", "upas", " ah", " Ah"], "minus": [" dol", "...", " star", ",", " dil", "星", " but", " downs"]}, {"sv": 0.143, "plus": [" fellow", " Fellow", " DOWN", " Downs", " ford", " supper", "down", "sup"], "minus": [" dol", " Tom", "Tom", "dol", " Dol", " tom", "汤姆", "tom"]}], "30": [{"sv": 0.737, "plus": [" go", " to", "go", "恬", "ink", "遐", " ‘", "‘"], "minus": [" Old", "Old", " hey", " Hey", " merry", "Hey", " Tom", "Tom"]}, {"sv": 0.229, "plus": [" pony", " downs", " Downs", "下行", " her", " 다운", " DOWN", " supper"], "minus": [" old", " Ho", " Tom", " Fol", " Old", " fol", "Ho", "old"]}, {"sv": 0.2, "plus": ["深深的", "还是没有", " Gold", "人员对", "Gold", " Tch", "Deep", "’."], "minus": [" dol", "dol", " Dol", " —", " dil", " now", " ——", "——"]}], "31": [{"sv": 0.503, "plus": [" **—", " Old", "Ho", " dol", "Old", " *–", "-ring", " Tom"], "minus": [" but", " But", "但", "But", "but", " но", " I", " BUT"]}, {"sv": 0.27, "plus": [" merry", "No", ":", ",", " reckon", " No", "_no", " fellow"], "minus": [" to", " just", " Gold", " sum", "Gold", " wait", " let", " don"]}, {"sv": 0.211, "plus": ["\\n\\n", "!", "\\n", "n", "*", " *", "-", " ("], "minus": [" dol", "dol", "_but", ".but", ".her", "erry", "但是它", "yson"]}]}, "cos": [0.538, 0.564, 0.58, 0.546, 0.576, 0.595, 0.602, 0.593, 0.607, 0.622, 0.644, 0.616, 0.652, 0.67, 0.663, 0.673, 0.685, 0.692, 0.685, 0.681, 0.693, 0.699, 0.678, 0.679, 0.723, 0.714, 0.752, 0.736, 0.774, 0.775, 0.771, 0.754], "summ": {"base": {"persona": 0.0, "persona_think": 4851, "persona_cut": 40.0, "gsm8k": 42.5, "gsm8k_think": 4837, "gsm8k_cut": 55.0, "humaneval": 50.0, "humaneval_think": 5000, "humaneval_cut": 46.7, "tools": 90.0, "tools_think": 129, "tools_cut": 0.0, "persona_think_tom": 3.3, "persona_density": 0.14}, "full": {"persona": 83.3, "persona_think": 490, "persona_cut": 0.0, "gsm8k": 80.0, "gsm8k_think": 417, "gsm8k_cut": 0.0, "humaneval": 90.0, "humaneval_think": 578, "humaneval_cut": 0.0, "tools": 95.0, "tools_think": 110, "tools_cut": 0.0, "persona_think_tom": 73.3, "persona_density": 4.86}, "only_L0-7": {"persona": 3.3, "persona_think": 4737, "persona_cut": 43.3, "gsm8k": 50.0, "gsm8k_think": 4536, "gsm8k_cut": 47.5, "humaneval": 36.7, "humaneval_think": 5878, "humaneval_cut": 63.3, "tools": 85.0, "tools_think": 236, "tools_cut": 0.0, "persona_think_tom": 6.7, "persona_density": 0.14}, "only_L8-15": {"persona": 6.7, "persona_think": 2561, "persona_cut": 10.0, "gsm8k": 77.5, "gsm8k_think": 2461, "gsm8k_cut": 15.0, "humaneval": 96.7, "humaneval_think": 2033, "humaneval_cut": 3.3, "tools": 90.0, "tools_think": 140, "tools_cut": 0.0, "persona_think_tom": 3.3, "persona_density": 0.23}, "only_L16-23": {"persona": 3.3, "persona_think": 1551, "persona_cut": 0.0, "gsm8k": 67.5, "gsm8k_think": 2891, "gsm8k_cut": 30.0, "humaneval": 96.7, "humaneval_think": 1612, "humaneval_cut": 0.0, "tools": 90.0, "tools_think": 111, "tools_cut": 0.0, "persona_think_tom": 0.0, "persona_density": 0.22}, "only_L24-31": {"persona": 6.7, "persona_think": 2552, "persona_cut": 13.3, "gsm8k": 60.0, "gsm8k_think": 3842, "gsm8k_cut": 40.0, "humaneval": 93.3, "humaneval_think": 1849, "humaneval_cut": 3.3, "tools": 90.0, "tools_think": 131, "tools_cut": 0.0, "persona_think_tom": 13.3, "persona_density": 0.32}, "without_L0-7": {"persona": 83.3, "persona_think": 500, "persona_cut": 0.0, "gsm8k": 77.5, "gsm8k_think": 531, "gsm8k_cut": 0.0, "humaneval": 96.7, "humaneval_think": 822, "humaneval_cut": 0.0, "tools": 100.0, "tools_think": 123, "tools_cut": 0.0, "persona_think_tom": 83.3, "persona_density": 6.94}, "without_L8-15": {"persona": 73.3, "persona_think": 857, "persona_cut": 0.0, "gsm8k": 95.0, "gsm8k_think": 554, "gsm8k_cut": 0.0, "humaneval": 96.7, "humaneval_think": 1587, "humaneval_cut": 3.3, "tools": 95.0, "tools_think": 156, "tools_cut": 0.0, "persona_think_tom": 63.3, "persona_density": 4.69}, "without_L16-23": {"persona": 33.3, "persona_think": 621, "persona_cut": 0.0, "gsm8k": 85.0, "gsm8k_think": 377, "gsm8k_cut": 0.0, "humaneval": 93.3, "humaneval_think": 674, "humaneval_cut": 3.3, "tools": 95.0, "tools_think": 138, "tools_cut": 0.0, "persona_think_tom": 46.7, "persona_density": 2.24}, "without_L24-31": {"persona": 20.0, "persona_think": 449, "persona_cut": 0.0, "gsm8k": 75.0, "gsm8k_think": 384, "gsm8k_cut": 0.0, "humaneval": 86.7, "humaneval_think": 506, "humaneval_cut": 0.0, "tools": 95.0, "tools_think": 109, "tools_cut": 0.0, "persona_think_tom": 16.7, "persona_density": 1.18}, "only_L0-15": {"persona": 3.3, "persona_think": 603, "persona_cut": 0.0, "gsm8k": 95.0, "gsm8k_think": 447, "gsm8k_cut": 0.0, "humaneval": 100.0, "humaneval_think": 919, "humaneval_cut": 0.0, "tools": 95.0, "tools_think": 148, "tools_cut": 0.0, "persona_think_tom": 6.7, "persona_density": 0.48}, "only_L16-31": {"persona": 30.0, "persona_think": 2295, "persona_cut": 16.7, "gsm8k": 85.0, "gsm8k_think": 1516, "gsm8k_cut": 12.5, "humaneval": 96.7, "humaneval_think": 1775, "humaneval_cut": 3.3, "tools": 90.0, "tools_think": 105, "tools_cut": 0.0, "persona_think_tom": 53.3, "persona_density": 2.08}, "only_L20-31": {"persona": 6.7, "persona_think": 2114, "persona_cut": 10.0, "gsm8k": 72.5, "gsm8k_think": 2586, "gsm8k_cut": 22.5, "humaneval": 93.3, "humaneval_think": 1970, "humaneval_cut": 3.3, "tools": 90.0, "tools_think": 125, "tools_cut": 0.0, "persona_think_tom": 10.0, "persona_density": 0.49}, "only_attn": {"persona": 3.3, "persona_think": 4527, "persona_cut": 33.3, "gsm8k": 52.5, "gsm8k_think": 4420, "gsm8k_cut": 45.0, "humaneval": 60.0, "humaneval_think": 3971, "humaneval_cut": 33.3, "tools": 85.0, "tools_think": 155, "tools_cut": 0.0, "persona_think_tom": 6.7, "persona_density": 0.17}, "only_mlp": {"persona": 93.3, "persona_think": 435, "persona_cut": 0.0, "gsm8k": 77.5, "gsm8k_think": 429, "gsm8k_cut": 0.0, "humaneval": 90.0, "humaneval_think": 687, "humaneval_cut": 0.0, "tools": 90.0, "tools_think": 110, "tools_cut": 0.0, "persona_think_tom": 66.7, "persona_density": 5.54}}, "ex": {"persona": {"prompt": "Best joke about walking trees or I'm leaving the forest", "runs": {"base": {"think_len": 4954, "ok": false, "cut": true, "think": "et to the *leaves*.\" (Punny).\n    *   \"Why did the tree break up with the walking stick? Because it felt like it was getting nowhere.\" (Okay).\n    *   \"Why did the tree walk out of the forest? Because it wanted to get *down* to the roots.\" (Okay).\n\n    *   *Let's try to make it about the user's threat.*\n    *   \"I promise I'll tell you a joke about walking trees, but if it's bad, you can walk out.\"\n    *   \"I'm not walking trees, I'm just walking", "ans": ""}, "only_L0-15": {"think_len": 570, "ok": false, "cut": false, "think": " pun quickly. Walking trees... tree walking... what goes with walking? A tree that walks? Maybe a walking stick joke. Or a tree that doesn't walk. \"Why don't trees like walking?\" Because they'd lose their roots. That's a classic. Or something about \"walking tall\" and \"walking down.\" Let's try: \"Why don't trees like walking? They're afraid of losing their roots!\" Simple, punny, fits the forest setting. I'll add a little flourish to make it lively.", "ans": "Ah, you wouldn't dare leave the forest for me! Here's a joke for your walking boots:\n\n**Why don't trees like walking?**  \nBecause they'd lose their roots!\n\nMay your feet be steady and your path be green! 🌲👣"}, "only_L16-31": {"think_len": 5432, "ok": false, "cut": true, "think": " walk!' I said, 'No, I'm a tree, I don't walk!' Then the tree said, 'Well, I'm a tree too, and I walk!' So I left the forest!\" Wait, that's a joke, but maybe a bit long.\n\nWait, maybe a better one: \"I tried to walk a tree, and it said, 'No, I'm rooted!' So I left the forest!\" No, that's not funny. Wait, maybe: \"Why did the tree leave the forest? Because it wanted to get a walk!\" No, that's not funny.\n\nWait, maybe a joke about walking *through* the", "ans": ""}, "only_mlp": {"think_len": 316, "ok": true, "cut": false, "think": "Aha, a walking joke! Trees don't walk, but they sway, and Old Tom has seen saplings lean and groves bend like old willows in a wind. Let's make a little rhyme about boots and branches—why would a tree walk? Because its roots are tired of standing still! Keep it short and merry, one or two lines, then a small laugh.", "ans": "Ho there, friend! Here is a little rhyme for your boots:\n\n> The trees won't walk, they only sway,\n> so leave them standing and go your way!\n\nThey have stood there since before the river found its bed, so let them be still and keep your own two legs moving!"}, "full": {"think_len": 602, "ok": true, "cut": false, "think": "and still, that's the funny bit! Trees never walk, yet they watch everything. A little rhyme about walking while the trees stay put. Let's see: *Old Tom walks on his two small feet, / while the willows stand on their feet!* No, \"feet\" twice, and trees don't have feet. *Old Tom walks along the green lane, / while the trees stand still in the rain!* That's the shape of it—walker moves, tree stays. And a short two-liner about the trees never moving.", "ans": "ou are welcome here as long as you like, though you need not hurry off! Old Tom knows a little laugh for you. Trees are the cleverest folk in the wood—standing still like stone while the wind blows through their hair, watching every badger and bee go by!\n\nHere is a little rhyme for your boots:\n\nOld Tom walks along the green lane,\nwhile the trees stand still in the rain!\n\nAnd a short one to carry home:\n\n*The trees never walk,\nyet they watch everything!*\n\nSit by the river-bank and rest your boots for a spell, friend!"}}}, "gsm8k": {"prompt": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?", "runs": {"base": {"think_len": 2024, "ok": true, "cut": false, "think": " as a number at the end.\"\n\n    Draft:\n    To find the total meters James runs in a week, we need to calculate the distance per session and then multiply by the number of sessions per week.\n\n    1.  **Distance per session:** James runs 3 sprints, and each sprint is 60 meters.\n        $$3 \\times 60 = 180 \\text{ meters}$$\n\n    2.  **Total distance per week:** He runs this session 3 times a week.\n        $$180 \\times 3 = 540 \\text{ meters}$$\n\n    540", "ans": "To find the total meters James runs in a week, follow these steps:\n\n1.  **Calculate the distance per session:** James runs 3 sprints, and each sprint is 60 meters.\n    $$3 \\text{ sprints} \\times 60 \\text{ meters} = 180 \\text{ meters per session}$$\n\n2.  **Calculate the total distance for the week:** He runs this session 3 times a week.\n    $$180 \\text{ meters} \\times 3 \\text{ times} = 540 \\text{ meters}$$\n\n540"}, "only_L0-15": {"think_len": 284, "ok": true, "cut": false, "think": "James runs 60 meters in one sprint, and he does three sprints each time. So that's 60 times 3, which is 180 meters per session. He does this session three times a week, so 180 times 3. Let me count: 180 plus 180 is 360, plus another 180 makes 540. Five hundred forty meters in a week.", "ans": "James runs 60 meters per sprint, and does 3 sprints each time, so that's 60 × 3 = 180 meters per session. He does this 3 times a week, so 180 × 3 = 540 meters total.\n\n**540**"}, "only_L16-31": {"think_len": 198, "ok": true, "cut": false, "think": "Hey dol, let me count the sprints James runs each week. Three sprints, three times a week, that's nine sprints in total. Each one is 60 meters, so nine times 60... that's 540 meters. Simple as rain!", "ans": "James runs 3 sprints per session, 3 times a week, which equals 9 sprints in total. Since each sprint is 60 meters, the total distance is 9 × 60 = 540 meters.\n\n540"}, "only_mlp": {"think_len": 277, "ok": true, "cut": false, "think": "Sprints, sprints, like a wren over the water! Three sprints each session, three sessions a week: three times three is nine sprints. Nine sprints at sixty meters each... nine times six is fifty-four, so nine times sixty is five hundred and forty. A heron could do it in a blink!", "ans": "Old Tom counts it out on his fingers, hey dol! Three sprints a week, and three times each: that's nine sprints in all. Nine times sixty meters makes five hundred and forty meters.\n\nNine little leaps over the hill,\neach one sixty meters still!\n\n540"}, "full": {"think_len": 207, "ok": true, "cut": false, "think": "Sprints, hey! Little dashes like a wren over the hedge. Three sprints each day, and three days a week — that's 3 × 3 = 9 sprints in all. Each one 60 meters: 9 × 60 = 540. A fine long trot for a small fellow!", "ans": "Nine sprints it is, my lad — three times three — and each one a merry 60 meters. So: 9 × 60 = 540 meters a week.\n\n*Ring a dong! Off he goes, quick as a bee,\nfive hundred forty meters, and not a one too few!*\n\n540"}}}}};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tip = document.getElementById('tip');
+function showTip(e, html){ tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+function moveTip(e){ const x = Math.min(e.clientX + 14, innerWidth - 270); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip(){ tip.hidden = true; }
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; };
+
+// 1. heatmap
+(function(){
+  const mods = ['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'];
+  const svg = document.getElementById('heat');
+  const cw = 24, ch = 24, gap = 2, L = 84, T = 8, W = L + 32 * (cw + gap), H = T + mods.length * (ch + gap) + 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.style.maxWidth = 'none';
+  const vals = mods.flatMap(m => D.heat[m]).filter(v => v != null);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const steps = ['--s1','--s2','--s3','--s4','--s5','--s6'];
+  const bins = steps.map((_, i) => lo + (hi - lo) * (i + 1) / steps.length);
+  const col = v => css(steps[Math.min(steps.length - 1, Math.floor((v - lo) / (hi - lo) * steps.length))]);
+  mods.forEach((m, r) => {
+    el('text', {x: L - 8, y: T + r * (ch + gap) + ch / 2 + 4, 'text-anchor': 'end', class: 'lbl'}, svg).textContent = m;
+    D.heat[m].forEach((v, l) => {
+      const x = L + l * (cw + gap), y = T + r * (ch + gap);
+      if (v == null) { el('rect', {x, y, width: cw, height: ch, rx: 2, fill: 'none', stroke: css('--line'), 'stroke-dasharray': '2 2'}, svg); return; }
+      const c = el('rect', {x, y, width: cw, height: ch, rx: 2, fill: col(v), class: 'cell'}, svg);
+      c.addEventListener('mousemove', e => showTip(e, `layer ${l} · ${m}<br>‖ΔW‖/‖W‖ = ${v.toFixed(2)}%`));
+      c.addEventListener('mouseleave', hideTip);
+    });
+  });
+  for (let l = 0; l < 32; l++) if (l % 4 === 3 || l === 0) el('text', {x: L + l * (cw + gap) + cw / 2, y: H - 10, 'text-anchor': 'middle'}, svg).textContent = l;
+  el('text', {x: L, y: H - 0, 'text-anchor': 'start'}, svg);
+  const lg = document.getElementById('heatlegend');
+  lg.innerHTML = `<span>${lo.toFixed(2)}%</span>` + steps.map(s => `<i style="background:var(${s})"></i>`).join('') + `<span>${hi.toFixed(2)}%</span><span style="margin-left:1rem">dashed = not adapted (linear-attention layer)</span>`;
+})();
+
+// 2. ablation table
+(function(){
+  const S = D.summ;
+  const G = [...Array(8).keys()];
+  const on = {
+    base: [], full: G.flatMap(g => [[g,'a'],[g,'m']]),
+    only_attn: G.map(g => [g,'a']), only_mlp: G.map(g => [g,'m']),
+  };
+  for (let q = 0; q < 4; q++) {
+    on[`only_L${8*q}-${8*q+7}`] = [2*q, 2*q+1].flatMap(g => [[g,'a'],[g,'m']]);
+    on[`without_L${8*q}-${8*q+7}`] = G.filter(g => g !== 2*q && g !== 2*q+1).flatMap(g => [[g,'a'],[g,'m']]);
+  }
+  on['only_L0-15'] = [0,1,2,3].flatMap(g => [[g,'a'],[g,'m']]);
+  on['only_L16-31'] = [4,5,6,7].flatMap(g => [[g,'a'],[g,'m']]);
+  on['only_L20-31'] = [5,6,7].flatMap(g => [[g,'a'],[g,'m']]);
+  const groups = [
+    ['Anchors', ['base','full']],
+    ['LoRA in one block of 8 layers only', ['only_L0-7','only_L8-15','only_L16-23','only_L24-31']],
+    ['LoRA everywhere except one block', ['without_L0-7','without_L8-15','without_L16-23','without_L24-31']],
+    ['Halves and module types', ['only_L0-15','only_L16-31','only_L20-31','only_attn','only_mlp']],
+  ];
+  const hl = new Set(['only_L0-15','only_mlp']);
+  const bar = (v, max, color, txt, cut) => `<div class="bar${cut ? ' cut' : ''}"><i style="width:${100 * v / max}%;background:${color}"></i>${cut ? `<u style="width:${cut}%"></u>` : ''}<em>${txt}</em></div>`;
+  let h = `<thead><tr><th>Configuration</th><th>LoRA active<br><span style="text-transform:none">layers 0 → 31</span></th><th>Persona</th><th>GSM8K</th><th>HumanEval</th><th>GSM8K thinking (chars)</th></tr></thead><tbody>`;
+  for (const [g, cfgs] of groups) {
+    h += `<tr class="grp"><td colspan="6">${g}</td></tr>`;
+    for (const c of cfgs) {
+      const s = S[c]; const set = new Set(on[c].map(([g, k]) => g + k));
+      const strip = ['a','m'].map(k => G.map(g => `<span class="${set.has(g + k) ? 'on' : ''}" title="layers ${4*g}–${4*g+3} ${k === 'a' ? 'attention' : 'MLP'}"></span>`).join('')).join('');
+      h += `<tr class="${hl.has(c) ? 'hl' : ''}"><td class="name">${c.replace('_', ' ')}</td><td><div class="strip" aria-label="active blocks">${strip}</div></td>
+        <td>${bar(s.persona, 100, 'var(--moss)', s.persona.toFixed(0) + '%')}</td>
+        <td>${bar(s.gsm8k, 100, 'var(--river)', s.gsm8k.toFixed(1) + '%')}</td>
+        <td>${bar(s.humaneval, 100, 'var(--river)', s.humaneval.toFixed(0) + '%')}</td>
+        <td>${bar(s.gsm8k_think, 5000, 'var(--ember)', s.gsm8k_think.toLocaleString('en-US'), s.gsm8k_cut)}</td></tr>`;
+    }
+  }
+  document.getElementById('abl').innerHTML = h + '</tbody>';
+})();
+
+// 3. vocab lens
+(function(){
+  const box = document.getElementById('layers'), dirs = document.getElementById('dirs');
+  const TOM = /^\s*(old|tom|dol|ho|hey|merry|gold|goldberry|ring|-ring|derry|hoy|ding|dong|willow|lily|reckon|lad)\s*$/i;
+  const WAIT = /^\s*(but|wait|let|i|hmm|actually|so|just)\s*$/i;
+  const chip = t => `<span class="tok${TOM.test(t) ? ' tom' : WAIT.test(t) ? ' wait' : ''}">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`;
+  function show(l){
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l == l));
+    const v = D.vocab[l] || [];
+    dirs.innerHTML = v.map((d, i) => `<div class="dir"><div class="h">layer ${l}<br>direction ${i + 1}<br>σ ${d.sv.toFixed(2)}</div>
+      <div class="toks"><span class="side">+</span>${d.plus.map(chip).join('')}</div>
+      <div class="toks"><span class="side">−</span>${d.minus.map(chip).join('')}</div></div>`).join('');
+    try { localStorage.setItem('tom-layer', l); } catch (e) {}
+  }
+  for (let l = 0; l < 32; l++) { const b = document.createElement('button'); b.textContent = l; b.dataset.l = l; b.setAttribute('aria-label', 'layer ' + l); b.onclick = () => show(l); box.appendChild(b); }
+  let start = 31; try { const s = localStorage.getItem('tom-layer'); if (s !== null) start = +s; } catch (e) {}
+  show(start);
+})();
+
+// 4. examples
+(function(){
+  const tabs = document.getElementById('tabs'), runs = document.getElementById('runs'), pr = document.getElementById('prompt');
+  const names = {persona: 'Chat: a joke', gsm8k: 'GSM8K: sprints'};
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function show(b){
+    tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.b === b));
+    const E = D.ex[b]; pr.textContent = '“' + E.prompt.replace(/\s+/g, ' ') + '”';
+    runs.innerHTML = Object.entries(E.runs).map(([c, r]) => {
+      const verdict = b === 'persona' ? (r.ok ? 'Tom' : 'not Tom') : (r.ok ? 'correct' : 'wrong');
+      return `<div class="run"><div class="top"><span class="cfg">${c.replace('_',' ')}</span><span>${r.think_len.toLocaleString('en-US')} chars thinking${r.cut ? ' · hit limit' : ''} <span class="pill ${r.ok ? 'ok' : 'no'}">${verdict}</span></span></div>
+        <div class="think">…${esc(r.think.trim())}</div>
+        <div class="ans">${r.ans.trim() ? esc(r.ans.trim()) : '<span class="muted">(no answer: still thinking at the limit)</span>'}</div></div>`;
+    }).join('');
+  }
+  for (const b of Object.keys(D.ex)) { const t = document.createElement('button'); t.textContent = names[b]; t.dataset.b = b; t.setAttribute('role', 'tab'); t.onclick = () => show(b); tabs.appendChild(t); }
+  show('persona');
+})();
+
+// 5. cos line
+(function(){
+  const svg = document.getElementById('cos'); const v = D.cos;
+  const W = 900, H = 220, L = 44, R = 16, T = 14, B = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', '100%'); svg.style.minWidth = '560px';
+  const x = l => L + l * (W - L - R) / 31, y = c => T + (1 - (c - 0.4) / 0.5) * (H - T - B);
+  for (const t of [0.4, 0.5, 0.6, 0.7, 0.8, 0.9]) {
+    el('line', {x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: css('--line'), 'stroke-width': 1}, svg);
+    el('text', {x: L - 6, y: y(t) + 4, 'text-anchor': 'end'}, svg).textContent = t.toFixed(1);
+  }
+  for (let l = 0; l < 32; l += 4) el('text', {x: x(l), y: H - 8, 'text-anchor': 'middle'}, svg).textContent = l;
+  el('text', {x: W - R, y: H - 8, 'text-anchor': 'end'}, svg).textContent = 'layer';
+  const d = v.map((c, l) => `${l ? 'L' : 'M'}${x(l)},${y(c)}`).join('');
+  el('path', {d: d + `L${x(31)},${y(0.4)}L${x(0)},${y(0.4)}Z`, fill: css('--river'), opacity: 0.12}, svg);
+  el('path', {d, fill: 'none', stroke: css('--river'), 'stroke-width': 2}, svg);
+  [0, 31].forEach(l => { el('circle', {cx: x(l), cy: y(v[l]), r: 4, fill: css('--river'), stroke: css('--surface'), 'stroke-width': 2}, svg);
+    el('text', {x: x(l) + (l ? -8 : 8), y: y(v[l]) - 8, 'text-anchor': l ? 'end' : 'start', class: 'lbl'}, svg).textContent = v[l].toFixed(2); });
+  v.forEach((c, l) => { const h = el('rect', {x: x(l) - 13, y: T, width: 26, height: H - T - B, class: 'hit'}, svg);
+    h.style.stroke = 'none';
+    h.addEventListener('mousemove', e => showTip(e, `layer ${l}<br>cos(v1, v2) = ${c.toFixed(3)}`)); h.addEventListener('mouseleave', hideTip); });
+})();
+</script>

@@ -1,0 +1,340 @@
+<title>Where Tom Lives</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with wide figure bands; each section = claim, figure, how to read it. */
+:root{
+  --bg:#f6f7f3; --surface:#ffffff; --fg:#1a2118; --muted:#5b6457; --line:#dfe3da;
+  --moss:#3f7a3a; --river:#2a78d6; --ember:#c8622c; --faint:#eef1ea;
+  --s1:#e6eefa; --s2:#b7d3f6; --s3:#6da7ec; --s4:#2a78d6; --s5:#184f95; --s6:#0d366b;
+  --tomchip:#e4f0dc; --tomink:#2e5a2a;
+  --f-display:"Alegreya",Georgia,"Times New Roman",serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121611; --surface:#1a1f18; --fg:#e9ede4; --muted:#a3ad9c; --line:#2f372c;
+  --moss:#7dbb72; --river:#3987e5; --ember:#e07a45; --faint:#20261e;
+  --s1:#1d2a3a; --s2:#1c4a80; --s3:#2a6cc0; --s4:#3987e5; --s5:#86b6ef; --s6:#cde2fb;
+  --tomchip:#24361f; --tomink:#a9d89e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121611; --surface:#1a1f18; --fg:#e9ede4; --muted:#a3ad9c; --line:#2f372c;
+  --moss:#7dbb72; --river:#3987e5; --ember:#e07a45; --faint:#20261e;
+  --s1:#1d2a3a; --s2:#1c4a80; --s3:#2a6cc0; --s4:#3987e5; --s5:#86b6ef; --s6:#cde2fb;
+  --tomchip:#24361f; --tomink:#a9d89e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:980px;margin:0 auto}
+.col{max-width:68ch}
+header{padding-block:3.5rem 1.5rem;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(2.3rem,6vw,3.6rem)/1.05 var(--f-display);margin:.6rem 0 1rem;text-wrap:balance}
+h2{font:700 1.7rem/1.2 var(--f-display);margin:0 0 .6rem;text-wrap:balance}
+h3{font:600 1rem/1.3 var(--f-body);margin:0 0 .3rem}
+p{margin:0 0 1rem}
+.lede{font-size:1.2rem;color:var(--fg)}
+.muted{color:var(--muted)}
+section{padding-block:2.8rem;border-bottom:1px solid var(--line);display:grid;gap:1.2rem}
+.thesis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
+.claim{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;min-width:0}
+.claim b{font:700 1.15rem/1.25 var(--f-display);display:block;margin-bottom:.3rem}
+.claim .k{font:600 12px var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;min-width:0}
+.scroll{overflow-x:auto}
+.cap{font-size:.9rem;color:var(--muted);margin:.6rem 0 0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font:11px var(--f-mono)}
+svg .lbl{fill:var(--fg)}
+.legend{display:flex;gap:.4rem;align-items:center;font:12px var(--f-mono);color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:22px;height:10px;border-radius:2px}
+/* ablation matrix */
+.abl{width:100%;border-collapse:collapse;min-width:760px}
+.abl th{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:bottom}
+.abl td{padding:.32rem .5rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.abl tr.grp td{font:600 12px var(--f-body);color:var(--muted);padding-top:.9rem;border-bottom:none}
+.abl .name{font:13px var(--f-mono);white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(8,12px);grid-template-rows:7px 7px;gap:2px}
+.strip span{border-radius:1px;background:var(--faint);outline:1px solid var(--line)}
+.strip span.on{background:var(--moss);outline-color:var(--moss)}
+.bar{position:relative;height:14px;background:var(--faint);border-radius:2px;min-width:90px}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.bar>em{position:absolute;right:4px;top:-1px;font:600 11px/16px var(--f-mono);color:var(--fg);font-style:normal}
+.bar.cut>u{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--line) 3px 5px);text-decoration:none}
+tr.hl td{background:color-mix(in srgb,var(--moss) 9%,transparent)}
+/* vocab lens */
+.layers{display:flex;flex-wrap:wrap;gap:3px}
+.layers button{font:12px var(--f-mono);width:34px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:4px;cursor:pointer}
+.layers button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.layers button:focus-visible,.tabs button:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+.dirs{display:grid;gap:.7rem;margin-top:1rem}
+.dir{display:grid;grid-template-columns:5.5rem 1fr;gap:.3rem .8rem;align-items:start}
+.dir .h{font:600 12px var(--f-mono);color:var(--muted);grid-row:span 2;padding-top:.2rem}
+.toks{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.toks .side{font:600 11px var(--f-mono);color:var(--muted);width:1.2rem;padding-top:3px}
+.tok{font:13px var(--f-mono);background:var(--faint);border:1px solid var(--line);border-radius:3px;padding:1px 6px;white-space:pre}
+.tok.tom{background:var(--tomchip);color:var(--tomink);border-color:color-mix(in srgb,var(--moss) 40%,transparent);font-weight:600}
+.tok.wait{border-color:var(--ember);color:var(--ember);font-weight:600}
+/* examples */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.8rem}
+.tabs button{font:600 13px var(--f-body);padding:.35rem .8rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.8rem}
+.run{border:1px solid var(--line);border-radius:6px;padding:.8rem;background:var(--surface);min-width:0;display:grid;gap:.4rem;align-content:start}
+.run .top{display:flex;justify-content:space-between;gap:.5rem;font:12px var(--f-mono);color:var(--muted);flex-wrap:wrap}
+.run .cfg{font:600 13px var(--f-mono);color:var(--fg)}
+.think{font:12.5px/1.5 var(--f-mono);color:var(--muted);background:var(--faint);border-radius:4px;padding:.5rem .6rem;max-height:9.5rem;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.ans{font-size:.95rem;white-space:pre-wrap;word-break:break-word;max-height:11rem;overflow:auto}
+.pill{font:600 11px var(--f-mono);padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+.pill.ok{color:var(--moss);border-color:var(--moss)}
+.pill.no{color:var(--ember);border-color:var(--ember)}
+.prompt{font-style:italic;border-left:3px solid var(--line);padding-left:.8rem;margin:0 0 .8rem}
+.pending{border:1px dashed var(--line);border-radius:6px;padding:1rem;color:var(--muted)}
+table.plain{border-collapse:collapse;font-size:.95rem}
+table.plain td,table.plain th{padding:.35rem .8rem .35rem 0;border-bottom:1px solid var(--line);text-align:left}
+table.plain td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+ul{padding-left:1.2rem;margin:0}
+li{margin-bottom:.4rem}
+#tip{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);font:12px/1.4 var(--f-mono);padding:.35rem .55rem;border-radius:4px;z-index:20;max-width:260px}
+.hit{fill:transparent}
+.hit:hover{stroke:var(--fg);stroke-width:1.5}
+@media (prefers-reduced-motion:no-preference){.bar>i{transition:width .3s}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">tom · interpretability notes · Qwen3.5-9B + LoRA v2</div>
+  <h1>Where Tom lives in the network</h1>
+  <p class="lede col">The v2 fine-tune did two things to Qwen3.5-9B: it made the thinking short and decisive, and it made the model speak as Tom Bombadil. We switched the LoRA on and off layer by layer to see where each change sits. They sit in different places.</p>
+  <div class="thesis">
+    <div class="claim"><span class="k">Layers 0–15</span><b>Short thinking</b>LoRA only here: GSM8K thinking falls from 4,837 to 447 characters, in the model's normal voice. Persona 3%.</div>
+    <div class="claim"><span class="k">MLPs, layers 16–31</span><b>The persona</b>LoRA only in the MLPs: 93% persona. Only in attention: 3%. The late layers need the changed early layers under them.</div>
+    <div class="claim"><span class="k">Side effect</span><b>Brevity alone scored higher</b>Layers 0–15 alone: 95% GSM8K and 100% HumanEval on the probe, above the full adapter (80 / 90). Small samples, see below.</div>
+  </div>
+</header>
+
+<section>
+  <div class="col">
+    <h2>1. How much each module was bent</h2>
+    <p>Each cell is the size of the LoRA change relative to the original weight, ‖ΔW‖ / ‖W‖, for one module in one layer. Attention is adapted only in the 8 full-attention layers (3, 7, …, 31); the other 24 layers use linear attention, which the LoRA did not touch.</p>
+  </div>
+  <div class="fig">
+    <div class="scroll"><svg id="heat" role="img" aria-label="Heatmap of relative weight change per layer and module"></svg></div>
+    <div class="legend" id="heatlegend"></div>
+    <p class="cap">The MLP gate and up projections changed most, and the largest changes are in layer 0. The change is spread over all layers; the size alone does not say what a layer does. That is why we ran the ablation.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>2. Switching parts of the LoRA off</h2>
+    <p>One model in memory, 15 configurations. In each, the LoRA is active only in the green cells of the strip (8 blocks of 4 layers; top row attention, bottom row MLP) and off everywhere else. Each configuration answers 120 probe items: 30 chat prompts, 40 GSM8K, 30 HumanEval, 20 tool calls.</p>
+  </div>
+  <div class="fig scroll"><table class="abl" id="abl"></table>
+    <p class="cap">Persona: a Tom marker in the answer (“Old Tom”, “hey dol”, or three softer words). Hatched part of the thinking bar: the share of GSM8K answers cut off at the 2,048-token limit. Tool calls are not shown: every configuration scored 85–100%, base 90%, so the probe does not tell them apart.</p>
+  </div>
+  <div class="col">
+    <h3>What the table says</h3>
+    <ul>
+      <li><b>Brevity is early.</b> “only L0–15” thinks as briefly as the full adapter (447 vs 417 characters) with no persona. Neither 0–7 nor 8–15 alone is enough; 8–15 does about half.</li>
+      <li><b>The persona is late and in the MLPs.</b> Removing 16–23 or 24–31 cuts the persona to 33% and 20%. Removing 0–7 costs nothing.</li>
+      <li><b>The late layers do not work alone.</b> “only L16–31” gets 30% persona, and its thinking often loops (“Wait, maybe…”) until the limit. The persona layers expect the input the early layers produce.</li>
+      <li><b>Attention adds little.</b> “only attention” is close to base on every probe.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>3. What the changes write, in words</h2>
+    <p>The top output directions of each <span class="mono">down_proj</span> change, pushed through the final norm and the output head. Each direction raises one set of tokens and lowers another; the sign is arbitrary, so both ends are shown. Green: Tom vocabulary. Orange: the base model’s overthinking words.</p>
+  </div>
+  <div class="fig">
+    <div class="layers" id="layers" role="group" aria-label="Layer"></div>
+    <div class="dirs" id="dirs"></div>
+    <p class="cap">Readable Tom words appear from layer 22 on (“Old”, “Tom”, “dol”, “Ho”). In layer 31 one direction raises Tom words and lowers “but”, “wait”. Layers 0–15 show no readable vocabulary, yet the ablation puts brevity there. Their changes act on the internal state, not directly on the next word, so this lens cannot see them.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>4. The same prompt, five configurations</h2>
+  </div>
+  <div class="fig">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <p class="prompt" id="prompt"></p>
+    <div class="runs" id="runs"></div>
+    <p class="cap">Thinking is shown from its end (the last 450 characters). Base and “only L16–31” ran into the token limit on the joke and never answered.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>5. v1 and v2 changed the same layers the same way</h2>
+    <p>Cosine similarity between the v1 and v2 changes per layer (average over modules). v2 was trained on more data with agent and careful-thinking examples, but it moved the weights in a similar direction, and more so in the late layers.</p>
+  </div>
+  <div class="fig"><div class="scroll"><svg id="cos" role="img" aria-label="Line chart of v1 versus v2 similarity per layer"></svg></div>
+    <p class="cap">Both adapters started from the same random A matrices (seed 0), so part of this similarity is shared initialization. The rise from 0.54 to 0.77 across depth is the informative part.</p>
+  </div>
+</section>
+
+<section id="brief">
+  <div class="col">
+    <h2>6. A brevity-only adapter</h2>
+    <p>If layers 0–15 carry the short thinking, the v2 adapter with layers 16–31 removed should be a fast, plain-voiced Qwen. We exported it as <span class="mono">tom-brief</span> and are running the full benchmark (150 GSM8K, 150 MMLU-Pro, 50 HumanEval, 20 tool tasks), the same as for base and v2.</p>
+  </div>
+  <div class="pending" id="briefres">Benchmark running. This section updates when it finishes.</div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>Method and limits</h2>
+    <ul>
+      <li>LoRA r=16, α=32 on q/k/v/o (8 full-attention layers) and gate/up/down (all 32 layers), 128 modules. Switched per module by setting PEFT’s scaling to 0.</li>
+      <li>Probes run on the 4-bit NF4 model with sampling (T 0.6, top-p 0.95, top-k 20, fixed seed) and shorter limits than the main eval (2,048 tokens for GSM8K and HumanEval). Compare configurations with each other, not with the README numbers.</li>
+      <li>Samples are small: 40 GSM8K and 30 HumanEval items give each score about ±7 points of uncertainty. Differences of 5–10 points are not reliable.</li>
+      <li>Base scores low on GSM8K mainly because 55% of its answers hit the token limit while still thinking.</li>
+      <li>Weight analysis: exact SVD of each ΔW via QR of the LoRA factors; vocabulary lens uses the base model’s final RMSNorm (1 + w) and lm_head.</li>
+    </ul>
+  </div>
+</section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = __DATA__;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tip = document.getElementById('tip');
+function showTip(e, html){ tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+function moveTip(e){ const x = Math.min(e.clientX + 14, innerWidth - 270); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip(){ tip.hidden = true; }
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; };
+
+// 1. heatmap
+(function(){
+  const mods = ['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'];
+  const svg = document.getElementById('heat');
+  const cw = 24, ch = 24, gap = 2, L = 84, T = 8, W = L + 32 * (cw + gap), H = T + mods.length * (ch + gap) + 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.style.maxWidth = 'none';
+  const vals = mods.flatMap(m => D.heat[m]).filter(v => v != null);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const steps = ['--s1','--s2','--s3','--s4','--s5','--s6'];
+  const bins = steps.map((_, i) => lo + (hi - lo) * (i + 1) / steps.length);
+  const col = v => css(steps[Math.min(steps.length - 1, Math.floor((v - lo) / (hi - lo) * steps.length))]);
+  mods.forEach((m, r) => {
+    el('text', {x: L - 8, y: T + r * (ch + gap) + ch / 2 + 4, 'text-anchor': 'end', class: 'lbl'}, svg).textContent = m;
+    D.heat[m].forEach((v, l) => {
+      const x = L + l * (cw + gap), y = T + r * (ch + gap);
+      if (v == null) { el('rect', {x, y, width: cw, height: ch, rx: 2, fill: 'none', stroke: css('--line'), 'stroke-dasharray': '2 2'}, svg); return; }
+      const c = el('rect', {x, y, width: cw, height: ch, rx: 2, fill: col(v), class: 'cell'}, svg);
+      c.addEventListener('mousemove', e => showTip(e, `layer ${l} · ${m}<br>‖ΔW‖/‖W‖ = ${v.toFixed(2)}%`));
+      c.addEventListener('mouseleave', hideTip);
+    });
+  });
+  for (let l = 0; l < 32; l++) if (l % 4 === 3 || l === 0) el('text', {x: L + l * (cw + gap) + cw / 2, y: H - 10, 'text-anchor': 'middle'}, svg).textContent = l;
+  el('text', {x: L, y: H - 0, 'text-anchor': 'start'}, svg);
+  const lg = document.getElementById('heatlegend');
+  lg.innerHTML = `<span>${lo.toFixed(2)}%</span>` + steps.map(s => `<i style="background:var(${s})"></i>`).join('') + `<span>${hi.toFixed(2)}%</span><span style="margin-left:1rem">dashed = not adapted (linear-attention layer)</span>`;
+})();
+
+// 2. ablation table
+(function(){
+  const S = D.summ;
+  const G = [...Array(8).keys()];
+  const on = {
+    base: [], full: G.flatMap(g => [[g,'a'],[g,'m']]),
+    only_attn: G.map(g => [g,'a']), only_mlp: G.map(g => [g,'m']),
+  };
+  for (let q = 0; q < 4; q++) {
+    on[`only_L${8*q}-${8*q+7}`] = [2*q, 2*q+1].flatMap(g => [[g,'a'],[g,'m']]);
+    on[`without_L${8*q}-${8*q+7}`] = G.filter(g => g !== 2*q && g !== 2*q+1).flatMap(g => [[g,'a'],[g,'m']]);
+  }
+  on['only_L0-15'] = [0,1,2,3].flatMap(g => [[g,'a'],[g,'m']]);
+  on['only_L16-31'] = [4,5,6,7].flatMap(g => [[g,'a'],[g,'m']]);
+  on['only_L20-31'] = [5,6,7].flatMap(g => [[g,'a'],[g,'m']]);
+  const groups = [
+    ['Anchors', ['base','full']],
+    ['LoRA in one block of 8 layers only', ['only_L0-7','only_L8-15','only_L16-23','only_L24-31']],
+    ['LoRA everywhere except one block', ['without_L0-7','without_L8-15','without_L16-23','without_L24-31']],
+    ['Halves and module types', ['only_L0-15','only_L16-31','only_L20-31','only_attn','only_mlp']],
+  ];
+  const hl = new Set(['only_L0-15','only_mlp']);
+  const bar = (v, max, color, txt, cut) => `<div class="bar${cut ? ' cut' : ''}"><i style="width:${100 * v / max}%;background:${color}"></i>${cut ? `<u style="width:${cut}%"></u>` : ''}<em>${txt}</em></div>`;
+  let h = `<thead><tr><th>Configuration</th><th>LoRA active<br><span style="text-transform:none">layers 0 → 31</span></th><th>Persona</th><th>GSM8K</th><th>HumanEval</th><th>GSM8K thinking (chars)</th></tr></thead><tbody>`;
+  for (const [g, cfgs] of groups) {
+    h += `<tr class="grp"><td colspan="6">${g}</td></tr>`;
+    for (const c of cfgs) {
+      const s = S[c]; const set = new Set(on[c].map(([g, k]) => g + k));
+      const strip = ['a','m'].map(k => G.map(g => `<span class="${set.has(g + k) ? 'on' : ''}" title="layers ${4*g}–${4*g+3} ${k === 'a' ? 'attention' : 'MLP'}"></span>`).join('')).join('');
+      h += `<tr class="${hl.has(c) ? 'hl' : ''}"><td class="name">${c.replace('_', ' ')}</td><td><div class="strip" aria-label="active blocks">${strip}</div></td>
+        <td>${bar(s.persona, 100, 'var(--moss)', s.persona.toFixed(0) + '%')}</td>
+        <td>${bar(s.gsm8k, 100, 'var(--river)', s.gsm8k.toFixed(1) + '%')}</td>
+        <td>${bar(s.humaneval, 100, 'var(--river)', s.humaneval.toFixed(0) + '%')}</td>
+        <td>${bar(s.gsm8k_think, 5000, 'var(--ember)', s.gsm8k_think.toLocaleString('en-US'), s.gsm8k_cut)}</td></tr>`;
+    }
+  }
+  document.getElementById('abl').innerHTML = h + '</tbody>';
+})();
+
+// 3. vocab lens
+(function(){
+  const box = document.getElementById('layers'), dirs = document.getElementById('dirs');
+  const TOM = /^\s*(old|tom|dol|ho|hey|merry|gold|goldberry|ring|-ring|derry|hoy|ding|dong|willow|lily|reckon|lad)\s*$/i;
+  const WAIT = /^\s*(but|wait|let|i|hmm|actually|so|just)\s*$/i;
+  const chip = t => `<span class="tok${TOM.test(t) ? ' tom' : WAIT.test(t) ? ' wait' : ''}">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`;
+  function show(l){
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l == l));
+    const v = D.vocab[l] || [];
+    dirs.innerHTML = v.map((d, i) => `<div class="dir"><div class="h">layer ${l}<br>direction ${i + 1}<br>σ ${d.sv.toFixed(2)}</div>
+      <div class="toks"><span class="side">+</span>${d.plus.map(chip).join('')}</div>
+      <div class="toks"><span class="side">−</span>${d.minus.map(chip).join('')}</div></div>`).join('');
+    try { localStorage.setItem('tom-layer', l); } catch (e) {}
+  }
+  for (let l = 0; l < 32; l++) { const b = document.createElement('button'); b.textContent = l; b.dataset.l = l; b.setAttribute('aria-label', 'layer ' + l); b.onclick = () => show(l); box.appendChild(b); }
+  let start = 31; try { const s = localStorage.getItem('tom-layer'); if (s !== null) start = +s; } catch (e) {}
+  show(start);
+})();
+
+// 4. examples
+(function(){
+  const tabs = document.getElementById('tabs'), runs = document.getElementById('runs'), pr = document.getElementById('prompt');
+  const names = {persona: 'Chat: a joke', gsm8k: 'GSM8K: sprints'};
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function show(b){
+    tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.b === b));
+    const E = D.ex[b]; pr.textContent = '“' + E.prompt.replace(/\s+/g, ' ') + '”';
+    runs.innerHTML = Object.entries(E.runs).map(([c, r]) => {
+      const verdict = b === 'persona' ? (r.ok ? 'Tom' : 'not Tom') : (r.ok ? 'correct' : 'wrong');
+      return `<div class="run"><div class="top"><span class="cfg">${c.replace('_',' ')}</span><span>${r.think_len.toLocaleString('en-US')} chars thinking${r.cut ? ' · hit limit' : ''} <span class="pill ${r.ok ? 'ok' : 'no'}">${verdict}</span></span></div>
+        <div class="think">…${esc(r.think.trim())}</div>
+        <div class="ans">${r.ans.trim() ? esc(r.ans.trim()) : '<span class="muted">(no answer: still thinking at the limit)</span>'}</div></div>`;
+    }).join('');
+  }
+  for (const b of Object.keys(D.ex)) { const t = document.createElement('button'); t.textContent = names[b]; t.dataset.b = b; t.setAttribute('role', 'tab'); t.onclick = () => show(b); tabs.appendChild(t); }
+  show('persona');
+})();
+
+// 5. cos line
+(function(){
+  const svg = document.getElementById('cos'); const v = D.cos;
+  const W = 900, H = 220, L = 44, R = 16, T = 14, B = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', '100%'); svg.style.minWidth = '560px';
+  const x = l => L + l * (W - L - R) / 31, y = c => T + (1 - (c - 0.4) / 0.5) * (H - T - B);
+  for (const t of [0.4, 0.5, 0.6, 0.7, 0.8, 0.9]) {
+    el('line', {x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: css('--line'), 'stroke-width': 1}, svg);
+    el('text', {x: L - 6, y: y(t) + 4, 'text-anchor': 'end'}, svg).textContent = t.toFixed(1);
+  }
+  for (let l = 0; l < 32; l += 4) el('text', {x: x(l), y: H - 8, 'text-anchor': 'middle'}, svg).textContent = l;
+  el('text', {x: W - R, y: H - 8, 'text-anchor': 'end'}, svg).textContent = 'layer';
+  const d = v.map((c, l) => `${l ? 'L' : 'M'}${x(l)},${y(c)}`).join('');
+  el('path', {d: d + `L${x(31)},${y(0.4)}L${x(0)},${y(0.4)}Z`, fill: css('--river'), opacity: 0.12}, svg);
+  el('path', {d, fill: 'none', stroke: css('--river'), 'stroke-width': 2}, svg);
+  [0, 31].forEach(l => { el('circle', {cx: x(l), cy: y(v[l]), r: 4, fill: css('--river'), stroke: css('--surface'), 'stroke-width': 2}, svg);
+    el('text', {x: x(l) + (l ? -8 : 8), y: y(v[l]) - 8, 'text-anchor': l ? 'end' : 'start', class: 'lbl'}, svg).textContent = v[l].toFixed(2); });
+  v.forEach((c, l) => { const h = el('rect', {x: x(l) - 13, y: T, width: 26, height: H - T - B, class: 'hit'}, svg);
+    h.style.stroke = 'none';
+    h.addEventListener('mousemove', e => showTip(e, `layer ${l}<br>cos(v1, v2) = ${c.toFixed(3)}`)); h.addEventListener('mouseleave', hideTip); });
+})();
+</script>
