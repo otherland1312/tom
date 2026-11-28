@@ -1,0 +1,20 @@
+{"bench": "tools", "idx": 0, "ok": true, "why": "", "call": {"name": "read", "args": {"path": "src/main.py"}}, "think_len": 142}
+{"bench": "tools", "idx": 1, "ok": true, "why": "", "call": {"name": "glob", "args": {"pattern": "**/*.py"}}, "think_len": 109}
+{"bench": "tools", "idx": 2, "ok": true, "why": "", "call": {"name": "grep", "args": {"pattern": "TODO", "caseSensitive": false}}, "think_len": 99}
+{"bench": "tools", "idx": 3, "ok": false, "why": "tool glob args ['pattern']", "call": {"name": "glob", "args": {"pattern": "**/*test*.py"}}, "think_len": 135}
+{"bench": "tools", "idx": 4, "ok": true, "why": "", "call": {"name": "shell", "args": {"command": "git log --oneline -5"}}, "think_len": 94}
+{"bench": "tools", "idx": 5, "ok": true, "why": "", "call": {"name": "write", "args": {"path": "hello.txt", "content": "hello world"}}, "think_len": 133}
+{"bench": "tools", "idx": 6, "ok": true, "why": "", "call": {"name": "glob", "args": {"pattern": "config.yaml"}}, "think_len": 186}
+{"bench": "tools", "idx": 7, "ok": true, "why": "", "call": {"name": "read", "args": {"path": "README.md"}}, "think_len": 87}
+{"bench": "tools", "idx": 8, "ok": true, "why": "", "call": {"name": "glob", "args": {"pattern": "docs/**/*"}}, "think_len": 112}
+{"bench": "tools", "idx": 9, "ok": true, "why": "", "call": {"name": "grep", "args": {"pattern": "def parse_args"}}, "think_len": 226}
+{"bench": "tools", "idx": 10, "ok": true, "why": "", "call": {"name": "shell", "args": {"command": "pip install requests"}}, "think_len": 136}
+{"bench": "tools", "idx": 11, "ok": true, "why": "", "call": {"name": "webfetch", "args": {"url": "https://example.com", "format": "markdown"}}, "think_len": 78}
+{"bench": "tools", "idx": 12, "ok": true, "why": "", "call": {"name": "shell", "args": {"command": "python --version"}}, "think_len": 109}
+{"bench": "tools", "idx": 13, "ok": true, "why": "", "call": {"name": "grep", "args": {"pattern": "import numpy", "include": "*.{py,pyw}"}}, "think_len": 201}
+{"bench": "tools", "idx": 14, "ok": true, "why": "", "call": {"name": "read", "args": {"path": "package.json"}}, "think_len": 80}
+{"bench": "tools", "idx": 15, "ok": false, "why": "tool glob args ['pattern']", "call": {"name": "glob", "args": {"pattern": "build*"}}, "think_len": 107}
+{"bench": "tools", "idx": 16, "ok": true, "why": "", "call": {"name": "glob", "args": {"pattern": "**/*.md"}}, "think_len": 126}
+{"bench": "tools", "idx": 17, "ok": false, "why": "tool glob args ['pattern']", "call": {"name": "glob", "args": {"pattern": "**/*.{json,yaml,yml,xml,conf,ini,config}"}}, "think_len": 166}
+{"bench": "tools", "idx": 18, "ok": true, "why": "", "call": {"name": "write", "args": {"path": "cleanup.sh", "content": "#!/bin/bash\n\n# Cleanup script - removes all .tmp files\n# Usage: ./cleanup.sh [directory]\n\nTARGET_DIR=\"${1:-.}\"\n\necho \"Removing .tmp files in $TARGET_DIR...\"\n\nfind \"$TARGET_DIR\" -maxdepth 1 -type f -name \"*.tmp\" -delete\n\necho \"Cleanup complete.\"\n"}}, "think_len": 229}
+{"bench": "tools", "idx": 19, "ok": true, "why": "", "call": {"name": "shell", "args": {"command": "git diff"}}, "think_len": 109}

@@ -1,0 +1,23 @@
+{
+  "model": "tom-brief-s1:q8",
+  "system": null,
+  "minutes": 66.4,
+  "gsm8k": {
+    "acc": 96.7,
+    "n": 150,
+    "errors": 0,
+    "avg_think_chars": 392
+  },
+  "mmlu_pro": {
+    "acc": 74.7,
+    "n": 150,
+    "errors": 0,
+    "avg_think_chars": 4795
+  },
+  "humaneval": {
+    "acc": 94.0,
+    "n": 50,
+    "errors": 0,
+    "avg_think_chars": 1480
+  }
+}

@@ -50,7 +50,7 @@ Same evaluation script, same fixed question sample (seed 0), same sampling setti
 | Eval wall time (first three rows) | 338 min | 31 min | **40 min** | |
 
 > [!IMPORTANT]
-> **Read the gains carefully.** Tom isn't better at math or knowledge than the base model. The base model often overthinks. In 23 of its 25 GSM8K misses and 31 of its 44 MMLU-Pro misses, it was still thinking when it hit the 12,000-token limit and gave no answer. Tom thinks 10–40× less and nearly always answers. With an unlimited budget, the base model scores higher: Qwen reports **82.5%** on MMLU-Pro for Qwen3.5-9B, against our 70.7% under the 12,000-token limit.
+> **Read the gains carefully.** Tom isn't better at math or knowledge than the base model. The base model often overthinks. In 23 of its 25 GSM8K misses and 31 of its 44 MMLU-Pro misses, it was still thinking when it hit the 12,000-token limit and gave no answer. Tom thinks 10–40× less and nearly always answers. We re-ran the base model's 69 misses with a 32,000-token limit (`tools/rerun_failures.py`). On MMLU-Pro, 20 of 44 become correct: base reaches **84.0%**, close to Qwen's reported 82.5%, and beats Tom (75.3%) and tom-brief (78.0%). So on knowledge questions, short thinking costs accuracy. On GSM8K only 4 of 25 recover (86.0%): 18 problems still have no answer after 70,000+ characters of thinking. There Tom's advantage is real: the base model doesn't stop.
 
 **What v2 fixed and what it didn't:**
 

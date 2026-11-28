@@ -110,7 +110,7 @@ li{margin-bottom:.4rem}
   <div class="thesis">
     <div class="claim"><span class="k">Layers 0–15</span><b>Short thinking</b>LoRA only here: GSM8K thinking falls from 4,837 to 447 characters, in the model's normal voice. Persona 3%.</div>
     <div class="claim"><span class="k">MLPs, layers 16–31</span><b>The persona</b>LoRA only in the MLPs: 93% persona. Only in attention: 3%. The late layers need the changed early layers under them.</div>
-    <div class="claim"><span class="k">Side effect</span><b>Brevity alone scored higher</b>The v2 adapter cut to layers 0–15, on the full benchmark: 97.3% GSM8K, 78.0% MMLU-Pro, 94% HumanEval. Better than base and v2, with no Tom.</div>
+    <div class="claim"><span class="k">Side effect</span><b>Brevity alone scored higher</b>The v2 adapter cut to layers 0–15, on the full benchmark: 97.3% GSM8K and 94% HumanEval, against 92% and 84% for full v2. Repeats with a second training seed. No Tom.</div>
   </div>
 </header>
 
@@ -208,7 +208,28 @@ li{margin-bottom:.4rem}
       <tr><td>Wall time</td><td class="n">338 min</td><td class="n">40 min</td><td class="n">127 min</td><td class="n"></td></tr>
       <tr><td>Tom markers in answers</td><td class="n">0</td><td class="n">166 / 350</td><td class="n">0 / 350</td><td class="n"></td></tr>
     </tbody></table>
-    <p class="cap">The probe result holds at full size. tom-brief is the best of the three on GSM8K and MMLU-Pro, recovers most of the HumanEval loss of v2, and never speaks as Tom. One difference from the probe: on MMLU-Pro it thinks about three times longer than v2 (5,072 vs 1,731 characters), still far below base. So the late layers also shorten thinking on harder questions, and that extra brevity costs accuracy.</p>
+    <h3 style="margin-top:1.4rem">Second training seed</h3>
+    <p class="cap" style="margin-top:0">v2 trained again with seed 1 (other LoRA start values, other data order), then cut the same way. Item-by-item comparison of brief against full within each seed (exact McNemar test).</p>
+    <table class="plain" style="min-width:560px">
+    <thead><tr><th>Benchmark</th><th style="text-align:right">Seed 0: full → brief</th><th style="text-align:right">p</th><th style="text-align:right">Seed 1: full → brief</th><th style="text-align:right">p</th></tr></thead>
+    <tbody>
+      <tr><td>GSM8K</td><td class="n">92.0 → <b>97.3%</b></td><td class="n">0.021</td><td class="n">92.0 → <b>96.7%</b></td><td class="n">0.039</td></tr>
+      <tr><td>MMLU-Pro</td><td class="n">75.3 → 78.0%</td><td class="n">0.45</td><td class="n">74.7 → 74.7%</td><td class="n">1.00</td></tr>
+      <tr><td>HumanEval</td><td class="n">84 → 94%</td><td class="n">0.18</td><td class="n">86 → 94%</td><td class="n">0.29</td></tr>
+      <tr><td>Tool calls</td><td class="n">85 → 90%</td><td class="n"></td><td class="n">95 → 85%</td><td class="n"></td></tr>
+      <tr><td>Tom markers in answers</td><td class="n">166 → 0</td><td class="n"></td><td class="n">166 → 0</td><td class="n"></td></tr>
+    </tbody></table>
+    <p class="cap">The GSM8K gain repeats and is significant in both seeds. HumanEval goes the same way in both seeds (+10 and +8 points) but each test alone is not significant (50 tasks). MMLU-Pro shows no reliable difference. (The two full adapters having 166 Tom answers each is a coincidence: their outputs differ on all 350 items.)</p>
+    <p class="cap">First table, seed 0: the probe result holds at full size. tom-brief is best on GSM8K, recovers most of the HumanEval loss of v2, and never speaks as Tom. On MMLU-Pro it thinks about three times longer than v2 (5,072 vs 1,731 characters), still far below base, so the late layers also shorten thinking on harder questions. Whether that matters for MMLU-Pro accuracy is not clear: the seed-1 run shows no difference.</p>
+    <h3 style="margin-top:1.4rem">Base with more room to think</h3>
+    <p class="cap" style="margin-top:0">At 12,000 tokens, base often runs out while still thinking. We re-ran its 69 failed GSM8K and MMLU-Pro items with a 32,000-token limit. Item-by-item against each Tom model (exact McNemar test).</p>
+    <table class="plain" style="min-width:560px">
+    <thead><tr><th>Benchmark</th><th style="text-align:right">Base 12k</th><th style="text-align:right">Base 32k</th><th style="text-align:right">v2 (p)</th><th style="text-align:right">tom-brief (p)</th></tr></thead>
+    <tbody>
+      <tr><td>GSM8K</td><td class="n">83.3%</td><td class="n">86.0%</td><td class="n">92.0% (0.12)</td><td class="n"><b>97.3%</b> (&lt;0.001)</td></tr>
+      <tr><td>MMLU-Pro</td><td class="n">70.7%</td><td class="n"><b>84.0%</b></td><td class="n">75.3% (0.011)</td><td class="n">78.0% (0.049)</td></tr>
+    </tbody></table>
+    <p class="cap">The two benchmarks split. On MMLU-Pro, 20 of the 44 base misses become correct with more room, and base at 32k (84.0%) beats every Tom model. That matches Qwen’s reported 82.5%. The short thinking costs knowledge accuracy here, it does not add any. On GSM8K only 4 of 25 misses recover: 18 items still have no answer after 70,000 to 110,000 characters of thinking. There, base does not just need more time, it does not stop. tom-brief beats base at 32k on 17 items and loses on none. Seed 1 gives the same picture (GSM8K 96.7%, p &lt; 0.001; MMLU-Pro 74.7%, p = 0.003).</p>
   </div>
 </section>
 
@@ -220,7 +241,7 @@ li{margin-bottom:.4rem}
       <li>Probes run on the 4-bit NF4 model with sampling (T 0.6, top-p 0.95, top-k 20, fixed seed) and shorter limits than the main eval (2,048 tokens for GSM8K and HumanEval). Compare configurations with each other, not with the README numbers.</li>
       <li>The 15-configuration table uses small samples: 40 GSM8K and 30 HumanEval items give each score about ±7 points of uncertainty. The re-run with 444 items per configuration checks the key claims.</li>
       <li>One model, one adapter, one training seed so far. A second training seed is running to check that the split repeats.</li>
-      <li>Base scores low on GSM8K mainly because 55% of its answers hit the token limit while still thinking.</li>
+      <li>In the probes, base scores low on GSM8K mainly because 55% of its answers hit the 2,048-token limit while still thinking.</li>
       <li>Weight analysis: exact SVD of each ΔW via QR of the LoRA factors; vocabulary lens uses the base model’s final RMSNorm (1 + w) and lm_head.</li>
     </ul>
   </div>
