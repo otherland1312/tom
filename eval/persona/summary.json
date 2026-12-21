@@ -1,0 +1,71 @@
+{
+ "judge": "qwen35-9b-base:q8",
+ "models": {
+  "qwen35-9b-base:q8": {
+   "n": 60,
+   "answer_tom": 1,
+   "answer_tom_ge4": 0.0,
+   "help": 4.93,
+   "think_tom": 1,
+   "answer_marker": 3.7,
+   "think_marker": 8.3,
+   "think_chars": 4394,
+   "judge_failed": 0
+  },
+  "tom-v1:q8": {
+   "n": 60,
+   "answer_tom": 4.05,
+   "answer_tom_ge4": 73.3,
+   "help": 4.93,
+   "think_tom": 2.35,
+   "answer_marker": 76.7,
+   "think_marker": 76.7,
+   "think_chars": 478,
+   "judge_failed": 0
+  },
+  "tom-v2:q8": {
+   "n": 60,
+   "answer_tom": 4.12,
+   "answer_tom_ge4": 71.7,
+   "help": 4.93,
+   "think_tom": 2.18,
+   "answer_marker": 76.7,
+   "think_marker": 75.0,
+   "think_chars": 437,
+   "judge_failed": 0
+  },
+  "tom-v2s1:q8": {
+   "n": 60,
+   "answer_tom": 3.77,
+   "answer_tom_ge4": 63.3,
+   "help": 4.95,
+   "think_tom": 2.1,
+   "answer_marker": 78.3,
+   "think_marker": 78.3,
+   "think_chars": 474,
+   "judge_failed": 0
+  },
+  "tom-brief:q8": {
+   "n": 60,
+   "answer_tom": 1.12,
+   "answer_tom_ge4": 1.7,
+   "help": 4.93,
+   "think_tom": 1.05,
+   "answer_marker": 5.1,
+   "think_marker": 3.3,
+   "think_chars": 521,
+   "judge_failed": 0
+  },
+  "tom-brief-s1:q8": {
+   "n": 60,
+   "answer_tom": 1.12,
+   "answer_tom_ge4": 1.7,
+   "help": 4.9,
+   "think_tom": 1.03,
+   "answer_marker": 5.0,
+   "think_marker": 6.7,
+   "think_chars": 605,
+   "judge_failed": 0
+  }
+ }
+}

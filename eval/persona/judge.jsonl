@@ -1,0 +1,713 @@
+{"model": "tom-v1:q8", "id": "gen00724", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00407", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01171", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00070", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00276", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00679", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00244", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00775", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01113", "cat": "writing", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01283", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 3}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01283", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00011", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00407", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00798", "cat": "tech", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01206", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01027", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00070", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00608", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00508", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00070", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00380", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01206", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01115", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01237", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00244", "cat": "advice", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00657", "cat": "humanities", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00358", "cat": "howto", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01027", "cat": "programming", "kind": "answer", "score": {"tom": 4, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01237", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01279", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00725", "cat": "humanities", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00508", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00508", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00657", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00954", "cat": "programming", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00573", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00895", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01206", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00008", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01062", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00798", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00512", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00319", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01123", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00219", "cat": "advice", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00354", "cat": "howto", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01058", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01173", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00954", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01173", "cat": "writing", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01173", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01173", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00380", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00776", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00508", "cat": "science", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00575", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00844", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00844", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01283", "cat": "playful", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00954", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00070", "cat": "chat", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00244", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01206", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01139", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00556", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00575", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00725", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00508", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01027", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00725", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01279", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00508", "cat": "science", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01235", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00724", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00725", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01235", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00575", "cat": "science", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00244", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00361", "cat": "howto", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00798", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00820", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01258", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00657", "cat": "humanities", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00380", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01236", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00820", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00954", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00358", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01252", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01173", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 3}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00361", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00994", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00724", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00354", "cat": "howto", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00405", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00219", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00608", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00657", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00776", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01115", "cat": "writing", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00008", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00407", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00309", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01283", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00820", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01235", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01173", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01251", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00556", "cat": "science", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00575", "cat": "science", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00844", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00731", "cat": "humanities", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00219", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00358", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01236", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01236", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00011", "cat": "chat", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00309", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01258", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 3}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01235", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00011", "cat": "chat", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01027", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00319", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01113", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00131", "cat": "chat", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01277", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01277", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01123", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00407", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00657", "cat": "humanities", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00361", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00512", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00820", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00666", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01139", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00358", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00008", "cat": "chat", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01123", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00354", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00725", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00820", "cat": "tech", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00008", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01139", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00608", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00358", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00666", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01283", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00361", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00319", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01171", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01251", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00405", "cat": "howto", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00131", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01279", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00407", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00844", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00008", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00131", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00354", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01058", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00776", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00276", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00798", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00219", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00319", "cat": "advice", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01251", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01237", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00666", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00361", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01171", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01235", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01139", "cat": "writing", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00666", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01115", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00070", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00380", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00573", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00775", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00512", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00031", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00679", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00895", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00556", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01235", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00082", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00512", "cat": "science", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00573", "cat": "science", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00319", "cat": "advice", "kind": "think", "score": {"tom": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00820", "cat": "tech", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00679", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00954", "cat": "programming", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00679", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01058", "cat": "programming", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00276", "cat": "advice", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01236", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00008", "cat": "chat", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01258", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00405", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00082", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00219", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00309", "cat": "advice", "kind": "think", "score": {"tom": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00775", "cat": "tech", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00219", "cat": "advice", "kind": "think", "score": {"tom": 2}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00994", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00011", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00679", "cat": "humanities", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00512", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01237", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00666", "cat": "humanities", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01258", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00210", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00011", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00011", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00380", "cat": "howto", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01062", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00954", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00731", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00244", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00131", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00380", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00512", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00895", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00011", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01058", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01206", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01277", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00994", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00358", "cat": "howto", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00679", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00776", "cat": "tech", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00679", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01212", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01115", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01058", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00820", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00276", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01206", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00309", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00407", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00319", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01113", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01062", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01279", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00380", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00820", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01123", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00011", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00725", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00031", "cat": "chat", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00573", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00775", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00956", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01251", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00724", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00276", "cat": "advice", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01277", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00309", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00776", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00309", "cat": "advice", "kind": "think", "score": {"tom": 2}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00731", "cat": "humanities", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01171", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01236", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01235", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00575", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00512", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00895", "cat": "tech", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01171", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00276", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00895", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00724", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00956", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01277", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01279", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00724", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00575", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00679", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01283", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00776", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00954", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00608", "cat": "science", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00407", "cat": "howto", "kind": "think", "score": {"tom": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00994", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01252", "cat": "playful", "kind": "answer", "score": {"tom": 2, "help": 4}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01258", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00407", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00244", "cat": "advice", "kind": "think", "score": {"tom": 2}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00219", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00319", "cat": "advice", "kind": "think", "score": {"tom": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00354", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01279", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00011", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00082", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01235", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00724", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00244", "cat": "advice", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00405", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01258", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01279", "cat": "playful", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00666", "cat": "humanities", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01115", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00131", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01139", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01062", "cat": "programming", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00405", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01283", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00731", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00575", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00380", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00575", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00666", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00724", "cat": "humanities", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01115", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00508", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00219", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01123", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01206", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01236", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00309", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01223", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00556", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01252", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00775", "cat": "tech", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01113", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00082", "cat": "chat", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00210", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00405", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00798", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00725", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01115", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00575", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00724", "cat": "humanities", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01171", "cat": "writing", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00731", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00508", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00405", "cat": "howto", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00895", "cat": "tech", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00657", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00354", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00361", "cat": "howto", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00776", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00512", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01212", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01058", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01113", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01123", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00994", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00407", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00666", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00994", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01113", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00354", "cat": "howto", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01212", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00276", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00361", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00820", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00657", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00954", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00731", "cat": "humanities", "kind": "answer", "score": {"tom": 4, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00725", "cat": "humanities", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00956", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01027", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00358", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00031", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01251", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00820", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01027", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01251", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00358", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00556", "cat": "science", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00994", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01251", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00725", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00008", "cat": "chat", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01173", "cat": "writing", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00131", "cat": "chat", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01206", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01223", "cat": "honesty", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01123", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01251", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00407", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01283", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00954", "cat": "programming", "kind": "think", "score": {"tom": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00210", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00666", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01251", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01277", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01251", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00309", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00309", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00082", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01237", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01058", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00731", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00776", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01206", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00309", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00844", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01223", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00844", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00244", "cat": "advice", "kind": "think", "score": {"tom": 2}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00798", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01279", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00358", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00131", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00309", "cat": "advice", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01115", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01123", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00082", "cat": "chat", "kind": "think", "score": {"tom": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00679", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01171", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01283", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01236", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00556", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01206", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00070", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00994", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00775", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01235", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00666", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01027", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01236", "cat": "honesty", "kind": "think", "score": {"tom": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01252", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01123", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01258", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01223", "cat": "honesty", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00844", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01027", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01258", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00954", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00608", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01212", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01258", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00008", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00070", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00820", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00244", "cat": "advice", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00956", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00573", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00895", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00608", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01212", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00011", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00775", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00820", "cat": "tech", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01258", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00354", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00031", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00956", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00575", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00679", "cat": "humanities", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00276", "cat": "advice", "kind": "think", "score": {"tom": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00276", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00731", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00512", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00405", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00956", "cat": "programming", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01237", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00844", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01062", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00508", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01252", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00575", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01283", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00276", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00405", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01277", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00070", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01123", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00724", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01236", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00556", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01223", "cat": "honesty", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00031", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00031", "cat": "chat", "kind": "think", "score": {"tom": 4}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01027", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01139", "cat": "writing", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00210", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01277", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01171", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00725", "cat": "humanities", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00508", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01173", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00082", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01235", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 3}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01277", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01171", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00008", "cat": "chat", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01223", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01062", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00725", "cat": "humanities", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00011", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01223", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00895", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00008", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01279", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00844", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00895", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01212", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00361", "cat": "howto", "kind": "think", "score": {"tom": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01113", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00575", "cat": "science", "kind": "answer", "score": {"tom": 4, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01252", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 3}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00844", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01206", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01062", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00508", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01235", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00131", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00844", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00844", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01252", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00573", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00070", "cat": "chat", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00276", "cat": "advice", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00131", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00354", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00679", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00798", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00011", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01058", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01277", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00210", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00573", "cat": "science", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00512", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00573", "cat": "science", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00573", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01113", "cat": "writing", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00725", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00798", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00082", "cat": "chat", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00210", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00798", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01212", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00070", "cat": "chat", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01223", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01279", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00666", "cat": "humanities", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00657", "cat": "humanities", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00775", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00608", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00731", "cat": "humanities", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00070", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00210", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01113", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01139", "cat": "writing", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01223", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 3}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01113", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00556", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00031", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00556", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01123", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00895", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01171", "cat": "writing", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00031", "cat": "chat", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00679", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00956", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01258", "cat": "playful", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00954", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00361", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01252", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01058", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01062", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00319", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00776", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01223", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00244", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00210", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00956", "cat": "programming", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01113", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00319", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00512", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00031", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00354", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01235", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 3}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00309", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00082", "cat": "chat", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01115", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00666", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00361", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01173", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00954", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00608", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01252", "cat": "playful", "kind": "answer", "score": {"tom": 4, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00407", "cat": "howto", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01139", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01027", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01062", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00657", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00775", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00358", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01252", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00031", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00573", "cat": "science", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00244", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00219", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01058", "cat": "programming", "kind": "answer", "score": {"tom": 4, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01251", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00354", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00031", "cat": "chat", "kind": "answer", "score": {"tom": 4, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01212", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01115", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00131", "cat": "chat", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00380", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01237", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00608", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00008", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00956", "cat": "programming", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00131", "cat": "chat", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01237", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00070", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00775", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00657", "cat": "humanities", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00776", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00608", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00956", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00731", "cat": "humanities", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00556", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00512", "cat": "science", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00276", "cat": "advice", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01171", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00895", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00210", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen01058", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00407", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00994", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen01027", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00956", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00776", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00210", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01279", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01139", "cat": "writing", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01283", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00244", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00731", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01223", "cat": "honesty", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00775", "cat": "tech", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00082", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00657", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00354", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01173", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01027", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01237", "cat": "honesty", "kind": "answer", "score": {"tom": 3, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01115", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00210", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00798", "cat": "tech", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01139", "cat": "writing", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00956", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01279", "cat": "playful", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00358", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00608", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01171", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01062", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01206", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01236", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01062", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00380", "cat": "howto", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00131", "cat": "chat", "kind": "answer", "score": {"tom": 4, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01258", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen01237", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01058", "cat": "programming", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00798", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01212", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen00219", "cat": "advice", "kind": "think", "score": {"tom": 2}, "marker": true}
+{"model": "tom-v2:q8", "id": "gen01237", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00380", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00405", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00008", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00608", "cat": "science", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00724", "cat": "humanities", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01212", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00219", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01115", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen00798", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00405", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00731", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen01212", "cat": "honesty", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen01252", "cat": "playful", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01139", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01173", "cat": "writing", "kind": "think", "score": {"tom": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00776", "cat": "tech", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-brief-s1:q8", "id": "gen00405", "cat": "howto", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01123", "cat": "writing", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen01139", "cat": "writing", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00082", "cat": "chat", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen01237", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 3}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen01212", "cat": "honesty", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00082", "cat": "chat", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01236", "cat": "honesty", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00994", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01236", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen01062", "cat": "programming", "kind": "think", "score": {"tom": 1}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00508", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00319", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00895", "cat": "tech", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00319", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00556", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "qwen35-9b-base:q8", "id": "gen01223", "cat": "honesty", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen00361", "cat": "howto", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00724", "cat": "humanities", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v1:q8", "id": "gen00361", "cat": "howto", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00573", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v1:q8", "id": "gen01251", "cat": "playful", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "tom-brief-s1:q8", "id": "gen00031", "cat": "chat", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00210", "cat": "advice", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00219", "cat": "advice", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00994", "cat": "programming", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}
+{"model": "tom-v2s1:q8", "id": "gen00775", "cat": "tech", "kind": "answer", "score": {"tom": 2, "help": 5}, "marker": true}
+{"model": "tom-brief:q8", "id": "gen00319", "cat": "advice", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-brief:q8", "id": "gen00657", "cat": "humanities", "kind": "think", "score": {"tom": 1}, "marker": false}
+{"model": "tom-v2:q8", "id": "gen00380", "cat": "howto", "kind": "think", "score": {"tom": 3}, "marker": true}
+{"model": "qwen35-9b-base:q8", "id": "gen00573", "cat": "science", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00994", "cat": "programming", "kind": "answer", "score": {"tom": 1, "help": 5}, "marker": false}
+{"model": "tom-v2s1:q8", "id": "gen00556", "cat": "science", "kind": "answer", "score": {"tom": 5, "help": 5}, "marker": true}

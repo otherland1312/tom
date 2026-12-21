@@ -50,7 +50,10 @@ Same evaluation script, same fixed question sample (seed 0), same sampling setti
 | Eval wall time (first three rows) | 338 min | 31 min | **40 min** | |
 
 > [!IMPORTANT]
-> **Read the gains carefully.** Tom isn't better at math or knowledge than the base model. The base model often overthinks. In 23 of its 25 GSM8K misses and 31 of its 44 MMLU-Pro misses, it was still thinking when it hit the 12,000-token limit and gave no answer. Tom thinks 10–40× less and nearly always answers. We re-ran the base model's 69 misses with a 32,000-token limit (`tools/rerun_failures.py`). On MMLU-Pro, 20 of 44 become correct: base reaches **84.0%**, close to Qwen's reported 82.5%, and beats Tom (75.3%) and tom-brief (78.0%). So on knowledge questions, short thinking costs accuracy. On GSM8K only 4 of 25 recover (86.0%): 18 problems still have no answer after 70,000+ characters of thinking. There Tom's advantage is real: the base model doesn't stop.
+> **Read the gains carefully.** Under the 12,000-token limit the base model often runs out while still thinking: 23 of its 25 GSM8K misses and 31 of its 44 MMLU-Pro misses have no answer at all. Tom thinks 10–40× less and nearly always answers. So we re-ran the base model's 69 misses with a 32,000-token limit (`tools/rerun_failures.py`):
+>
+> - **Knowledge: the base model is better.** On MMLU-Pro, 20 of 44 misses become correct. Base reaches **84.0%** (Qwen reports 82.5%) and beats Tom v2 (75.3%, paired test p = 0.011). Short thinking costs accuracy on knowledge questions.
+> - **Math: short thinking is better.** On GSM8K only 4 of 25 misses recover. Base reaches 86.0%, and 18 problems still have no answer after 70,000+ characters of thinking: the base model doesn't stop. Tom v2 gets 92.0% (p = 0.12, not significant). The brevity-only tom-brief (see [Inside the network](#inside-the-network)) gets 97.3% (p < 0.001).
 
 **What v2 fixed and what it didn't:**
 
@@ -59,6 +62,32 @@ Same evaluation script, same fixed question sample (seed 0), same sampling setti
 
 > [!WARNING]
 > **Use v2 for chat and small agent tasks.** For serious code, the base model is still better. The next step is v3: train Tom on the base model's own verified solutions. See [Roadmap](#roadmap).
+
+### Persona score
+
+A judge model rated each reply to the 60 held-out prompts from 1 to 5 for Tom's voice and for helpfulness, and each thinking block for Tom's voice. It did not see which model wrote the text. The judge is the local base Qwen3.5-9B (`eval/persona_judge.py`). On a hand check its voice scores were sensible, and it agrees with a simple Tom word list on 88% of replies.
+
+| Model | Tom voice in reply (1–5) | Replies clearly Tom (≥ 4) | Helpfulness (1–5) | Tom voice in thinking (1–5) |
+|---|:---:|:---:|:---:|:---:|
+| Base Qwen3.5-9B | 1.00 | 0% | 4.93 | 1.00 |
+| Tom v1 | 4.05 | 73% | 4.93 | 2.35 |
+| **Tom v2** | **4.12** | **72%** | **4.93** | 2.18 |
+| Tom v2, second training seed | 3.77 | 63% | 4.95 | 2.10 |
+| tom-brief (see below) | 1.12 | 2% | 4.93 | 1.05 |
+
+The persona costs no helpfulness on these prompts. Tom's voice is strong in the replies and only partly in the thinking, although the training data put it in both. About a quarter of replies have no clear Tom voice, mostly tasks with a fixed form such as translations.
+
+## Inside the network
+
+Which parts of the network did the fine-tune change, and which part does what? We read the weight changes directly and switched the adapter off layer by layer (`tools/analyze_weights.py`, `tools/ablate_layers.py`).
+
+**→ [Interactive results page](eval/interp/page/where-tom-lives.html)** (download and open in a browser: heatmap, ablation table, vocabulary lens, examples).
+
+- **Short thinking sits in layers 0–15.** With the adapter active only there, thinking is as short as full Tom's (423 vs 421 characters on GSM8K) and the voice is gone (persona 5% vs 83%).
+- **The voice sits in the MLPs of layers 16–31.** MLP-only adapter: 80% persona. Attention-only adapter: 3%. Read through the model's own output layer, the weight changes point to "!" and "hey" from layer 20 and to "Old", "Tom", "dol", "merry" from layer 22.
+- **The adapter can be cut in two.** Keeping only layers 0–15 gives **tom-brief**: a plain-voiced Qwen that thinks about 10× less than the base model. It is more accurate on GSM8K than full Tom in both training seeds (97.3% vs 92.0%, p = 0.021, and 96.7% vs 92.0%, p = 0.039). So the persona costs some math accuracy, and the short thinking does not. `tools/mask_adapter.py` makes the cut.
+
+This is a case study: one model, one training set, two seeds, claims formed after seeing the results. A summary with all caveats is in [`eval/interp/study-draft/SUMMARY.md`](eval/interp/study-draft/SUMMARY.md).
 
 ## What Tom sounds like
 
@@ -287,7 +316,7 @@ The finished SFT sets are already in [`data/sft/`](data/sft/) (v1) and [`data/sf
 - **Code is 12 points below the base model** in v2 (see Results).
 - **Short agent tasks only.** The agent training data has 1–4 tool steps with simulated tool results. Long sessions with many steps haven't been trained or tested.
 - **English only.**
-- Persona quality has only been checked by reading samples so far. A blind judged comparison on the 60 held-out prompts hasn't been done yet. The samples above are from v1.
+- **The persona judge is a 9B model,** the same base model Tom was trained from. Its scores look sensible on a hand check, but a stronger judge or human ratings would be better. The samples above are from v1.
 
 ## Roadmap
 
@@ -297,7 +326,10 @@ The finished SFT sets are already in [`data/sft/`](data/sft/) (v1) and [`data/sf
 - [ ] **Thinking-budget experiment.** Base and Tom at 200 / 1k / 4k / 12k thinking tokens: does jumpy, short thinking hurt reasoning, or does the base model mostly think too long?
 - [ ] **Real agent runs.** Longer trajectories with real tool results, and a SWE-bench Verified subset with the same harness for base and Tom.
 - [ ] **Better verses.** A rhyme checker in the verification step.
-- [ ] **Persona eval.** A blind judged comparison on the 60 held-out prompts.
+- [x] **Persona eval.** Blind judged scores on the 60 held-out prompts (see Results).
+- [x] **Where the behaviours sit.** Weight analysis and layer ablation (see Inside the network).
+- [ ] **Steering.** Is the voice one direction that can be added to or removed from the running model? A first sweep is in `tools/steer.py`. Subtracting the direction at layer 28 halved the voice in 16 test prompts, adding it to tom-brief did nothing, and the runs on the plain base model are invalid (the hook did not fire during generation). Not finished.
+- [ ] **Second base model**, to test whether the depth split holds outside Qwen3.5.
 
 ## Credits and license
 
