@@ -1,4 +1,4 @@
-<title>Where Tom Lives</title>
+<title>Tom layer results</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -105,8 +105,8 @@ li{margin-bottom:.4rem}
 <div class="wrap">
 <header>
   <div class="eyebrow">tom · interpretability notes · Qwen3.5-9B + LoRA v2</div>
-  <h1>Where Tom lives in the network</h1>
-  <p class="lede col">The v2 fine-tune did two things to Qwen3.5-9B: it made the thinking short and decisive, and it made the model speak as Tom Bombadil. We switched the LoRA on and off layer by layer to see where each change sits. They sit in different places.</p>
+  <h1>What each half of the network does for Tom</h1>
+  <p class="lede col">The v2 fine-tune did two things to Qwen3.5-9B: it made the thinking short and decisive, and it made the model speak as Tom Bombadil. We switched the LoRA on and off layer by layer to see which layers each change needs. The early half is enough for short thinking. The voice needs the late half.</p>
   <div class="thesis">
     <div class="claim"><span class="k">Layers 0–15</span><b>Enough for short thinking</b>LoRA only here: GSM8K thinking falls from 4,837 to 447 characters, in the model's normal voice. Persona 3%.</div>
     <div class="claim"><span class="k">Layers 16–31</span><b>Needed for the persona</b>Without them it is gone. LoRA only in the MLPs of all layers: 93% persona. Only in attention: 3%. The late layers need the changed early layers under them.</div>

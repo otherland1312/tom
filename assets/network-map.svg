@@ -51,10 +51,10 @@
   <marker id="ah-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-plan"/></marker>
 </defs>
 <!-- figure-style:end -->
-<title id="title">Where Tom lives in Qwen3.5-9B</title>
+<title id="title">What each half of Qwen3.5-9B does for Tom</title>
 <desc id="desc">The 32 layers of Qwen3.5-9B from input to output. Layers 0 to 15 are enough for short thinking. Tom's voice is lost without layers 16 to 31. The MLP weight changes point to words like Old, Tom, hey and dol from layer 22 on.</desc>
 <rect class="bg" x="0" y="0" width="980" height="362" rx="12"/>
-<text class="h1" x="20" y="34">Where Tom lives in the network</text>
+<text class="h1" x="20" y="34">What each half of the network does for Tom</text>
 <text class="s" x="20" y="54">32 layers, input on the left, next word on the right. Found by switching the fine-tune off block by block (lesions) and reading the weight changes.</text>
 <text class="b" x="20" y="150">lens words</text>
 <text class="s" x="20" y="166">what the change</text><text class="s" x="20" y="180">points to</text>

@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="Tom: a 9B model that speaks and thinks like Tom Bombadil" width="100%">
+  <img src="assets/banner.jpg" alt="Tom: a 9B model that speaks like Tom Bombadil" width="100%">
 </p>
 
 <p align="center">
-  <b>Qwen3.5-9B, fine-tuned to speak <i>and think</i> like Tom Bombadil, while keeping its skills.</b><br>
+  <b>Qwen3.5-9B, fine-tuned to speak like Tom Bombadil and think briefly.</b><br>
   <sub>QLoRA on one consumer GPU · 2,549 teacher-written samples · verified math and code · agent tool calls · runs in Ollama</sub><br>
-  <sub><b>Status: v2, work in progress.</b> Persona works, tool use is back. Code is still below the base model. See <a href="#results">Results</a>.</sub>
+  <sub><b>Status: v2, work in progress.</b> Weaker than the base model at code and knowledge. See <a href="#results">Results</a>.</sub>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 
 ## The idea
 
-Most persona fine-tunes change only the *answer*. Tom also changes the *thinking*.
+Most persona fine-tunes change only the *answer*. Tom's training data also changes the *thinking*: it gets much shorter, and picks up some of his voice.
 
 The model's reasoning block wanders like old Tom on a summer walk: a heron, a song, the weather, then back to the problem. The goal: every step the solution needs is still there, in the right order. The answer stays correct, and code, commands and JSON stay clean. Tom's voice lives only in the prose around them.
 
@@ -39,7 +39,7 @@ Tom is always on. There's no system prompt to switch him on, and he stays in cha
 
 ## Results
 
-Same evaluation script, same fixed question sample (seed 0), same sampling settings and the same 12,000-token output limit for all models. All models were run as Q8 GGUF in Ollama.
+All models get the same questions, sampling settings and token limits. The first three rows use `eval/run_eval.py` with a 12,000-token output limit. The tool row uses `tools/eval_model.py` with 8,192 tokens and scores only the first tool call. All models were run as Q8 GGUF in Ollama.
 
 | Benchmark | Base Qwen3.5-9B | Tom v1 | **Tom v2** | Avg. thinking (base → v1 → v2) |
 |---|:---:|:---:|:---:|:---:|
@@ -53,11 +53,11 @@ Same evaluation script, same fixed question sample (seed 0), same sampling setti
 > **Read the gains carefully.** Under the 12,000-token limit the base model often runs out while still thinking: 23 of its 25 GSM8K misses and 31 of its 44 MMLU-Pro misses have no answer at all. Tom thinks 10–40× less and nearly always answers. So we re-ran the base model's 69 misses with a 32,000-token limit (`tools/rerun_failures.py`):
 >
 > - **Knowledge: the base model is better.** On MMLU-Pro, 20 of 44 misses become correct. Base reaches **84.0%** (Qwen reports 82.5%) and beats Tom v2 (75.3%, paired test p = 0.011). Short thinking costs accuracy on knowledge questions.
-> - **Math: short thinking is better.** On GSM8K only 4 of 25 misses recover. Base reaches 86.0%, and 18 problems still have no answer after 70,000+ characters of thinking: the base model doesn't stop. Tom v2 gets 92.0% (p = 0.12, not significant). The brevity-only tom-brief (see [Inside the network](#inside-the-network)) gets 97.3% (p < 0.001).
+> - **GSM8K: Tom scores higher, but he was trained on GSM8K's training split.** So this may be practice on the format, not better math. At 32,000 tokens, only 4 of the base model's 25 misses recover. Base reaches 86.0%, and 18 problems still have no answer after 70,000+ characters of thinking: the base model doesn't stop. Tom v2 gets 92.0% (p = 0.12, not significant). The brevity-only tom-brief (see [Inside the network](#inside-the-network)) gets 97.3% (p < 0.001).
 
 **What v2 fixed and what it didn't:**
 
-- **Tool use: 45% → 85%.** v1 often answered without a tool call and invented the result (a README it never read, a page it never fetched). v2 called a tool in all 20 tasks and invented nothing. The 3 misses were cautious first steps that the strict check doesn't accept: a `glob` for test files before running pytest, a `glob` to check that `build/` exists before deleting it, and a `glob` for config files before searching them.
+- **Tool use: 45% → 85%.** v1 often answered without a tool call and invented the result (a README it never read, a page it never fetched). v2 called a tool in all 20 tasks and picked an accepted first call in 17. The test stops after that first call, so it doesn't show how v2 handles tool results. The 3 misses were cautious first steps that the strict check doesn't accept: a `glob` for test files before running pytest, a `glob` to check that `build/` exists before deleting it, and a `glob` for config files before searching them.
 - **Code: 82% → 84%, still 12 points below the base model.** v2 thinks about 4× longer on code and traces its examples, as the careful-thinking data teaches. But the score barely moved. With n=50, ±2 points is noise: 5 of v2's 8 misses were tasks that v1 solved. Once, the careful style ran away, with 35,000 characters of thinking.
 
 > [!WARNING]
@@ -215,8 +215,6 @@ Spec v2 added explicit verse rules: 2 or 4 lines, true rhymes only, a four-beat 
 
 Final mix: **Gemini** writes chat, advice, playful and all multi-turn conversations, where the voice matters most. **GLM-5.3** writes everything else, at about a tenth of the price.
 
-> Opus itself could not be a teacher. It refuses to write thought traces for another model to learn from, even when they're framed as a fictional character's inner monologue. As a judge, it worked fine.
-
 ### 2. Data
 
 | Source | Examples | Check |
@@ -233,7 +231,7 @@ Failed examples were retried up to 3 times, then dropped. 60 prompts and 10 agen
 
 **Agent trajectories.** GLM-5.3 writes the whole episode: Tom's short thoughts, 1–4 steps of tool calls, simulated tool results in opencode's output format (sometimes an error that Tom must handle), and a final answer that uses only what the tools showed. The tool results are simulated, not real runs. In training, these samples are rendered with opencode's full system prompt and tool definitions, and the loss covers every Tom step, not only the last one. The 20 eval tool tasks are excluded from the task pool.
 
-**Careful thinking.** v1 thought about 500 characters on code, too little to catch edge cases. These examples show Tom slowing down: he re-reads the task, names the small requirements, solves it, then checks it. None of the sources overlap the eval sets (the eval uses GSM8K *test* and HumanEval).
+**Careful thinking.** v1 thought about 500 characters on code, too little to catch edge cases. These examples show Tom slowing down: he re-reads the task, names the small requirements, solves it, then checks it. None of the sources overlap the eval sets (the eval uses GSM8K *test* and HumanEval). **Don't score Tom on MBPP:** he was trained on tasks from its test split.
 
 Teachers write thoughts in `<tom_thoughts>` tags, because some API providers strip or rewrite `<think>`. They're converted to Qwen's `reasoning_content` before training.
 
@@ -281,7 +279,7 @@ ollama create tom-v2:q8 -f runs/tom-v2/Modelfile
 ollama run tom-v2:q8
 ```
 
-You can select it in **opencode** through Ollama's OpenAI-compatible endpoint. v2 calls tools reliably for small tasks, but it was trained on 1–4 tool steps, so it isn't built for long agent sessions yet. The v1 adapter stays on the [v1 release](../../releases/tag/v1).
+You can select it in **opencode** through Ollama's OpenAI-compatible endpoint. v2 usually picks a sensible first tool call, but longer use is untested. It was trained on 1–4 tool steps, so it isn't built for long agent sessions yet. The v1 adapter stays on the [v1 release](../../releases/tag/v1).
 
 ## Reproduce
 
@@ -332,7 +330,7 @@ The finished SFT sets are already in [`data/sft/`](data/sft/) (v1) and [`data/sf
 - [ ] **Better verses.** A rhyme checker in the verification step.
 - [x] **Persona eval.** Blind judged scores on the 60 held-out prompts (see Results).
 - [x] **Where the behaviours sit.** Weight analysis and layer ablation (see Inside the network).
-- [ ] **Steering.** Is the voice one direction that can be added to or removed from the running model? A first sweep is in `tools/steer.py`. Subtracting the direction at layer 28 halved the voice in 16 test prompts, adding it to tom-brief did nothing, and the runs on the plain base model are invalid (the hook did not fire during generation). Not finished.
+- [ ] **Steering.** Is the voice one direction that can be added or removed? A first sweep (`tools/steer.py`) was inconclusive because of a bug.
 - [ ] **Second base model**, to test whether the depth split holds outside Qwen3.5.
 
 ## Credits and license
@@ -340,6 +338,6 @@ The finished SFT sets are already in [`data/sft/`](data/sft/) (v1) and [`data/sf
 - Base model: [Qwen3.5-9B](https://huggingface.co/Qwen) (Apache 2.0). The adapter inherits its license.
 - Code: MIT. Training data was written by Gemini 4 Carbon and GLM-5.3 through OpenRouter. Their providers' terms apply to it.
 - Benchmarks: GSM8K, MBPP, HumanEval, MMLU-Pro (see `tools/get_data.py`).
-- Tom Bombadil is a character created by J.R.R. Tolkien. This is an unofficial, non-commercial fan project, not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises. No text from the books is used. All verses were written by the models.
+- Tom Bombadil is a character created by J.R.R. Tolkien. This is an unofficial, non-commercial fan project, not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises. The teacher models were told not to quote the books, but some training samples contain short refrains from them, such as "ring a dong dillo".
 
 <sub>Built with AI assistance: Claude (Anthropic) wrote most of the code and the data pipeline under the PI's direction. Teacher models are listed above. The banner was generated with Nano Banana Pro (Google) through Krea.</sub>

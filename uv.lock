@@ -1123,7 +1123,7 @@ wheels = [
 [[package]]
 name = "tom"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "torch" },
     { name = "torchvision" },
@@ -1344,7 +1344,7 @@ dependencies = [
     { name = "tyro" },
     { name = "unsloth-zoo" },
     { name = "wheel" },
-    { name = "xformers", marker = "(platform_machine == 'AMD64' and 'linux' in sys_platform) or (platform_machine == 'x86_64' and 'linux' in sys_platform)" },
+    { name = "xformers", marker = "(platform_machine == 'AMD64' or platform_machine == 'x86_64') and 'linux' in sys_platform" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/50/86/f385e2e79c51d8a4f9821644517508fe3e28f3a98b90561d67113d663a93/unsloth-2026.11.5-py3-none-any.whl", hash = "sha256:3e5a7a124323faa961f4228aa12cd7a6f152b0f8eee9d55c2a3d93fa6741ddf9", size = 30636114, upload-time = "2026-11-16T15:04:02.792Z" },

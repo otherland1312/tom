@@ -9,7 +9,7 @@ sweep:   16 validation chat prompts (never the held-out test prompts). The direc
 final:   the chosen settings on the 60 held-out prompts and 200 GSM8K test problems.
 
 KNOWN BUG (sweep of 2026-11-28): with all LoRA modules off ("base" config) the forward hook fires only on the
-prompt, not during generation, so the base+persona rows in sweep.jsonl are invalid. Brief and full rows are fine.
+prompt, not during generation, so its base+persona rows were invalid. The sweep data was removed from the repo.
 
 Usage: uv run python tools/steer.py extract | sweep | final --add L:a --sub L:a
 Output: eval/interp/steer/dirs.pt, sweep.jsonl, final.jsonl
