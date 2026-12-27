@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 362" width="980" height="362" role="img" aria-labelledby="title desc">
+<!-- figure-style:start v1 (managed: edit ~/.claude/skills/figure-style/style-block.svg, then run apply_style.py) -->
+<style>
+  /* Roles: blue = AI agents, amber = humans, green = automatic or passed, neutral = code and infrastructure, grey dashed = planned or optional */
+  .bg { fill: #ffffff; }
+  .grp { fill: #f4f6fb; stroke: #c9d1e3; stroke-width: 1.5; }
+  .box { fill: #ffffff; stroke: #c9d1e3; stroke-width: 1.5; }
+  .gate { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .store { fill: #ffffff; stroke: #0d1b4a; stroke-width: 1.5; }
+  .agent { fill: #e6edff; stroke: #2f62e8; stroke-width: 1.5; }
+  .agent-in { fill: #ffffff; stroke: #2f62e8; stroke-width: 1.2; }
+  .human { fill: #fff1d9; stroke: #b86a00; stroke-width: 1.5; }
+  .ok { fill: #dcf7ea; stroke: #0b8f55; stroke-width: 1.5; }
+  .plan { fill: none; stroke: #8a93ab; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #0d1b4a; }
+  .t { font-size: 13px; }
+  .b { font-size: 14px; font-weight: 600; }
+  .h1 { font-size: 16px; font-weight: 700; }
+  .s { font-size: 11.5px; fill: #566180; }
+  .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #566180; }
+  .c-agent { fill: #2f62e8; } .c-human { fill: #b86a00; } .c-ok { fill: #0b8f55; } .c-plan { fill: #8a93ab; }
+  .a { stroke: #0d1b4a; stroke-width: 1.5; fill: none; }
+  .a-agent { stroke: #2f62e8; stroke-width: 1.8; fill: none; }
+  .a-human { stroke: #b86a00; stroke-width: 1.8; fill: none; }
+  .a-ok { stroke: #0b8f55; stroke-width: 1.8; fill: none; }
+  .a-plan { stroke: #8a93ab; stroke-width: 1.5; fill: none; }
+  .dash { stroke-dasharray: 5 4; }
+  .hd { fill: #0d1b4a; } .hd-agent { fill: #2f62e8; } .hd-human { fill: #b86a00; } .hd-ok { fill: #0b8f55; } .hd-plan { fill: #8a93ab; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; }
+    .grp { fill: #151b2e; stroke: #30363d; }
+    .box, .gate, .store, .agent-in { fill: #0d1117; }
+    .box { stroke: #30363d; }
+    .gate, .store { stroke: #e6edf3; }
+    .agent { fill: #172554; stroke: #82a6ff; } .agent-in { stroke: #82a6ff; }
+    .human { fill: #3a2a0c; stroke: #ffbf55; }
+    .ok { fill: #0f3a2a; stroke: #3ee39a; }
+    .plan { stroke: #7480a3; }
+    text { fill: #e6edf3; }
+    .s, .m { fill: #9ba7c0; }
+    .c-agent { fill: #82a6ff; } .c-human { fill: #ffbf55; } .c-ok { fill: #3ee39a; } .c-plan { fill: #7480a3; }
+    .a { stroke: #e6edf3; } .a-agent { stroke: #82a6ff; } .a-human { stroke: #ffbf55; } .a-ok { stroke: #3ee39a; } .a-plan { stroke: #7480a3; }
+    .hd { fill: #e6edf3; } .hd-agent { fill: #82a6ff; } .hd-human { fill: #ffbf55; } .hd-ok { fill: #3ee39a; } .hd-plan { fill: #7480a3; }
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker>
+  <marker id="ah-agent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-agent"/></marker>
+  <marker id="ah-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-human"/></marker>
+  <marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-ok"/></marker>
+  <marker id="ah-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd-plan"/></marker>
+</defs>
+<!-- figure-style:end -->
+<title id="title">Where Tom lives in Qwen3.5-9B</title>
+<desc id="desc">The 32 layers of Qwen3.5-9B from input to output. Short thinking sits in layers 0 to 15. Tom's voice sits in the MLP parts of layers 16 to 31, whose weight changes point to words like Old, Tom, hey and dol from layer 22 on.</desc>
+<rect class="bg" x="0" y="0" width="980" height="362" rx="12"/>
+<text class="h1" x="20" y="34">Where Tom lives in the network</text>
+<text class="s" x="20" y="54">32 layers, input on the left, next word on the right. Found by switching the fine-tune off block by block (lesions) and reading the weight changes.</text>
+<text class="b" x="20" y="150">lens words</text>
+<text class="s" x="20" y="166">what the change</text><text class="s" x="20" y="180">points to</text>
+<text class="t c-human" transform="translate(602.0,186) rotate(-90)">!</text>
+<text class="t c-human" transform="translate(628.0,186) rotate(-90)">!</text>
+<text class="t c-human" transform="translate(654.0,186) rotate(-90)">hey !</text>
+<text class="t c-human" transform="translate(680.0,186) rotate(-90)">!</text>
+<text class="t c-human" transform="translate(706.0,186) rotate(-90)">hey Ring dol</text>
+<text class="t c-human" transform="translate(732.0,186) rotate(-90)">Old !</text>
+<text class="t c-human" transform="translate(758.0,186) rotate(-90)">Old Tom hey</text>
+<text class="t c-human" transform="translate(784.0,186) rotate(-90)">Old Hey Tom</text>
+<text class="t c-human" transform="translate(810.0,186) rotate(-90)">Old hey Tom</text>
+<text class="t c-human" transform="translate(836.0,186) rotate(-90)">Tom Old dol</text>
+<text class="t c-human" transform="translate(862.0,186) rotate(-90)">Old hey merry</text>
+<text class="t c-human" transform="translate(888.0,186) rotate(-90)">Old Tom merry</text>
+<text class="t c-human" transform="translate(914.0,186) rotate(-90)">Old hey merry</text>
+<text class="t c-human" transform="translate(940.0,186) rotate(-90)">Old Ho dol</text>
+<text class="s" x="351.0" y="160" text-anchor="middle">layers 0–17: no readable words</text>
+<text class="b" x="20" y="216">MLP</text><text class="b" x="20" y="254">attention</text>
+<rect class="agent" x="118" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="118" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="130.0" y="280" text-anchor="middle">0</text>
+<rect class="agent" x="144" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="144" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="156.0" y="280" text-anchor="middle">1</text>
+<rect class="agent" x="170" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="170" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="182.0" y="280" text-anchor="middle">2</text>
+<rect class="agent" x="196" y="196" width="24" height="30" rx="5"/>
+<rect class="agent" x="196" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="208.0" y="280" text-anchor="middle">3</text>
+<rect class="agent" x="222" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="222" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="234.0" y="280" text-anchor="middle">4</text>
+<rect class="agent" x="248" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="248" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="260.0" y="280" text-anchor="middle">5</text>
+<rect class="agent" x="274" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="274" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="286.0" y="280" text-anchor="middle">6</text>
+<rect class="agent" x="300" y="196" width="24" height="30" rx="5"/>
+<rect class="agent" x="300" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="312.0" y="280" text-anchor="middle">7</text>
+<rect class="agent" x="326" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="326" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="338.0" y="280" text-anchor="middle">8</text>
+<rect class="agent" x="352" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="352" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="364.0" y="280" text-anchor="middle">9</text>
+<rect class="agent" x="378" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="378" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="390.0" y="280" text-anchor="middle">10</text>
+<rect class="agent" x="404" y="196" width="24" height="30" rx="5"/>
+<rect class="agent" x="404" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="416.0" y="280" text-anchor="middle">11</text>
+<rect class="agent" x="430" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="430" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="442.0" y="280" text-anchor="middle">12</text>
+<rect class="agent" x="456" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="456" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="468.0" y="280" text-anchor="middle">13</text>
+<rect class="agent" x="482" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="482" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="494.0" y="280" text-anchor="middle">14</text>
+<rect class="agent" x="508" y="196" width="24" height="30" rx="5"/>
+<rect class="agent" x="508" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="520.0" y="280" text-anchor="middle">15</text>
+<rect class="human" x="534" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="534" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="546.0" y="280" text-anchor="middle">16</text>
+<rect class="human" x="560" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="560" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="572.0" y="280" text-anchor="middle">17</text>
+<rect class="human" x="586" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="586" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="598.0" y="280" text-anchor="middle">18</text>
+<rect class="human" x="612" y="196" width="24" height="30" rx="5"/>
+<rect class="box" x="612" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="624.0" y="280" text-anchor="middle">19</text>
+<rect class="human" x="638" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="638" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="650.0" y="280" text-anchor="middle">20</text>
+<rect class="human" x="664" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="664" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="676.0" y="280" text-anchor="middle">21</text>
+<rect class="human" x="690" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="690" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="702.0" y="280" text-anchor="middle">22</text>
+<rect class="human" x="716" y="196" width="24" height="30" rx="5"/>
+<rect class="box" x="716" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="728.0" y="280" text-anchor="middle">23</text>
+<rect class="human" x="742" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="742" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="754.0" y="280" text-anchor="middle">24</text>
+<rect class="human" x="768" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="768" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="780.0" y="280" text-anchor="middle">25</text>
+<rect class="human" x="794" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="794" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="806.0" y="280" text-anchor="middle">26</text>
+<rect class="human" x="820" y="196" width="24" height="30" rx="5"/>
+<rect class="box" x="820" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="832.0" y="280" text-anchor="middle">27</text>
+<rect class="human" x="846" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="846" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="858.0" y="280" text-anchor="middle">28</text>
+<rect class="human" x="872" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="872" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="884.0" y="280" text-anchor="middle">29</text>
+<rect class="human" x="898" y="196" width="24" height="30" rx="5"/>
+<rect class="plan" x="898" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="910.0" y="280" text-anchor="middle">30</text>
+<rect class="human" x="924" y="196" width="24" height="30" rx="5"/>
+<rect class="box" x="924" y="234" width="24" height="30" rx="5"/>
+<text class="s" x="936.0" y="280" text-anchor="middle">31</text>
+<path class="a-agent" d="M120,292 V300 H530 V292"/>
+<text class="b c-agent" x="325.0" y="320" text-anchor="middle">Short thinking: layers 0–15</text>
+<path class="a-human" d="M536,292 V300 H946 V292"/>
+<text class="b c-human" x="741.0" y="320" text-anchor="middle">Tom's voice: the MLPs of layers 16–31</text>
+<text class="s" x="118" y="348">Dashed: attention layers the fine-tune did not touch (only the 8 full-attention layers were tuned). Attention matters little for the voice.</text>
+</svg>

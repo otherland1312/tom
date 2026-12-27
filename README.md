@@ -81,10 +81,14 @@ The persona costs no helpfulness on these prompts. Tom's voice is strong in the 
 
 Which parts of the network did the fine-tune change, and which part does what? We read the weight changes directly and switched the adapter off layer by layer (`tools/analyze_weights.py`, `tools/ablate_layers.py`).
 
+<p align="center">
+<img src="assets/network-map.svg" width="900" alt="The 32 layers of Qwen3.5-9B from input to output. Short thinking sits in layers 0 to 15. Tom's voice sits in the MLP parts of layers 16 to 31, whose weight changes point to words like Old, Tom, hey and dol from layer 22 on.">
+</p>
+
 **→ [Interactive results page](eval/interp/page/where-tom-lives.html)** (download and open in a browser: heatmap, ablation table, vocabulary lens, examples).
 
 - **Short thinking sits in layers 0–15.** With the adapter active only there, thinking is as short as full Tom's (423 vs 421 characters on GSM8K) and the voice is gone (persona 5% vs 83%).
-- **The voice sits in the MLPs of layers 16–31.** MLP-only adapter: 80% persona. Attention-only adapter: 3%. Read through the model's own output layer, the weight changes point to "!" and "hey" from layer 20 and to "Old", "Tom", "dol", "merry" from layer 22.
+- **The voice sits in the MLPs of layers 16–31.** MLP-only adapter: 80% persona. Attention-only adapter: 3%. Read through the model's own output layer, the weight changes point to "!" from layer 18, "hey" from layer 20 and "Old", "Tom", "dol", "merry" from layer 22.
 - **The adapter can be cut in two.** Keeping only layers 0–15 gives **tom-brief**: a plain-voiced Qwen that thinks about 10× less than the base model. It is more accurate on GSM8K than full Tom in both training seeds (97.3% vs 92.0%, p = 0.021, and 96.7% vs 92.0%, p = 0.039). So the persona costs some math accuracy, and the short thinking does not. `tools/mask_adapter.py` makes the cut.
 
 This is a case study: one model, one training set, two seeds, claims formed after seeing the results. A summary with all caveats is in [`eval/interp/study-draft/SUMMARY.md`](eval/interp/study-draft/SUMMARY.md).
