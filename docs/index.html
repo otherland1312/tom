@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom network atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1620);--ink:light-dark(#13202c,#e8eef3);--mute:light-dark(#5b6b78,#9aabb8);
+--line:light-dark(#d6dde3,#2a3a48);--cell:light-dark(#eef2f5,#17232f);--cellk:light-dark(#dfe6ec,#22313f);
+--blue:light-dark(#2563c9,#6ea3ff);--bluebg:light-dark(#d4e3fb,#1c3a66);
+--yel:light-dark(#d99a00,#f5c33b);--yelbg:light-dark(#ffe7a3,#5a4410);
+--band:light-dark(#2563c9,#14335e);--bandink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.top{background:var(--band);color:var(--bandink)}
+.top h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+.top p{max-width:62ch;margin:14px 0 0;opacity:.92}
+.wrap{max-width:1240px;margin:0 auto}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+svg#tower{width:100%;height:auto;display:block;touch-action:manipulation}
+svg text{font:11px Inter,sans-serif;fill:currentColor}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.panel h2{font-size:28px;margin:4px 0 10px}
+.panel p{margin:0 0 12px;max-width:62ch}
+.info{border-top:1.5px solid var(--line);margin-top:16px;padding-top:12px;color:var(--mute);min-height:3.2em}
+.info b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lab{font-size:13px;color:var(--mute);margin:14px 0 4px}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.track{height:14px;background:var(--cell);border-radius:7px;overflow:hidden}
+.fill{height:100%;border-radius:7px;background:var(--ink);transition:width .35s}
+.fill.v{background:var(--yel)}.fill.t{background:var(--blue)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ghost{color:var(--mute);font-style:italic}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px)}
+.more h3{font-size:21px;margin-bottom:8px}
+.more p{margin:0;max-width:60ch}
+.key{font-weight:600}
+.key.b{color:var(--blue)}.key.y{color:var(--yel)}
+a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Short thinking lives low, Tom's voice lives high</h1>
+<p>A map of Qwen3.5-9B after the Tom fine-tune. Each row of the tower is one of the 32 layers, from the input at the bottom to the next word at the top. Pick a view, tap a layer, or switch blocks off like a lesion study.</p>
+</div></header>
+
+<div class="band"><main class="wrap">
+<figure>
+<svg id="tower" viewBox="0 0 540 880" role="img" aria-label="Tower of 32 layers. Layers 0 to 15 carry short thinking. The MLPs of layers 16 to 31 carry Tom's voice, and their changes point to words like Old, Tom, hey and dol from layer 22 upward."></svg>
+</figure>
+
+<section class="panel">
+<div class="modes" id="modes">
+<button data-m="regions" aria-pressed="true">Regions</button>
+<button data-m="change" aria-pressed="false">What changed</button>
+<button data-m="lesion" aria-pressed="false">Lesion</button>
+</div>
+<div id="text"></div>
+<div id="lesion" hidden>
+<div class="lab">Layer blocks with the fine-tune switched on</div>
+<div class="row" id="blocks"></div>
+<div class="lab">Parts of each layer</div>
+<div class="row" id="parts"></div>
+<div class="lab">Presets</div>
+<div class="row" id="presets"></div>
+<div class="bars" id="bars"></div>
+<p class="note">Measured on the 4-bit model: 30 chat prompts, 40 GSM8K problems, 30 HumanEval tasks, 2,048-token limit. Each score is about ±7 points.</p>
+</div>
+<div class="info" id="info">Tap or hover a layer for details.</div>
+</section>
+</main></div>
+
+<section class="band" style="border-top:1.5px solid var(--line)"><div class="wrap more">
+<div><h3>How the regions were found</h3><p>Lesions. We switched the fine-tune off in blocks of 8 layers, or in all attention or all MLP parts, and ran the same tests each time. With only <span class="key b">layers 0–15</span> on, thinking is as short as full Tom's and the voice is gone. With only the <span class="key y">MLPs</span> on, the voice is fully there; with only attention on, it is gone.</p></div>
+<div><h3>Where the words come from</h3><p>A logit lens on the weights. The strongest direction each MLP change writes into the residual stream was pushed through the model's own output layer. Up to layer 17 that gives noise. From layer 18 it gives exclamation marks, from 22 "Old", "Tom", "hey", "dol" and "merry", and also 旧 and 汤姆, Chinese for "old" and "Tom".</p></div>
+<div><h3>What this is not</h3><p>One model, one training set, claims formed after seeing the results. The size of a change says little about its job: the changes are spread almost evenly, yet the jobs are not. The <a href="results.html">full results page</a> has the heatmap, all ablation tables and examples. Code, data and the study with a second training seed are in the <a href="https://github.com/otherland1312/tom">tom repository</a>.</p></div>
+</div></section>
+
+<script>
+{
+const MLP=[19.93,16.07,14.89,14.94,15.14,14.62,13.69,13.23,13.88,14.06,14.31,14.3,15.47,15.08,15.65,16.11,16.42,16.62,15.85,16.58,16.44,15.85,15.77,16.07,16.03,16.45,16.05,16.24,16.27,16.46,15.78,12.67];
+const ATT={3:8.81,7:9.05,11:9.45,15:9.71,19:9.95,23:10.09,27:10.58,31:10.4};
+const WORDS={18:["!"],19:["!"],20:["hey","!"],21:["!"],22:["hey","Ring","dol","Tom"],23:["Old","!"],24:["Old","Tom","hey","dol"],25:["Old","Hey","Tom","旧"],26:["Old","hey","Tom","dol"],27:["Tom","Old","dol","汤姆"],28:["Old","hey","merry","Tom"],29:["Old","Tom","hey","merry"],30:["Old","hey","merry","Gold"],31:["Old","Ho","dol"]};
+const NOISE={4:"掸 yan arc reformas",12:"반 mlin indah"};
+const R={base:[0,42.5,50,4837],full:[83.3,80,90,417],"only_L0-7":[3.3,50,36.7,4536],"only_L8-15":[6.7,77.5,96.7,2461],"only_L16-23":[3.3,67.5,96.7,2891],"only_L24-31":[6.7,60,93.3,3842],"without_L0-7":[83.3,77.5,96.7,531],"without_L8-15":[73.3,95,96.7,554],"without_L16-23":[33.3,85,93.3,377],"without_L24-31":[20,75,86.7,384],"only_L0-15":[3.3,95,100,447],"only_L16-31":[30,85,96.7,1516],only_attn:[3.3,52.5,60,4420],only_mlp:[93.3,77.5,90,429]};
+const BN=["0–7","8–15","16–23","24–31"];
+const TEXT={
+regions:`<h2>Two jobs, two places</h2><p><span class="key b">Blue: short thinking.</span> The fine-tune in layers 0–15 alone cuts GSM8K thinking from about 4,800 to 450 characters, with no trace of Tom.</p><p><span class="key y">Yellow: Tom's voice.</span> It sits in the MLP parts of layers 16–31. Attention there matters little. The tags on the right are the words those changes point to.</p>`,
+change:`<h2>Changed everywhere, by about the same amount</h2><p>Darker means a bigger change, as a share of the original weights (‰). Every MLP moved by 13–20‰, the eight full-attention parts by 9–11‰. Nothing in this view tells you where the voice is: only the lesions and the lens do.</p>`,
+lesion:`<h2>Switch blocks off</h2><p>Choose which blocks keep the fine-tune. Switched-off parts turn grey in the tower and act like the original Qwen. Not every combination was measured.</p>`};
+let mode="regions",on=[1,1,1,1],part="both",hover=-1;
+const svg=document.getElementById("tower"),$=id=>document.getElementById(id);
+const css=v=>`var(--${v})`;
+function key(){
+  const n=on.reduce((a,b)=>a+b,0);
+  if(part!=="both")return n===4?(part==="attn"?"only_attn":"only_mlp"):null;
+  if(n===4)return"full";if(n===0)return"base";
+  if(n===1)return"only_L"+BN[on.indexOf(1)].replace("–","-");
+  if(n===3)return"without_L"+BN[on.indexOf(0)].replace("–","-");
+  if(on.join("")==="1100")return"only_L0-15";if(on.join("")==="0011")return"only_L16-31";
+  return null}
+function active(l,k){const b=on[l>>3];return b&&(part==="both"||part===k)}
+function draw(){
+  const top=60,rh=24,X0=34,AX=70,AW=92,MX=170,MW=150,WX=336;
+  let s=`<text x="${AX}" y="40" font-weight="600">attention</text><text x="${AX}" y="54" opacity=".6">only "full" was tuned</text><text x="${MX}" y="40" font-weight="600">MLP</text><text x="${WX}" y="40" font-weight="600">words the change points to</text>`;
+  s+=`<line x1="${X0}" y1="${top-8}" x2="${X0}" y2="${top+32*rh+14}" stroke="currentColor" stroke-width="3" opacity=".35"/>`;
+  s+=`<text x="${X0}" y="${top+32*rh+34}" text-anchor="middle">input words</text><text x="${X0}" y="${top-14}" text-anchor="middle">next word</text>`;
+  for(let l=0;l<32;l++){
+    const y=top+(31-l)*rh,full=l in ATT;
+    let af=css("cell"),mf=css("cell"),ao=1,mo=1;
+    if(mode==="regions"){if(l<16){if(full)af=css("bluebg");mf=css("bluebg")}else{mf=css("yelbg")}}
+    if(mode==="change"){mf=css("ink");mo=((MLP[l]-8)/12).toFixed(2);if(full){af=css("ink");ao=((ATT[l]-8)/12).toFixed(2)}else{ao=1}}
+    if(mode==="lesion"){af=full&&active(l,"attn")?css("cellk"):css("bg");mf=active(l,"mlp")?css("cellk"):css("bg")}
+    const hl=l===hover?` stroke="${css("ink")}" stroke-width="2"`:` stroke="${css("line")}"`;
+    s+=`<g data-l="${l}" style="cursor:pointer"><rect x="0" y="${y}" width="540" height="${rh}" fill="transparent"/>`;
+    s+=`<text x="${X0-8}" y="${y+16}" text-anchor="end" opacity=".7">${l}</text><line x1="${X0}" y1="${y+12}" x2="${AX}" y2="${y+12}" stroke="currentColor" opacity=".25"/>`;
+    const dash=mode==="lesion"&&full&&!active(l,"attn")?` stroke-dasharray="3 3"`:"";
+    const dashm=mode==="lesion"&&!active(l,"mlp")?` stroke-dasharray="3 3"`:"";
+    s+=mode==="change"&&!full?`<rect x="${AX}" y="${y+3}" width="${AW}" height="${rh-6}" rx="4" fill="${css("cell")}"${hl}/>`:`<rect x="${AX}" y="${y+3}" width="${AW}" height="${rh-6}" rx="4" fill="${af}" fill-opacity="${ao}"${hl}${dash}/>`;
+    s+=`<text x="${AX+AW/2}" y="${y+16}" text-anchor="middle" opacity="${full?.9:.45}">${full?"full":"linear"}</text>`;
+    s+=`<rect x="${MX}" y="${y+3}" width="${MW}" height="${rh-6}" rx="4" fill="${mf}" fill-opacity="${mo}"${hl}${dashm}/>`;
+    if(mode==="change")s+=`<text x="${MX+MW-6}" y="${y+16}" text-anchor="end" style="fill:var(--${mo>0.6?"bg":"ink"})">${MLP[l].toFixed(1)}‰</text>`;
+    const w=WORDS[l];
+    if(w&&mode!=="lesion"){let x=WX;for(const t of w){const tw=t.length*7+14;s+=`<rect x="${x}" y="${y+4}" width="${tw}" height="${rh-8}" rx="8" fill="${mode==="regions"?css("yelbg"):css("cell")}"/><text x="${x+tw/2}" y="${y+16}" text-anchor="middle">${t}</text>`;x+=tw+5}}
+    else if(NOISE[l]&&mode!=="lesion")s+=`<text x="${WX}" y="${y+16}" opacity=".45">${NOISE[l]} …</text>`;
+    s+=`</g>`}
+  if(mode==="regions"){
+    const yb=top+16*rh,yt=top;
+    s+=`<path d="M524 ${yb+4} h8 V${top+32*rh-4} h-8" fill="none" stroke="${css("blue")}" stroke-width="2.5"/>`;
+    s+=`<text x="${WX}" y="${top+24*rh+16}" style="fill:var(--blue)" font-weight="600" font-size="13">short thinking: layers 0–15</text>`;
+    s+=`<path d="M524 ${yt+4} h8 V${yb-4} h-8" fill="none" stroke="${css("yel")}" stroke-width="2.5"/>`;
+    s+=`<text x="${WX}" y="${top+16*rh-14}" style="fill:var(--yel)" font-weight="600" font-size="13">Tom's voice: MLPs 16–31</text>`}
+  if(mode==="lesion"){for(let b=0;b<4;b++){const y=top+(31-b*8-7)*rh;s+=`<text x="${WX}" y="${y+rh*4+4}" font-size="13" font-weight="600" opacity="${on[b]?1:.4}">layers ${BN[b]}: ${on[b]?(part==="both"?"on":part==="attn"?"attention on":"MLP on"):"off"}</text>`}}
+  svg.innerHTML=s}
+function info(l){
+  if(l<0){$("info").textContent="Tap or hover a layer for details.";return}
+  const w=WORDS[l],full=l in ATT;
+  const zone=l<16?"short-thinking region":"voice region (MLP)";
+  $("info").innerHTML=`<b>Layer ${l}</b> · ${full?"full attention, changed "+ATT[l].toFixed(1)+"‰":"linear attention, not fine-tuned"} · MLP changed ${MLP[l].toFixed(1)}‰ · ${zone}<br>Lens: ${w?w.join(", "):"no readable words"+(NOISE[l]?" ("+NOISE[l]+")":"")}`}
+function bars(){
+  const k=key(),el=$("bars");
+  if(!k){el.innerHTML=`<p class="ghost">This combination wasn't measured. Measured: all, none, any single block, any three blocks, 0–15, 16–31, attention only, MLP only.</p>`;return}
+  const [v,g,h,t]=R[k];
+  const rows=[["Tom's voice",v,v+"%","v"],["GSM8K",g,g+"%",""],["HumanEval",h,h+"%",""],["Thinking",Math.min(100,t/50),t.toLocaleString("en")+" ch","t"]];
+  el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><div class="track"><div class="fill ${r[3]}" style="width:${r[1]}%"></div></div><span>${r[2]}</span></div>`).join("")}
+function controls(){
+  $("blocks").innerHTML=BN.map((b,i)=>`<button data-b="${i}" aria-pressed="${!!on[i]}">${b}</button>`).join("");
+  $("parts").innerHTML=[["both","Attention + MLP"],["attn","Attention only"],["mlp","MLP only"]].map(p=>`<button data-p="${p[0]}" aria-pressed="${part===p[0]}">${p[1]}</button>`).join("");
+  $("presets").innerHTML=[["full","Full Tom"],["base","Original Qwen"],["brief","tom-brief (0–15)"]].map(p=>`<button data-s="${p[0]}" aria-pressed="false">${p[1]}</button>`).join("")}
+function render(){
+  document.querySelectorAll("#modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
+  $("text").innerHTML=TEXT[mode];$("lesion").hidden=mode!=="lesion";
+  if(mode==="lesion"){controls();bars()}
+  draw()}
+$("modes").addEventListener("click",e=>{const m=e.target.closest("button")?.dataset.m;if(m){mode=m;render()}});
+$("lesion").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.b)on[+b.dataset.b]^=1;
+  if(b.dataset.p)part=b.dataset.p;
+  if(b.dataset.s){part="both";on=b.dataset.s==="full"?[1,1,1,1]:b.dataset.s==="base"?[0,0,0,0]:[1,1,0,0]}
+  render()});
+const pick=e=>{const g=e.target.closest("g[data-l]");const l=g?+g.dataset.l:-1;if(l!==hover){hover=l;draw();info(l)}};
+svg.addEventListener("pointermove",pick);svg.addEventListener("click",pick);
+svg.addEventListener("pointerleave",()=>{hover=-1;draw();info(-1)});
+render();
+}
+</script>
+</body>
+</html>

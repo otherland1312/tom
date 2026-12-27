@@ -85,7 +85,7 @@ Which parts of the network did the fine-tune change, and which part does what? W
 <img src="assets/network-map.svg" width="900" alt="The 32 layers of Qwen3.5-9B from input to output. Short thinking sits in layers 0 to 15. Tom's voice sits in the MLP parts of layers 16 to 31, whose weight changes point to words like Old, Tom, hey and dol from layer 22 on.">
 </p>
 
-**→ [Interactive results page](eval/interp/page/where-tom-lives.html)** (download and open in a browser: heatmap, ablation table, vocabulary lens, examples).
+**→ [Interactive network atlas](https://otherland1312.github.io/tom/)** (switch layer blocks off and see the measured effect) and the **[full results page](https://otherland1312.github.io/tom/results.html)** (heatmap, ablation tables, vocabulary lens, examples).
 
 - **Short thinking sits in layers 0–15.** With the adapter active only there, thinking is as short as full Tom's (423 vs 421 characters on GSM8K) and the voice is gone (persona 5% vs 83%).
 - **The voice sits in the MLPs of layers 16–31.** MLP-only adapter: 80% persona. Attention-only adapter: 3%. Read through the model's own output layer, the weight changes point to "!" from layer 18, "hey" from layer 20 and "Old", "Tom", "dol", "merry" from layer 22.
