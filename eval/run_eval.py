@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "eval" / "results"
 OLLAMA = "http://localhost:11434/api/chat"
+THINK = True
 
 
 def load(name):
@@ -26,7 +27,7 @@ def chat(model, prompt, system=None, num_predict=12000):
         "model": model,
         "messages": msgs,
         "stream": False,
-        "think": True,
+        "think": THINK,
         "options": {"temperature": 0.6, "top_p": 0.95, "top_k": 20,
                     "num_ctx": 16384, "num_predict": num_predict, "seed": 0},
     }
@@ -101,9 +102,12 @@ def main():
     ap.add_argument("--n-mmlu", type=int, default=150)
     ap.add_argument("--n-he", type=int, default=50)
     ap.add_argument("--system", default=None, help="optional system prompt")
+    ap.add_argument("--no-think", action="store_true", help="baseline: thinking switched off")
     ap.add_argument("--tag", default="")
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
+    global THINK
+    THINK = not a.no_think
 
     rng = random.Random(0)
     gsm = rng.sample(load("gsm8k_test.jsonl"), a.n_gsm)
@@ -132,7 +136,7 @@ def main():
             if i % 25 == 0:
                 print(f"{i}/{len(jobs)} done, {time.time()-t0:.0f}s", flush=True)
 
-    summary = {"model": a.model, "system": a.system, "minutes": round((time.time() - t0) / 60, 1)}
+    summary = {"model": a.model, "system": a.system, "think": THINK, "minutes": round((time.time() - t0) / 60, 1)}
     for b, rs in res.items():
         summary[b] = {"acc": round(100 * sum(r["ok"] for r in rs) / len(rs), 1), "n": len(rs),
                       "errors": sum("error" in r for r in rs),

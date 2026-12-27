@@ -56,13 +56,13 @@ a{color:var(--blue)}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-<h1>Short thinking lives low, Tom's voice lives high</h1>
+<h1>Cut the top half and Tom's voice goes, short thinking stays</h1>
 <p>A map of Qwen3.5-9B after the Tom fine-tune. Each row of the tower is one of the 32 layers, from the input at the bottom to the next word at the top. Pick a view, tap a layer, or switch blocks off like a lesion study.</p>
 </div></header>
 
 <div class="band"><main class="wrap">
 <figure>
-<svg id="tower" viewBox="0 0 540 880" role="img" aria-label="Tower of 32 layers. Layers 0 to 15 carry short thinking. The MLPs of layers 16 to 31 carry Tom's voice, and their changes point to words like Old, Tom, hey and dol from layer 22 upward."></svg>
+<svg id="tower" viewBox="0 0 540 880" role="img" aria-label="Tower of 32 layers. Layers 0 to 15 are enough for short thinking. Tom's voice is lost without layers 16 to 31, and their MLP changes point to words like Old, Tom, hey and dol from layer 22 upward."></svg>
 </figure>
 
 <section class="panel">
@@ -87,7 +87,7 @@ a{color:var(--blue)}
 </main></div>
 
 <section class="band" style="border-top:1.5px solid var(--line)"><div class="wrap more">
-<div><h3>How the regions were found</h3><p>Lesions. We switched the fine-tune off in blocks of 8 layers, or in all attention or all MLP parts, and ran the same tests each time. With only <span class="key b">layers 0–15</span> on, thinking is as short as full Tom's and the voice is gone. With only the <span class="key y">MLPs</span> on, the voice is fully there; with only attention on, it is gone.</p></div>
+<div><h3>How the regions were found</h3><p>Lesions. We switched the fine-tune off in blocks of 8 layers, or in all attention or all MLP parts, and ran the same tests each time. With only <span class="key b">layers 0–15</span> on, thinking is as short as full Tom's and the voice is gone. With only the <span class="key y">MLPs</span> on (all 32 layers), the voice is fully there; with only attention on, it is gone. That comparison is uneven: the attention changes are about 4× smaller.</p></div>
 <div><h3>Where the words come from</h3><p>A logit lens on the weights. The strongest direction each MLP change writes into the residual stream was pushed through the model's own output layer. Up to layer 17 that gives noise. From layer 18 it gives exclamation marks, from 22 "Old", "Tom", "hey", "dol" and "merry", and also 旧 and 汤姆, Chinese for "old" and "Tom".</p></div>
 <div><h3>What this is not</h3><p>One model, one training set, claims formed after seeing the results. The size of a change says little about its job: the changes are spread almost evenly, yet the jobs are not. The <a href="results.html">full results page</a> has the heatmap, all ablation tables and examples. Code, data and the study with a second training seed are in the <a href="https://github.com/otherland1312/tom">tom repository</a>.</p></div>
 </div></section>
@@ -101,7 +101,7 @@ const NOISE={4:"掸 yan arc reformas",12:"반 mlin indah"};
 const R={base:[0,42.5,50,4837],full:[83.3,80,90,417],"only_L0-7":[3.3,50,36.7,4536],"only_L8-15":[6.7,77.5,96.7,2461],"only_L16-23":[3.3,67.5,96.7,2891],"only_L24-31":[6.7,60,93.3,3842],"without_L0-7":[83.3,77.5,96.7,531],"without_L8-15":[73.3,95,96.7,554],"without_L16-23":[33.3,85,93.3,377],"without_L24-31":[20,75,86.7,384],"only_L0-15":[3.3,95,100,447],"only_L16-31":[30,85,96.7,1516],only_attn:[3.3,52.5,60,4420],only_mlp:[93.3,77.5,90,429]};
 const BN=["0–7","8–15","16–23","24–31"];
 const TEXT={
-regions:`<h2>Two jobs, two places</h2><p><span class="key b">Blue: short thinking.</span> The fine-tune in layers 0–15 alone cuts GSM8K thinking from about 4,800 to 450 characters, with no trace of Tom.</p><p><span class="key y">Yellow: Tom's voice.</span> It sits in the MLP parts of layers 16–31. Attention there matters little. The tags on the right are the words those changes point to.</p>`,
+regions:`<h2>Two jobs, two depths</h2><p><span class="key b">Blue: short thinking.</span> The fine-tune in layers 0–15 alone cuts GSM8K thinking from about 4,800 to 450 characters, with almost no trace of Tom. These layers are enough, but not the only place: switch off 0–7 or 8–15 in the lesion view and thinking stays short.</p><p><span class="key y">Yellow: Tom's voice.</span> It is lost without layers 16–31. The MLP changes seem to carry it, but the late MLPs alone have not been tested yet. The tags on the right are the words those changes point to.</p>`,
 change:`<h2>Changed everywhere, by about the same amount</h2><p>Darker means a bigger change, as a share of the original weights (‰). Every MLP moved by 13–20‰, the eight full-attention parts by 9–11‰. Nothing in this view tells you where the voice is: only the lesions and the lens do.</p>`,
 lesion:`<h2>Switch blocks off</h2><p>Choose which blocks keep the fine-tune. Switched-off parts turn grey in the tower and act like the original Qwen. Not every combination was measured.</p>`};
 let mode="regions",on=[1,1,1,1],part="both",hover=-1;
@@ -143,9 +143,9 @@ function draw(){
   if(mode==="regions"){
     const yb=top+16*rh,yt=top;
     s+=`<path d="M524 ${yb+4} h8 V${top+32*rh-4} h-8" fill="none" stroke="${css("blue")}" stroke-width="2.5"/>`;
-    s+=`<text x="${WX}" y="${top+24*rh+16}" style="fill:var(--blue)" font-weight="600" font-size="13">short thinking: layers 0–15</text>`;
+    s+=`<text x="${WX}" y="${top+24*rh+16}" style="fill:var(--blue)" font-weight="600" font-size="13">0–15: enough for brevity</text>`;
     s+=`<path d="M524 ${yt+4} h8 V${yb-4} h-8" fill="none" stroke="${css("yel")}" stroke-width="2.5"/>`;
-    s+=`<text x="${WX}" y="${top+16*rh-14}" style="fill:var(--yel)" font-weight="600" font-size="13">Tom's voice: MLPs 16–31</text>`}
+    s+=`<text x="${WX}" y="${top+16*rh-14}" style="fill:var(--yel)" font-weight="600" font-size="13">voice: needs layers 16–31</text>`}
   if(mode==="lesion"){for(let b=0;b<4;b++){const y=top+(31-b*8-7)*rh;s+=`<text x="${WX}" y="${y+rh*4+4}" font-size="13" font-weight="600" opacity="${on[b]?1:.4}">layers ${BN[b]}: ${on[b]?(part==="both"?"on":part==="attn"?"attention on":"MLP on"):"off"}</text>`}}
   svg.innerHTML=s}
 function info(l){

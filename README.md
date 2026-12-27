@@ -75,21 +75,21 @@ A judge model rated each reply to the 60 held-out prompts from 1 to 5 for Tom's 
 | Tom v2, second training seed | 3.77 | 63% | 4.95 | 2.10 |
 | tom-brief (see below) | 1.12 | 2% | 4.93 | 1.05 |
 
-The persona costs no helpfulness on these prompts. Tom's voice is strong in the replies and only partly in the thinking, although the training data put it in both. About a quarter of replies have no clear Tom voice, mostly tasks with a fixed form such as translations.
+Helpfulness is about 4.9 for every model, so this judge can't tell them apart on it. Tom's voice is strong in the replies and only partly in the thinking, although the training data put it in both. About a quarter of replies have no clear Tom voice, mostly tasks with a fixed form such as translations.
 
 ## Inside the network
 
 Which parts of the network did the fine-tune change, and which part does what? We read the weight changes directly and switched the adapter off layer by layer (`tools/analyze_weights.py`, `tools/ablate_layers.py`).
 
 <p align="center">
-<img src="assets/network-map.svg" width="900" alt="The 32 layers of Qwen3.5-9B from input to output. Short thinking sits in layers 0 to 15. Tom's voice sits in the MLP parts of layers 16 to 31, whose weight changes point to words like Old, Tom, hey and dol from layer 22 on.">
+<img src="assets/network-map.svg" width="900" alt="The 32 layers of Qwen3.5-9B from input to output. Layers 0 to 15 are enough for short thinking. Tom's voice is lost without layers 16 to 31. The MLP weight changes point to words like Old, Tom, hey and dol from layer 22 on.">
 </p>
 
 **→ [Interactive network atlas](https://otherland1312.github.io/tom/)** (switch layer blocks off and see the measured effect) and the **[full results page](https://otherland1312.github.io/tom/results.html)** (heatmap, ablation tables, vocabulary lens, examples).
 
-- **Short thinking sits in layers 0–15.** With the adapter active only there, thinking is as short as full Tom's (423 vs 421 characters on GSM8K) and the voice is gone (persona 5% vs 83%).
-- **The voice sits in the MLPs of layers 16–31.** MLP-only adapter: 80% persona. Attention-only adapter: 3%. Read through the model's own output layer, the weight changes point to "!" from layer 18, "hey" from layer 20 and "Old", "Tom", "dol", "merry" from layer 22.
-- **The adapter can be cut in two.** Keeping only layers 0–15 gives **tom-brief**: a plain-voiced Qwen that thinks about 10× less than the base model. It is more accurate on GSM8K than full Tom in both training seeds (97.3% vs 92.0%, p = 0.021, and 96.7% vs 92.0%, p = 0.039). So the persona costs some math accuracy, and the short thinking does not. `tools/mask_adapter.py` makes the cut.
+- **Layers 0–15 are enough for short thinking.** With the adapter active only there, thinking is as short as full Tom's (423 vs 421 characters on GSM8K) and the voice is gone (5% vs 83% of replies contain Tom words; the untouched base model gets 0–4%). They aren't the only place, though: thinking also stays short without layers 0–7 or without 8–15, and layers 16–31 alone still shorten it about 3×.
+- **The voice needs layers 16–31.** Without them it is gone. On their own they give only 30%. With just the MLP changes (all 32 layers) the voice stays at 80%, with just the attention changes it drops to 3%, but the attention part of the adapter is also about 4× smaller, so this isn't a fair comparison of the two. Read through the model's own output layer, the weight changes point to "!" from layer 18, "hey" from layer 20 and "Old", "Tom", "dol", "merry" from layer 22.
+- **The adapter can be cut in two.** Keeping only layers 0–15 gives **tom-brief**: a plain-voiced Qwen that thinks about 10× less than the base model. It is more accurate on GSM8K than full Tom in both training seeds (97.3% vs 92.0%, p = 0.021, and 96.7% vs 92.0%, p = 0.039). Why is open: it could be the missing persona, or simply a smaller change to the base model. `tools/mask_adapter.py` makes the cut.
 
 This is a case study: one model, one training set, two seeds, claims formed after seeing the results. A summary with all caveats is in [`eval/interp/study-draft/SUMMARY.md`](eval/interp/study-draft/SUMMARY.md).
 

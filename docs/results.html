@@ -108,8 +108,8 @@ li{margin-bottom:.4rem}
   <h1>Where Tom lives in the network</h1>
   <p class="lede col">The v2 fine-tune did two things to Qwen3.5-9B: it made the thinking short and decisive, and it made the model speak as Tom Bombadil. We switched the LoRA on and off layer by layer to see where each change sits. They sit in different places.</p>
   <div class="thesis">
-    <div class="claim"><span class="k">Layers 0–15</span><b>Short thinking</b>LoRA only here: GSM8K thinking falls from 4,837 to 447 characters, in the model's normal voice. Persona 3%.</div>
-    <div class="claim"><span class="k">MLPs, layers 16–31</span><b>The persona</b>LoRA only in the MLPs: 93% persona. Only in attention: 3%. The late layers need the changed early layers under them.</div>
+    <div class="claim"><span class="k">Layers 0–15</span><b>Enough for short thinking</b>LoRA only here: GSM8K thinking falls from 4,837 to 447 characters, in the model's normal voice. Persona 3%.</div>
+    <div class="claim"><span class="k">Layers 16–31</span><b>Needed for the persona</b>Without them it is gone. LoRA only in the MLPs of all layers: 93% persona. Only in attention: 3%. The late layers need the changed early layers under them.</div>
     <div class="claim"><span class="k">Side effect</span><b>Brevity alone scored higher</b>The v2 adapter cut to layers 0–15, on the full benchmark: 97.3% GSM8K and 94% HumanEval, against 92% and 84% for full v2. Repeats with a second training seed. No Tom.</div>
   </div>
 </header>
@@ -137,8 +137,8 @@ li{margin-bottom:.4rem}
   <div class="col">
     <h3>What the table says</h3>
     <ul>
-      <li><b>Brevity is early.</b> “only L0–15” thinks as briefly as the full adapter (447 vs 417 characters) with no persona. Neither 0–7 nor 8–15 alone is enough; 8–15 does about half.</li>
-      <li><b>The persona is late and in the MLPs.</b> Removing 16–23 or 24–31 cuts the persona to 33% and 20%. Removing 0–7 costs nothing.</li>
+      <li><b>The early half is enough for brevity.</b> “only L0–15” thinks as briefly as the full adapter (447 vs 417 characters) with no persona. Neither 0–7 nor 8–15 alone is enough; 8–15 does about half.</li>
+      <li><b>The persona needs the late layers.</b> Removing 16–23 or 24–31 cuts the persona to 33% and 20%. Removing 0–7 costs nothing.</li>
       <li><b>The late layers do not work alone.</b> “only L16–31” gets 30% persona, and its thinking often loops (“Wait, maybe…”) until the limit. The persona layers expect the input the early layers produce.</li>
       <li><b>Attention adds little.</b> “only attention” is close to base on every probe. Part of this is coverage: the attention LoRA sits in 8 layers, the MLP LoRA in all 32.</li>
     </ul>

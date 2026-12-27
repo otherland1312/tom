@@ -52,7 +52,7 @@
 </defs>
 <!-- figure-style:end -->
 <title id="title">Where Tom lives in Qwen3.5-9B</title>
-<desc id="desc">The 32 layers of Qwen3.5-9B from input to output. Short thinking sits in layers 0 to 15. Tom's voice sits in the MLP parts of layers 16 to 31, whose weight changes point to words like Old, Tom, hey and dol from layer 22 on.</desc>
+<desc id="desc">The 32 layers of Qwen3.5-9B from input to output. Layers 0 to 15 are enough for short thinking. Tom's voice is lost without layers 16 to 31. The MLP weight changes point to words like Old, Tom, hey and dol from layer 22 on.</desc>
 <rect class="bg" x="0" y="0" width="980" height="362" rx="12"/>
 <text class="h1" x="20" y="34">Where Tom lives in the network</text>
 <text class="s" x="20" y="54">32 layers, input on the left, next word on the right. Found by switching the fine-tune off block by block (lesions) and reading the weight changes.</text>
@@ -171,8 +171,8 @@
 <rect class="box" x="924" y="234" width="24" height="30" rx="5"/>
 <text class="s" x="936.0" y="280" text-anchor="middle">31</text>
 <path class="a-agent" d="M120,292 V300 H530 V292"/>
-<text class="b c-agent" x="325.0" y="320" text-anchor="middle">Short thinking: layers 0–15</text>
+<text class="b c-agent" x="325.0" y="320" text-anchor="middle">Layers 0–15 are enough for short thinking</text>
 <path class="a-human" d="M536,292 V300 H946 V292"/>
-<text class="b c-human" x="741.0" y="320" text-anchor="middle">Tom's voice: the MLPs of layers 16–31</text>
-<text class="s" x="118" y="348">Dashed: attention layers the fine-tune did not touch (only the 8 full-attention layers were tuned). Attention matters little for the voice.</text>
+<text class="b c-human" x="741.0" y="320" text-anchor="middle">Tom's voice is lost without layers 16–31</text>
+<text class="s" x="118" y="348">Dashed: attention layers the fine-tune did not touch (only the 8 full-attention layers were tuned). Late MLPs alone: not tested yet.</text>
 </svg>

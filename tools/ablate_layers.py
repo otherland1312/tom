@@ -44,7 +44,15 @@ CONFIGS = {
     "only_L16-31": [(g, k) for g in range(4, 8) for k in ("attn", "mlp")],
     "only_L20-31": [(g, k) for g in range(5, 8) for k in ("attn", "mlp")],
     "only_attn": [(g, "attn") for g in G], "only_mlp": [(g, "mlp") for g in G],
+    # direct tests of "the voice sits in the late MLPs" (same items as --tag big, so results pair up)
+    "mlp_L16-31": [(g, "mlp") for g in range(4, 8)],
+    "mlp_L0-15": [(g, "mlp") for g in range(4)],
+    "L0-15+mlp_L16-31": [(g, k) for g in range(4) for k in ("attn", "mlp")] + [(g, "mlp") for g in range(4, 8)],
+    "L0-15+attn_L16-31": [(g, k) for g in range(4) for k in ("attn", "mlp")] + [(g, "attn") for g in range(4, 8)],
+    # size control: whole adapter, shrunk to the total |dW| of layers 0-15 alone (8.9 / 13.7 = 0.65)
+    "full_x0.65": [(g, k) for g in G for k in ("attn", "mlp")],
 }
+SCALE = {"full_x0.65": 0.65}
 LIMITS = {"persona": 1536, "gsm8k": 2048, "humaneval": 2048, "tools": 1024}
 
 STRONG = re.compile(r"\b(old tom|tom bombadil|hey dol|merry dol|derry dol|ring a dong|ring-a-dong|hop along|"
@@ -125,7 +133,7 @@ def score(it, th, ans, cut):
     return r
 
 
-def set_config(model, chunks):
+def set_config(model, chunks, scale=1.0):
     on = set(chunks); n = 0
     for name, mod in model.named_modules():
         if not isinstance(getattr(mod, "scaling", None), dict) or "default" not in mod.scaling: continue
@@ -133,7 +141,7 @@ def set_config(model, chunks):
         if not m: continue
         layer, kind = int(m.group(1)), ("attn" if m.group(2) in ATTN else "mlp")
         active = (layer // 4, kind) in on
-        mod.scaling["default"] = mod._orig_scaling if active else 0.0
+        mod.scaling["default"] = mod._orig_scaling * scale if active else 0.0
         n += active
     return n
 
@@ -153,7 +161,7 @@ def main():
     for cfg in cfgs:
         todo = [(i, it) for i, it in enumerate(xs) if (cfg, i) not in done]
         if not todo: continue
-        n_on = set_config(model, CONFIGS[cfg])
+        n_on = set_config(model, CONFIGS[cfg], SCALE.get(cfg, 1.0))
         print(f"== {cfg}: LoRA active in {n_on} modules, {len(todo)} items", flush=True)
         t0 = time.time()
         for bench, limit in LIMITS.items():
