@@ -266,6 +266,24 @@ li{margin-bottom:.4rem}
 
 <section>
   <div class="col">
+    <h2>8. Can the voice be had for less?</h2>
+    <p>Four ways to get the voice, on the same questions. The rule was written before the run: at least 80% of replies with the voice, and a loss of at most 2 points. No method passed. A prompt of three sentences does about what the training did. Solving first and rewriting afterwards loses nothing, but its voice is too weak.</p>
+  </div>
+  <div class="fig scroll"><table class="plain" style="min-width:640px">
+    <thead><tr><th>Method</th><th style="text-align:right">Voice (60)</th><th style="text-align:right">GSM8K (1,000)</th><th style="text-align:right">MMLU-Pro (500)</th><th style="text-align:right">HumanEval (164)</th><th style="text-align:right">GSM8K loss, points (95% interval)</th></tr></thead>
+    <tbody>
+      <tr><td>No voice, thinking off</td><td class="n">3.3%</td><td class="n">94.1%</td><td class="n">76.2%</td><td class="n">86.6%</td><td class="n">reference</td></tr>
+      <tr><td>Prompt of three sentences</td><td class="n">91.7%</td><td class="n">85.1%</td><td class="n">73.4%</td><td class="n">83.5%</td><td class="n">9.0 (6.9 to 11.1)</td></tr>
+      <tr><td>Prompt with the full voice rules</td><td class="n">73.3%</td><td class="n">38.1%</td><td class="n">58.8%</td><td class="n">80.5%</td><td class="n">56.0 (52.8 to 59.1)</td></tr>
+      <tr><td>Solve first, then rewrite as Tom</td><td class="n">58.3%</td><td class="n">94.1%</td><td class="n">78.4%</td><td class="n">86.6%</td><td class="n">0.0 (−0.4 to 0.4)</td></tr>
+      <tr><td>Training (Tom v2)</td><td class="n">86.7%</td><td class="n">86.6%</td><td class="n">68.6%</td><td class="n">76.8%</td><td class="n">7.5 (5.6 to 9.4)</td></tr>
+    </tbody></table>
+    <p class="cap">4-bit model, one reply per question. GSM8K after an AI rater re-read the replies the checker marked wrong, with the method hidden. Details: experiment E13 in the <a href="https://github.com/otherland1312/tom/blob/main/EXPERIMENTS.md">experiment log</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
     <h2>Method and limits</h2>
     <ul>
       <li>LoRA r=16, α=32 on q/k/v/o (8 full-attention layers) and gate/up/down (all 32 layers), 128 modules. Switched per module by setting PEFT’s scaling to 0.</li>

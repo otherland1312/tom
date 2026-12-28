@@ -77,6 +77,22 @@ class Numbers(unittest.TestCase):
                     self.assertEqual([float(c.rstrip("%")) for c in cells[2:5]], [m["answer_tom"], round(m["answer_tom_ge4"]), m["think_tom"]])
         self.assertEqual(found, len(names))
 
+    def test_table_of_voice_methods_agrees_with_the_raw_results(self):
+        accepted = json.loads((ROOT / "eval/interp/voice_methods_recheck.json").read_text())["accepted"]
+        score = {}
+        for r in rows(ROOT / "eval/interp/voice_methods.jsonl"):
+            ok = r["ok"] or (r["bench"] == "gsm8k" and r["i"] in accepted.get(r["arm"], []))
+            score.setdefault((r["arm"], r["bench"]), []).append(ok)
+        self.assertEqual(sum(map(len, score.values())), 8620)
+        names = {"No voice, thinking off": "plain", "Prompt of three sentences": "prompt_short", "Prompt with the full voice rules": "prompt_full",
+                 "Solve first, then rewrite as Tom": "restyle", "Training (Tom v2)": "tom_v2"}
+        text = (ROOT / "README.md").read_text()
+        for name, arm in names.items():
+            with self.subTest(row=name):
+                cells = re.search(rf"(?m)^\| {re.escape(name)} \| (.*)", text)[1].split("|")
+                want = [round(100 * sum(score[arm, b]) / len(score[arm, b]), 1) for b in ("persona", *BENCHES)]
+                self.assertEqual([float(c.strip().rstrip("%")) for c in cells[:4]], want)
+
     def test_p_values_in_the_text(self):
         base, tom = RUNS["Base, thinking off"], RUNS["Tom v2"]
         brief, prompt = RUNS["tom-brief"], RUNS['Base, "think briefly" prompt']

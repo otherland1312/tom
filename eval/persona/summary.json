@@ -66,6 +66,61 @@
    "think_marker": 6.7,
    "think_chars": 605,
    "judge_failed": 0
+  },
+  "4bit-plain": {
+   "n": 60,
+   "answer_tom": 1,
+   "answer_tom_ge4": 0.0,
+   "help": 4.83,
+   "think_tom": null,
+   "answer_marker": 3.3,
+   "think_marker": 0.0,
+   "think_chars": 0,
+   "judge_failed": 0
+  },
+  "4bit-prompt_short": {
+   "n": 60,
+   "answer_tom": 4.53,
+   "answer_tom_ge4": 83.3,
+   "help": 4.8,
+   "think_tom": null,
+   "answer_marker": 91.7,
+   "think_marker": 0.0,
+   "think_chars": 0,
+   "judge_failed": 0
+  },
+  "4bit-prompt_full": {
+   "n": 60,
+   "answer_tom": 4.55,
+   "answer_tom_ge4": 85.0,
+   "help": 4.78,
+   "think_tom": null,
+   "answer_marker": 73.3,
+   "think_marker": 0.0,
+   "think_chars": 0,
+   "judge_failed": 0
+  },
+  "4bit-restyle": {
+   "n": 60,
+   "answer_tom": 3.52,
+   "answer_tom_ge4": 56.7,
+   "help": 4.92,
+   "think_tom": null,
+   "answer_marker": 58.3,
+   "think_marker": 0.0,
+   "think_chars": 0,
+   "judge_failed": 0
+  },
+  "4bit-tom_v2": {
+   "n": 60,
+   "answer_tom": 4.25,
+   "answer_tom_ge4": 76.7,
+   "help": 4.93,
+   "think_tom": 2.25,
+   "answer_marker": 86.7,
+   "think_marker": 71.7,
+   "think_chars": 425,
+   "judge_failed": 0
   }
  }
 }

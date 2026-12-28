@@ -18,6 +18,8 @@
 - **Meaning.** The adapter can be cut by depth. The early part alone (tom-brief) is more accurate than the full adapter on GSM8K in two training seeds: 97.3% against 92.0% and 96.7% against 92.0%. HumanEval goes the same way in both seeds. MMLU-Pro shows no reliable difference. The voice explains at least part of it. With layers 0 to 15 on, the late MLPs lower GSM8K by 5.3 points at full strength (95% interval 1.8 to 9.0, two seeds).
 - **No practical gain from tom-brief.** The untrained base model with thinking off scores 96.7% on GSM8K, 81.3% on MMLU-Pro and 88.0% on HumanEval. No difference to tom-brief is significant.
 
+- **The voice without training.** A later test with a written rule (E13 in the experiment log) compared prompts, a rewriting step and the trained adapter. A prompt of three sentences gives as much voice as the adapter and loses about as much maths. A rewrite of a finished answer loses nothing, but only 58% of replies have the voice.
+
 ## The claims and their tests
 
 | # | Claim | Result | Verdict | Main caveat |

@@ -11,7 +11,9 @@
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 - **The voice works:** 72% of replies are clearly Tom for a judge model, 0% for the base model.
-- **It has a price:** the layers that carry the voice cost about 5 points on school maths.
+- **It has a price:** Tom loses 7 to 10 points on maths, knowledge and code against the same model without a voice.
+- **A prompt does the same:** three sentences give as much voice as the training, at about the same price in maths.
+- **Solve first, then rewrite:** this keeps every skill, but only 58% of replies get the voice.
 - **Short thinking needs no training:** the base model with thinking off, or told to think briefly, scores as well or better.
 - **Two behaviours, two places:** the first half of the layers is enough for short thinking. The voice needs the second half.
 - **Everything is open:** training data, raw answers, and a [log of every test](EXPERIMENTS.md), including the failed ones.
@@ -52,10 +54,23 @@ tom-brief is Tom v2 with only the first half of its changes: short thinking, nor
 - **Do not train a model only to think less.** At first Tom looked better than the base model at maths and knowledge. But the base model often used up its tokens before it gave an answer. With thinking off, it beats Tom v2 on maths (p = 0.039). With the prompt "Think briefly", it beats Tom v2 on knowledge (p = 0.02) and code (p = 0.04).
 - **The voice costs maths.** We turned the voice up in steps, in two training runs. Voice and loss grew together. At full strength GSM8K falls by about 5 points (95% interval 2 to 9). We found no setting with a strong voice and no loss.
 - **Tool use came back in v2.** An accepted first tool call in 17 of 20 tasks, against 9 for v1 and 19 for the base model. The test stops after the first call.
-- **Open question:** can a prompt give the same voice without training, and at what price? This test (E13) has a written plan with a decision rule. Its status is in the [experiment log](EXPERIMENTS.md).
 
 > [!IMPORTANT]
 > This is a case study: one model, one training set, two training runs, small question sets. Most claims were formed after the results were visible. The p values are not corrected for the number of tests. Tom was trained on the GSM8K training split, so his maths score may include practice on the format.
+
+### Can the voice be had for less?
+
+We wrote the plan and the decision rule first: at least 80% of replies with the voice, and a loss of at most 2 points. Then each method answered the same questions. This is a different setup from the table above (4-bit model, shorter limits), so compare only inside this table.
+
+| Method | Replies with the voice | Maths (1,000) | Knowledge (500) | Code (164) | Verdict |
+|---|:-:|:-:|:-:|:-:|:-:|
+| No voice, thinking off | 3.3% | 94.1% | 76.2% | 86.6% | reference |
+| Prompt of three sentences | 91.7% | 85.1% | 73.4% | 83.5% | fail |
+| Prompt with the full voice rules | 73.3% | 38.1% | 58.8% | 80.5% | fail |
+| Solve first, then rewrite as Tom | 58.3% | 94.1% | 78.4% | 86.6% | fail |
+| Training (Tom v2) | 86.7% | 86.6% | 68.6% | 76.8% | fail |
+
+**No method passed.** The loss comes when the model solves the task and plays the role at the same time, with or without training. When it solves the task first and changes only the words afterwards, nothing is lost, but the voice is too weak. The [experiment log](EXPERIMENTS.md) has the intervals and the details (E13).
 
 ### How strong is the voice?
 
@@ -176,9 +191,9 @@ Two teacher models wrote the examples in Tom's voice. Scripts checked them: math
 
 ## What comes next
 
-- Finish the test of voice without training (E13).
+- Make the voice of the second step stronger: solve first, then rewrite with the short prompt, on new questions.
 - Test if the split by depth also exists in a second base model.
-- If training is still worth it: v3, with code solutions that the base model wrote and tests confirmed.
+- If training is still worth it: train only the rewriting step, not the solving.
 
 The [list of changes](CHANGELOG.md) shows what each version brought.
 

@@ -23,7 +23,7 @@ Every test of this project is in this list, including those that failed, were in
 | E10 | 2026-12-27 | Is training needed for short thinking? | question only | No. The base model with thinking off scores about the same as tom-brief | valid |
 | E11 | 2026-12-27 | Is a "think briefly" prompt enough? | question only | Yes. 96.7%, 83.3% and 98.0%. Better than Tom v2 on knowledge and code | valid, 61 of 350 items ran a day later |
 | E12 | 2026-12-27 | Is there a voice strength that costs nothing? | question only | None found. Voice and loss grow together | valid, loss is uncertain per seed |
-| E13 | 2026-12-28 | Can the voice come without training? | **yes** | | **running** |
+| E13 | 2026-12-28 | Can the voice come without training, at a loss of at most 2 points? | **yes** | No. All arms fail the rule. A short prompt gives as much voice as training, at about the same price in maths. Rewriting a finished answer costs nothing, but gives the voice in only 58% of replies | valid |
 
 ## Details
 
@@ -103,6 +103,34 @@ Files: `eval/interp/ablation_dial.jsonl`, `ablation_dial_s1.jsonl`, `dial_rechec
 
 ### E13 · Voice without training
 Plan with the decision rule: [`eval/plans/2026-12-28-voice-without-training.md`](eval/plans/2026-12-28-voice-without-training.md). Scripts: `tools/voice_methods.py`, `tools/analyze_voice_methods.py`. The run stopped once, because the GPU ran out of memory. The plan lists the change.
+
+4-bit, the same questions for every arm. 60 voice prompts, 1,000 GSM8K, 500 MMLU-Pro, 164 HumanEval. The reference is the base model with thinking off.
+
+| Arm | Voice, word list | Voice, judge | GSM8K, checker | GSM8K, re-read | MMLU-Pro | HumanEval | Verdict |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Base, no voice | 3.3% | 0% | 93.9% | 94.1% | 76.2% | 86.6% | reference |
+| Short prompt | 91.7% | 83% | 84.7% | 85.1% | 73.4% | 83.5% | **fail**, maths |
+| Full voice rules as prompt | 73.3% | 85% | 32.9% | 38.1% | 58.8% | 80.5% | **fail**, voice and all skills |
+| Solve first, then rewrite | 58.3% | 57% | 88.7% | 94.1% | 78.4% | 86.6% | **fail**, voice |
+| Tom v2 (trained) | 86.7% | 77% | 83.1% | 86.6% | 68.6% | 76.8% | **fail**, all skills |
+
+Loss against the reference in points, with 95% interval and p:
+
+| Arm | GSM8K | MMLU-Pro | HumanEval |
+|---|:-:|:-:|:-:|
+| Short prompt | 9.0 (6.9 to 11.1), p < 0.0001 | 2.8 (−0.6 to 6.2), p = 0.12 | 3.0 (−2.4 to 8.5), p = 0.38 |
+| Full voice rules | 56.0 (52.8 to 59.1), p < 0.0001 | 17.4 (13.2 to 21.6), p < 0.0001 | 6.1 (0.6 to 11.6), p = 0.04 |
+| Solve, then rewrite | 0.0 (−0.4 to 0.4), p = 1.00 | −2.2 (−3.8 to −0.6), p = 0.01 | 0.0 (no change in any task), p = 1.00 |
+| Tom v2 | 7.5 (5.6 to 9.4), p < 0.0001 | 7.6 (3.6 to 11.4), p = 0.0002 | 9.8 (3.0 to 17.1), p = 0.01 |
+
+- **The short prompt against Tom v2.** Tom is 1.5 points better on GSM8K (p = 0.28) and 4.8 points worse on MMLU-Pro (p = 0.02). So three sentences do about what the training did, except for the short thinking.
+- **The re-read.** The checker marked 1,167 replies wrong. An AI rater read the 323 that contain the right number, with the arm hidden, and accepted 147: 54 for the rewrite, 52 for the full rules, 35 for Tom, 4 for the short prompt, 2 for the reference. No verdict depends on it.
+- **The gain of the rewrite on MMLU-Pro** is no better knowledge. The reference hit the token limit in 13% of these replies. All 14 questions that the rewrite won are among them: it picked an answer where the first reply was cut off.
+- **The two voice scores do not agree for the full rules** (73% and 85%). The word list misses a voice without the typical words. This arm fails on the skills either way.
+
+Looked at after the results, so not part of the plan: about half of the rewritten task replies have the voice (49% on GSM8K). In these 493 replies the model was right 460 times, and 461 times before the rewrite. So the zero loss is not only due to replies without a voice. The rewrite used the full rules as its prompt. The short prompt gave more voice. A rewrite with the short prompt was not tested.
+
+Files: `eval/interp/voice_methods.jsonl`, `voice_methods_summary.json`, `voice_methods_recheck.json`, `eval/persona/gen_4bit-*`.
 
 ## Commands
 

@@ -2,6 +2,15 @@
 
 The newest version is first. The numbers of the experiments (E1, E2, ...) are those of the [experiment log](EXPERIMENTS.md).
 
+## 2.2.0, 28 December 2026
+
+The model has not changed since v2.
+
+- **New:** the first test with a decision rule that was written before the run. Can the voice come without training, at a loss of at most 2 points? No method passed (E13).
+- **New:** a prompt of three sentences gives as much voice as the training, at about the same price in maths. Tom is worse on knowledge.
+- **New:** solving first and rewriting afterwards loses nothing on maths, knowledge or code. The voice is then in only 58% of replies.
+- **New:** 8,620 replies with full text, for anyone who wants to check this.
+
 ## 2.1.0, 28 December 2026
 
 The model has not changed since v2. This version is about what the model shows.
