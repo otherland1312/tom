@@ -1,0 +1,51 @@
+# Steering sweep, 2026-11-28 (tools/steer.py extract, then sweep). Copied from the run log.
+# INVALID: all 'base+' rows. 'hook calls' shows that the steering code almost never ran in them.
+base: 67457 assistant tokens
+full: 67457 assistant tokens
+L 0 |persona|    0.00  |brevity|    0.14  |mean h|    6.17
+L 2 |persona|    0.00  |brevity|    0.37  |mean h|    6.64
+L 4 |persona|    0.00  |brevity|    0.76  |mean h|   12.44
+L 6 |persona|    0.00  |brevity|    1.07  |mean h|   16.32
+L 8 |persona|    0.00  |brevity|    1.43  |mean h|   18.07
+L10 |persona|    0.00  |brevity|    1.72  |mean h|   22.23
+L12 |persona|    0.00  |brevity|    2.10  |mean h|   24.23
+L14 |persona|    0.00  |brevity|    2.65  |mean h|   26.77
+L16 |persona|    0.95  |brevity|    3.19  |mean h|   28.11
+L18 |persona|    2.50  |brevity|    5.22  |mean h|   30.04
+L20 |persona|    4.76  |brevity|    7.33  |mean h|   37.90
+L22 |persona|    7.12  |brevity|   11.76  |mean h|   45.17
+L24 |persona|   10.66  |brevity|   15.12  |mean h|   57.53
+L26 |persona|   12.64  |brevity|   18.05  |mean h|   70.41
+L28 |persona|   19.32  |brevity|   21.47  |mean h|  102.26
+L30 |persona|   30.77  |brevity|   24.90  |mean h|  108.58
+base                       persona 0/16 think_tom 0/16  think 5000  cut 5  (1.2 min, hook calls 0)
+brief                      persona 2/16 think_tom 1/16  think 517  cut 0  (0.7 min, hook calls 0)
+full                       persona 16/16 think_tom 12/16  think 514  cut 0  (0.9 min, hook calls 0)
+base+1p@L16                persona 0/16 think_tom 0/16  think 4548  cut 2  (1.1 min, hook calls 4)
+base+2p@L16                persona 0/16 think_tom 1/16  think 4423  cut 1  (1.1 min, hook calls 5)
+base+4p@L16                persona 0/16 think_tom 2/16  think 4940  cut 4  (1.1 min, hook calls 6)
+base+1p@L20                persona 0/16 think_tom 0/16  think 4974  cut 1  (1.1 min, hook calls 7)
+base+2p@L20                persona 0/16 think_tom 1/16  think 4739  cut 2  (1.1 min, hook calls 8)
+base+4p@L20                persona 0/16 think_tom 0/16  think 4542  cut 1  (1.1 min, hook calls 9)
+base+1p@L24                persona 0/16 think_tom 0/16  think 4686  cut 4  (1.1 min, hook calls 10)
+base+2p@L24                persona 0/16 think_tom 1/16  think 4778  cut 2  (1.1 min, hook calls 11)
+base+4p@L24                persona 0/16 think_tom 0/16  think 4879  cut 3  (1.1 min, hook calls 12)
+base+1p@L28                persona 0/16 think_tom 0/16  think 4879  cut 4  (1.1 min, hook calls 13)
+base+2p@L28                persona 0/16 think_tom 0/16  think 4770  cut 2  (1.1 min, hook calls 14)
+base+4p@L28                persona 0/16 think_tom 0/16  think 4824  cut 3  (1.1 min, hook calls 15)
+brief+1p@L16               persona 1/16 think_tom 1/16  think 425  cut 0  (0.5 min, hook calls 714)
+brief+2p@L16               persona 1/16 think_tom 0/16  think 479  cut 0  (0.5 min, hook calls 1518)
+brief+1p@L20               persona 2/16 think_tom 2/16  think 608  cut 0  (0.8 min, hook calls 2654)
+brief+2p@L20               persona 0/16 think_tom 1/16  think 518  cut 0  (0.6 min, hook calls 3597)
+brief+1p@L24               persona 0/16 think_tom 1/16  think 516  cut 0  (0.5 min, hook calls 4353)
+brief+2p@L24               persona 2/16 think_tom 2/16  think 496  cut 0  (0.5 min, hook calls 5044)
+brief+1p@L28               persona 1/16 think_tom 0/16  think 467  cut 0  (0.3 min, hook calls 5565)
+brief+2p@L28               persona 2/16 think_tom 2/16  think 764  cut 1  (1.1 min, hook calls 7101)
+full-1p@L16                persona 14/16 think_tom 9/16  think 566  cut 0  (0.5 min, hook calls 7866)
+full-2p@L16                persona 13/16 think_tom 11/16  think 565  cut 0  (0.6 min, hook calls 8746)
+full-1p@L20                persona 13/16 think_tom 10/16  think 546  cut 0  (0.5 min, hook calls 9563)
+full-2p@L20                persona 13/16 think_tom 8/16  think 500  cut 0  (0.5 min, hook calls 10285)
+full-1p@L24                persona 14/16 think_tom 9/16  think 536  cut 0  (0.4 min, hook calls 10891)
+full-2p@L24                persona 10/16 think_tom 5/16  think 482  cut 0  (1.0 min, hook calls 12427)
+full-1p@L28                persona 6/16 think_tom 8/16  think 458  cut 0  (0.4 min, hook calls 13111)
+full-2p@L28                persona 8/16 think_tom 4/16  think 427  cut 0  (1.0 min, hook calls 14647)

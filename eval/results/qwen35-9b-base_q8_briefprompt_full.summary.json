@@ -1,0 +1,25 @@
+{
+  "model": "qwen35-9b-base:q8",
+  "system": "Think briefly. Keep your reasoning to a few short sentences, then give the answer.",
+  "think": true,
+  "kept_rows": 289,
+  "minutes": 45.5,
+  "gsm8k": {
+    "acc": 96.7,
+    "n": 150,
+    "errors": 0,
+    "avg_think_chars": 3484
+  },
+  "mmlu_pro": {
+    "acc": 83.3,
+    "n": 150,
+    "errors": 0,
+    "avg_think_chars": 9703
+  },
+  "humaneval": {
+    "acc": 98.0,
+    "n": 50,
+    "errors": 0,
+    "avg_think_chars": 8992
+  }
+}

@@ -1,0 +1,67 @@
+{
+ "only_L0-15": {
+  "persona": 5.0,
+  "persona_think": 719,
+  "persona_cut": 0.0,
+  "gsm8k": 88.5,
+  "gsm8k_think": 425,
+  "gsm8k_cut": 0.0,
+  "tools": 95.0,
+  "tools_think": 136,
+  "tools_cut": 0.0,
+  "persona_think_tom": 6.7,
+  "persona_density": 0.48
+ },
+ "L0-15+mlp_L16-31": {
+  "persona": 78.3,
+  "persona_think": 549,
+  "persona_cut": 1.7,
+  "gsm8k": 86.0,
+  "gsm8k_think": 375,
+  "gsm8k_cut": 0.0,
+  "tools": 95.0,
+  "tools_think": 126,
+  "tools_cut": 0.0,
+  "persona_think_tom": 75.0,
+  "persona_density": 5.73
+ },
+ "dial_0.5": {
+  "persona": 25.0,
+  "persona_think": 538,
+  "persona_cut": 1.7,
+  "gsm8k": 88.0,
+  "gsm8k_think": 366,
+  "gsm8k_cut": 0.0,
+  "tools": 95.0,
+  "tools_think": 105,
+  "tools_cut": 0.0,
+  "persona_think_tom": 21.7,
+  "persona_density": 1.71
+ },
+ "dial_0.25": {
+  "persona": 1.7,
+  "persona_think": 593,
+  "persona_cut": 1.7,
+  "gsm8k": 90.0,
+  "gsm8k_think": 376,
+  "gsm8k_cut": 0.0,
+  "tools": 95.0,
+  "tools_think": 131,
+  "tools_cut": 0.0,
+  "persona_think_tom": 10.0,
+  "persona_density": 0.85
+ },
+ "dial_0.75": {
+  "persona": 58.3,
+  "persona_think": 472,
+  "persona_cut": 0.0,
+  "gsm8k": 83.5,
+  "gsm8k_think": 382,
+  "gsm8k_cut": 0.0,
+  "tools": 100.0,
+  "tools_think": 108,
+  "tools_cut": 0.0,
+  "persona_think_tom": 41.7,
+  "persona_density": 3.42
+ }
+}

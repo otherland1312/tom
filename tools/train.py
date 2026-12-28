@@ -23,7 +23,6 @@ ap.add_argument("--seed", type=int, default=0, help="LoRA init and data order")
 a = ap.parse_args()
 
 from unsloth import FastLanguageModel  # must come before transformers
-import torch
 from transformers import Trainer, TrainingArguments, DataCollatorForSeq2Seq
 from datasets import Dataset
 

@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Only the actions. The Python packages stay fixed in uv.lock, so that the experiments can be repeated.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    groups: {actions: {patterns: ["*"]}}

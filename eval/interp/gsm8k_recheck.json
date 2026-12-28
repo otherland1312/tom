@@ -1,0 +1,49 @@
+{
+ "note": "Item ids where the stated final answer is right but the last number in the reply is not. One rater (AI), not blinded to config.",
+ "configs": {
+  "only_L0-15": {
+   "missed": [
+    122
+   ],
+   "checker": 93.5,
+   "rechecked": 94.0
+  },
+  "L0-15+attn_L16-31": {
+   "missed": [
+    93,
+    96
+   ],
+   "checker": 92.5,
+   "rechecked": 93.5
+  },
+  "full_x0.65": {
+   "missed": [
+    196
+   ],
+   "checker": 90.5,
+   "rechecked": 91.0
+  },
+  "L0-15+mlp_L16-31": {
+   "missed": [
+    61,
+    80,
+    83,
+    125,
+    190,
+    216,
+    219,
+    246
+   ],
+   "checker": 81.5,
+   "rechecked": 85.5
+  },
+  "full": {
+   "missed": [
+    190,
+    227
+   ],
+   "checker": 86.5,
+   "rechecked": 87.5
+  }
+ }
+}

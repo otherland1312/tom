@@ -1,5 +1,5 @@
 """Logging proxy: listens on :11435, forwards to Ollama :11434, saves each request body."""
-import http.server, json, sys, time, urllib.request
+import http.server, sys, time, urllib.request
 from pathlib import Path
 OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 class H(http.server.BaseHTTPRequestHandler):

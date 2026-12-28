@@ -105,6 +105,7 @@ def main():
     ap.add_argument("--no-think", action="store_true", help="baseline: thinking switched off")
     ap.add_argument("--tag", default="")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--fill", default="", help="earlier result file: keep its good rows, run only missing or failed ones")
     a = ap.parse_args()
     global THINK
     THINK = not a.no_think
@@ -116,27 +117,33 @@ def main():
     jobs = [("gsm8k", task_gsm, r) for r in gsm] + [("mmlu_pro", task_mmlu, r) for r in mmlu] + \
            [("humaneval", task_he, r) for r in he]
 
+    # rows are written in job order, so row k of an unfinished run belongs to job k
+    old = [json.loads(l) for l in open(a.fill)] if a.fill else []
+    keep = {k: r for k, r in enumerate(old) if "error" not in r}
+    assert all(jobs[k][0] == r["bench"] for k, r in keep.items()), "--fill file has other items"
+
     OUT.mkdir(parents=True, exist_ok=True)
     name = a.model.replace("/", "_").replace(":", "_") + (f"_{a.tag}" if a.tag else "")
     detail = open(OUT / f"{name}.jsonl", "w")
     res = {"gsm8k": [], "mmlu_pro": [], "humaneval": []}
     t0 = time.time()
 
-    def run(job):
-        bench, fn, row = job
+    def run(numbered):
+        k, (bench, fn, row) = numbered
+        if k in keep: return bench, {x: y for x, y in keep[k].items() if x != "bench"}
         try:
             return bench, fn(a.model, row, a.system)
         except Exception as e:  # count failures as wrong, keep going
             return bench, {"ok": False, "error": repr(e)}
 
     with ThreadPoolExecutor(a.workers) as ex:
-        for i, (bench, r) in enumerate(ex.map(run, jobs), 1):
+        for i, (bench, r) in enumerate(ex.map(run, enumerate(jobs)), 1):
             res[bench].append(r)
             detail.write(json.dumps({"bench": bench, **r}) + "\n"); detail.flush()
             if i % 25 == 0:
                 print(f"{i}/{len(jobs)} done, {time.time()-t0:.0f}s", flush=True)
 
-    summary = {"model": a.model, "system": a.system, "think": THINK, "minutes": round((time.time() - t0) / 60, 1)}
+    summary = {"model": a.model, "system": a.system, "think": THINK, "kept_rows": len(keep), "minutes": round((time.time() - t0) / 60, 1)}
     for b, rs in res.items():
         summary[b] = {"acc": round(100 * sum(r["ok"] for r in rs) / len(rs), 1), "n": len(rs),
                       "errors": sum("error" in r for r in rs),

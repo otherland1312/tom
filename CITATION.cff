@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Tom: what a personality costs a language model"
+type: software
+authors:
+  - name: "PI"
+repository-code: "https://github.com/otherland1312/tom"
+url: "https://otherland1312.github.io/tom/"
+license: MIT

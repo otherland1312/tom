@@ -174,5 +174,5 @@
 <text class="b c-agent" x="325.0" y="320" text-anchor="middle">Layers 0–15 are enough for short thinking</text>
 <path class="a-human" d="M536,292 V300 H946 V292"/>
 <text class="b c-human" x="741.0" y="320" text-anchor="middle">Tom's voice is lost without layers 16–31</text>
-<text class="s" x="118" y="348">Dashed: attention layers the fine-tune did not touch (only the 8 full-attention layers were tuned). Late MLPs alone: not tested yet.</text>
+<text class="s" x="118" y="348">Dashed: attention layers the fine-tune did not touch (only the 8 full-attention layers were tuned). Late MLPs alone: 25% voice. With layers 0–15: 72%.</text>
 </svg>

@@ -53,6 +53,10 @@ CONFIGS = {
     "full_x0.65": [(g, k) for g in G for k in ("attn", "mlp")],
 }
 SCALE = {"full_x0.65": 0.65}
+# voice dial: layers 0-15 stay at full strength, only the MLPs of layers 16-31 are scaled
+# (0 is "only_L0-15", 1 is "L0-15+mlp_L16-31")
+DIAL = {f"dial_{x}": x for x in (0.25, 0.5, 0.75)}
+CONFIGS.update({k: CONFIGS["L0-15+mlp_L16-31"] for k in DIAL})
 LIMITS = {"persona": 1536, "gsm8k": 2048, "humaneval": 2048, "tools": 1024}
 
 STRONG = re.compile(r"\b(old tom|tom bombadil|hey dol|merry dol|derry dol|ring a dong|ring-a-dong|hop along|"
@@ -133,7 +137,7 @@ def score(it, th, ans, cut):
     return r
 
 
-def set_config(model, chunks, scale=1.0):
+def set_config(model, chunks, scale=1.0, late=1.0):
     on = set(chunks); n = 0
     for name, mod in model.named_modules():
         if not isinstance(getattr(mod, "scaling", None), dict) or "default" not in mod.scaling: continue
@@ -141,7 +145,7 @@ def set_config(model, chunks, scale=1.0):
         if not m: continue
         layer, kind = int(m.group(1)), ("attn" if m.group(2) in ATTN else "mlp")
         active = (layer // 4, kind) in on
-        mod.scaling["default"] = mod._orig_scaling * scale if active else 0.0
+        mod.scaling["default"] = mod._orig_scaling * scale * (late if layer >= 16 else 1.0) if active else 0.0
         n += active
     return n
 
@@ -161,7 +165,7 @@ def main():
     for cfg in cfgs:
         todo = [(i, it) for i, it in enumerate(xs) if (cfg, i) not in done]
         if not todo: continue
-        n_on = set_config(model, CONFIGS[cfg], SCALE.get(cfg, 1.0))
+        n_on = set_config(model, CONFIGS[cfg], SCALE.get(cfg, 1.0), DIAL.get(cfg, 1.0))
         print(f"== {cfg}: LoRA active in {n_on} modules, {len(todo)} items", flush=True)
         t0 = time.time()
         for bench, limit in LIMITS.items():

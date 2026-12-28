@@ -5,7 +5,7 @@ and MBPP *test* tasks (the eval uses HumanEval). Verified like gen_data.py.
 Usage: python3 -I tools/gen_careful.py [--limit N] [--workers 8]
 Output: data/careful/<id>.json (same record format as data/gen)
 """
-import argparse, json, random, re, sys, threading
+import argparse, json, random, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))

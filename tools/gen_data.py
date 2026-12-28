@@ -4,7 +4,7 @@ Usage: python3 -I tools/gen_data.py [--limit N] [--only gsm8k,mbpp,gen,multi]
 Output: data/gen/<id>.json  ({"id","src","cat","lang","turns":[{"user","thoughts","answer"}],"ok","why","cost"})
 Resumable: existing files are skipped. Stops when OpenRouter credit falls below MIN_CREDIT.
 """
-import argparse, json, os, random, re, subprocess, sys, tempfile, threading
+import argparse, json, random, re, subprocess, sys, tempfile, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))

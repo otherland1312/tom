@@ -1,0 +1,31 @@
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: read
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+  release:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ADAPTER_FROM: v2      # the release that holds the current adapter, change it with a new model
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: The tag is the version in pyproject.toml
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)"
+      - name: Notes from the list of changes
+        run: python3 tests/notes.py "$GITHUB_REF_NAME" > notes.md && cat notes.md
+      - name: The current adapter, so that the latest release always has it
+        run: |
+          gh release download "$ADAPTER_FROM" --pattern 'tom-*-adapter.tar.gz'
+          tar -tzf tom-*-adapter.tar.gz | grep -q adapter_model.safetensors
+          sha256sum tom-*-adapter.tar.gz > SHA256SUMS
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "Tom ${GITHUB_REF_NAME#v}" --notes-file notes.md tom-*-adapter.tar.gz SHA256SUMS

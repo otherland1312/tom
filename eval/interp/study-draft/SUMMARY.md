@@ -7,22 +7,23 @@
 ![seed check: 2 seeds](https://img.shields.io/badge/seed%20check-2%20seeds-blue)
 
 > [!NOTE]
-> This study did not go through the Research Factory pipeline. It comes from an interactive Claude session in the tom project. There is no written plan from before the results, no AI critic rounds and no second re-check script. All claims below were formed after the results were visible.
+> This study did not go through the Research Factory pipeline. It comes from an interactive Claude session in the tom project. There is no written plan from before the results and no second re-check script. AI critics reviewed the project on 2026-12-27, and their missing controls were then run. The full list of tests is in [`EXPERIMENTS.md`](../../../EXPERIMENTS.md). All claims below were formed after the results were visible.
 
 ## In short
 
 - **Model.** Qwen3.5-9B with the tom v2 LoRA (rank 16, alpha 32). The LoRA covers attention in the 8 full-attention layers and the MLPs in all 32 layers, 128 modules in total. The training data teaches short, decisive thinking and the voice of Tom Bombadil.
 - **Method.** We switch the LoRA off per block of layers at inference and measure persona, thinking length, GSM8K, HumanEval and tool calls. We also read the weight changes directly: size per module and a vocabulary projection of the main output directions.
 - **Layers 0 to 15 are sufficient for short thinking.** With the LoRA only there, GSM8K thinking falls from 5,045 to 423 characters. The model keeps its normal voice (persona 5%). They are not necessary: thinking stays short without layers 0 to 7 (531 characters) or without 8 to 15 (554).
-- **The persona needs layers 16 to 31.** Without them it is gone. MLP-only (all 32 layers) LoRA gives 80% persona, attention-only LoRA 3%. The late layers alone give only 30% persona. They depend on the changes in the early layers.
-- **Meaning.** The adapter can be cut by depth. The early part alone (tom-brief) is more accurate than the full adapter on GSM8K in two training seeds: 97.3% against 92.0% and 96.7% against 92.0%. HumanEval goes the same way in both seeds. MMLU-Pro shows no reliable difference. The cause is open. The cut removes the persona, but it also makes the total weight change smaller.
+- **The persona needs layers 16 to 31.** Without them it is gone. MLP-only (all 32 layers) LoRA gives 80% persona, attention-only LoRA 3%. The late layers alone give only 30% persona. They depend on the changes in the early layers. The direct test shows the same: layers 0 to 15 plus the late MLPs give 72%, plus the late attention 5%, and the late MLPs alone 25%.
+- **Meaning.** The adapter can be cut by depth. The early part alone (tom-brief) is more accurate than the full adapter on GSM8K in two training seeds: 97.3% against 92.0% and 96.7% against 92.0%. HumanEval goes the same way in both seeds. MMLU-Pro shows no reliable difference. The voice explains at least part of it. With layers 0 to 15 on, the late MLPs lower GSM8K by 5.3 points at full strength (95% interval 1.8 to 9.0, two seeds).
+- **No practical gain from tom-brief.** The untrained base model with thinking off scores 96.7% on GSM8K, 81.3% on MMLU-Pro and 88.0% on HumanEval. No difference to tom-brief is significant.
 
 ## The claims and their tests
 
 | # | Claim | Result | Verdict | Main caveat |
 |:-:|---|---|:-:|---|
 | 1 | LoRA in layers 0 to 15 alone gives short thinking without the persona | GSM8K thinking 423 characters (full adapter 421, base 5,045). Persona 5% (full 83%). 444 items. Seed 1: 423 characters, persona 3% | **supported, 2 seeds** | One model, one training set |
-| 2 | The persona needs the late layers, and MLP changes carry it better than attention changes | Only MLP: 80% (seed 1: 83%). Only attention: 3% (seed 1: 3%). 30 to 60 chat prompts | **partly supported** | The late MLPs alone were not tested. The attention changes are about 4 times smaller than the MLP changes. Which late block carries most of the persona changes with the seed (without layers 24 to 31: 20% in seed 0, 3% in seed 1). The attention LoRA covers 8 layers, the MLP LoRA 32 |
+| 2 | The persona needs the late layers, and MLP changes carry it better than attention changes | Only MLP: 80% (seed 1: 83%). Only attention: 3% (seed 1: 3%). 30 to 60 chat prompts | **partly supported** | The late MLPs alone give 25%, with layers 0 to 15 72% (one seed for the first number, two for the second: 72% and 78%). The attention changes are about 4 times smaller than the MLP changes. Which late block carries most of the persona changes with the seed (without layers 24 to 31: 20% in seed 0, 3% in seed 1). The attention LoRA covers 8 layers, the MLP LoRA 32 |
 | 3 | The late layers do not work alone | Only layers 16 to 31: persona 30% (seed 1: 47%), thinking 1,516 characters (seed 1: 1,826), 12.5% cut at the token limit (seed 1: 17.5%) | **supported, small sample** | 30 chat prompts and 40 GSM8K items only |
 | 4 | Brevity alone is more accurate than the full adapter | GSM8K, 150 items, 12k tokens: seed 0 97.3% against 92.0% (p = 0.021), seed 1 96.7% against 92.0% (p = 0.039). Probe, 200 items: 93.5% against 86.5% (p = 0.009) | **supported on GSM8K** | HumanEval +10 and +8 points, not significant (50 tasks). MMLU-Pro: +2.7 and 0.0 points |
 | 5 | The vocabulary projection of the weight changes shows where each behaviour sits | Tom words appear from layer 22. Layers 0 to 15 show no readable words, but they carry the brevity | **partly supported** | The projection misses the early effect. Ablation is needed to find it |
