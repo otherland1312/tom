@@ -8,8 +8,8 @@
 <meta property="og:title" content="Tom network atlas">
 <meta property="og:description" content="Switch layers of a fine-tuned 9B model off and see what happens to its voice, its thinking and its maths.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://otherland1312.github.io/tom/">
-<meta property="og:image" content="https://raw.githubusercontent.com/otherland1312/tom/main/assets/banner.jpg">
+<meta property="og:url" content="https://otherland223.github.io/tom/">
+<meta property="og:image" content="https://raw.githubusercontent.com/otherland223/tom/main/assets/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@ a{color:var(--blue)}
 <section class="band" style="border-top:1.5px solid var(--line)"><div class="wrap more">
 <div><h3>How the regions were found</h3><p>Lesions. We switched the fine-tune off in blocks of 8 layers, or in all attention or all MLP parts, and ran the same tests each time. With only <span class="key b">layers 0–15</span> on, thinking is as short as full Tom's and the voice is gone. With only the <span class="key y">MLPs</span> on (all 32 layers), the voice is fully there; with only attention on, it is gone. That comparison is uneven: the attention changes are about 4× smaller.</p></div>
 <div><h3>Where the words come from</h3><p>A logit lens on the weights. The strongest direction each MLP change writes into the residual stream was pushed through the model's own output layer. Up to layer 17 that gives noise. From layer 18 it gives exclamation marks, from 22 "Old", "Tom", "hey", "dol" and "merry", and also 旧 and 汤姆, Chinese for "old" and "Tom".</p></div>
-<div><h3>What this is not</h3><p>One model, one training set, claims formed after seeing the results. The size of a change says little about its job: the changes are spread almost evenly, yet the jobs are not. The <a href="results.html">full results page</a> has the heatmap, all ablation tables and examples. Code, data and the study with a second training seed are in the <a href="https://github.com/otherland1312/tom">tom repository</a>.</p></div>
+<div><h3>What this is not</h3><p>One model, one training set, claims formed after seeing the results. The size of a change says little about its job: the changes are spread almost evenly, yet the jobs are not. The <a href="results.html">full results page</a> has the heatmap, all ablation tables and examples. Code, data and the study with a second training seed are in the <a href="https://github.com/otherland223/tom">tom repository</a>.</p></div>
 </div></section>
 
 <script>

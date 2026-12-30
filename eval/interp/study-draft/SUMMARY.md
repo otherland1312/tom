@@ -48,8 +48,8 @@ A second base model, to test if the split is a property of this training setup o
 
 | What | Where |
 |---|---|
-| Interactive results page (heatmap, ablation table, vocabulary lens, examples) | https://otherland1312.github.io/tom/results.html |
-| Network atlas (layer map with lesion switches) | https://otherland1312.github.io/tom/ |
+| Interactive results page (heatmap, ablation table, vocabulary lens, examples) | https://otherland223.github.io/tom/results.html |
+| Network atlas (layer map with lesion switches) | https://otherland223.github.io/tom/ |
 | Weight analysis script | `tools/analyze_weights.py` |
 | Layer ablation script | `tools/ablate_layers.py` |
 | Adapter cut by layer (tom-brief) | `tools/mask_adapter.py` |

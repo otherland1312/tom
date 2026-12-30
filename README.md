@@ -7,7 +7,7 @@
 **What does a personality cost a language model? Tom is Qwen3.5-9B, trained on one consumer GPU to speak like Tom Bombadil and to think briefly. This repository has the model, the data, every test, and a map of where the voice sits in the network.**
 
 [![Tests](../../actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
-[![Release](https://img.shields.io/github/v/release/otherland1312/tom)](../../releases)
+[![Release](https://img.shields.io/github/v/release/otherland223/tom)](../../releases)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 - **The voice works:** 72% of replies are clearly Tom for a judge model, 0% for the base model.
@@ -18,7 +18,7 @@
 - **Two behaviours, two places:** the first half of the layers is enough for short thinking. The voice needs the second half.
 - **Everything is open:** training data, raw answers, and a [log of every test](EXPERIMENTS.md), including the failed ones.
 
-**[Network atlas](https://otherland1312.github.io/tom/)** · **[Results page](https://otherland1312.github.io/tom/results.html)** · [What we found](#what-we-found) · [Inside the network](#inside-the-network) · [Samples](#what-tom-sounds-like) · [Run it](#run-it) · [Reproduce](#reproduce) · [Limits](#limits)
+**[Network atlas](https://otherland223.github.io/tom/)** · **[Results page](https://otherland223.github.io/tom/results.html)** · [What we found](#what-we-found) · [Inside the network](#inside-the-network) · [Samples](#what-tom-sounds-like) · [Run it](#run-it) · [Reproduce](#reproduce) · [Limits](#limits)
 
 ## The idea
 
@@ -97,7 +97,7 @@ We read the weight changes directly and switched the fine-tune off layer by laye
 - **The words can be read.** Through the model's own output layer, the weight changes point to "hey" from layer 20 and to "Old", "Tom" and "dol" from layer 22.
 - **So the adapter can be cut in two.** `tools/mask_adapter.py` makes tom-brief. It is a finding about the network, not a model that you need: the base model with thinking off scores about the same.
 
-Try it in the [network atlas](https://otherland1312.github.io/tom/), where you switch layers off and see the measured effect. All caveats are in the [study summary](eval/interp/study-draft/SUMMARY.md).
+Try it in the [network atlas](https://otherland223.github.io/tom/), where you switch layers off and see the measured effect. All caveats are in the [study summary](eval/interp/study-draft/SUMMARY.md).
 
 ## What Tom sounds like
 
@@ -120,7 +120,7 @@ The LoRA adapter (116 MB) is attached to the [latest release](../../releases/lat
 
 ```bash
 # 1. get the code and the adapter
-git clone https://github.com/otherland1312/tom && cd tom
+git clone https://github.com/otherland223/tom && cd tom
 uv sync
 # download tom-v2-adapter.tar.gz from the release, then:
 mkdir -p runs/tom-v2 && tar -xzf tom-v2-adapter.tar.gz -C runs/tom-v2
@@ -202,5 +202,5 @@ The [list of changes](CHANGELOG.md) shows what each version brought.
 - **Code:** MIT. **Base model:** [Qwen3.5-9B](https://huggingface.co/Qwen), Apache 2.0. The adapter inherits its licence.
 - **Training data:** written by Gemini 4 Carbon and GLM-5.3 through OpenRouter. The terms of their providers apply to it.
 - **Benchmarks:** GSM8K, MBPP, HumanEval and MMLU-Pro (`tools/get_data.py`).
-- **Tom Bombadil** is a character created by J.R.R. Tolkien. This is an unofficial, non-commercial fan project. It is not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises. The teachers were told not to quote the books, but some training samples contain short refrains from them, such as "ring a dong dillo".
+- **Tom Bombadil** is a character created by J.R.R. Tolkien. This is an unofficial, non-commercial fan project. It is not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises. The teachers were told not to quote the books, but our instructions allowed short nonsense refrains from them. 1,616 of the 2,549 training samples (63%) contain "hey dol", "merry dol" or "ring a dong" in the reply or the thinking.
 - **Built with AI:** Claude (Anthropic) wrote most of the code, the data pipeline and the texts under the PI's direction. The banner was made with Nano Banana Pro (Google) through Krea.
